@@ -7,6 +7,7 @@ from flypix._hooks import HookContext
 from flypix.types import OptionalNullable, UNSET
 from flypix.utils.unmarshal_json_response import unmarshal_json_response
 from typing import Any, Dict, List, Mapping, Optional
+from typing_extensions import deprecated
 
 
 class GetCustomFlowRunsForProjectAcceptEnum(str, Enum):
@@ -15,6 +16,11 @@ class GetCustomFlowRunsForProjectAcceptEnum(str, Enum):
 
 
 class GetCustomFlowRunsForTenantAcceptEnum(str, Enum):
+    APPLICATION_JSON = "application/json"
+    APPLICATION_PROBLEM_PLUS_JSON = "application/problem+json"
+
+
+class GetCustomFlowRunsForTenantByTenantIdAcceptEnum(str, Enum):
     APPLICATION_JSON = "application/json"
     APPLICATION_PROBLEM_PLUS_JSON = "application/problem+json"
 
@@ -254,7 +260,6 @@ class CustomFlows(BaseSDK):
     def get_custom_flow_runs_for_tenant(
         self,
         *,
-        tenant_id: str,
         filter_: Optional[str] = None,
         sort: Optional[str] = None,
         offset: Optional[int] = 0,
@@ -267,9 +272,8 @@ class CustomFlows(BaseSDK):
     ) -> models.GetCustomFlowRunsForTenantResponse:
         r"""List tenant custom flow runs
 
-        Lists the custom flow runs of a tenant with their live state. Filter on flow_name to narrow down to a single flow.
+        Lists the custom flow runs of the API key's tenant with their live state. Filter on flow_name to narrow down to a single flow.
 
-        :param tenant_id:
         :param filter_: Comma-separated field:operator:value clauses, e.g. flow_name:eq:custom_sennebogen
         :param sort: Comma-separated field:asc|desc clauses, e.g. created_at:desc
         :param offset:
@@ -291,7 +295,6 @@ class CustomFlows(BaseSDK):
             base_url = self._get_url(base_url, url_variables)
 
         request = models.GetCustomFlowRunsForTenantRequest(
-            tenant_id=tenant_id,
             filter_=filter_,
             sort=sort,
             offset=offset,
@@ -300,12 +303,12 @@ class CustomFlows(BaseSDK):
 
         req = self._build_request(
             method="GET",
-            path="/v2/custom-flows/runs/for-tenant/{tenant_id}",
+            path="/v2/custom-flows/runs/for-tenant",
             base_url=base_url,
             url_variables=url_variables,
             request=request,
             request_body_required=False,
-            request_has_path_params=True,
+            request_has_path_params=False,
             request_has_query_params=True,
             user_agent_header="user-agent",
             accept_header_value=accept_header_override.value
@@ -362,7 +365,6 @@ class CustomFlows(BaseSDK):
     async def get_custom_flow_runs_for_tenant_async(
         self,
         *,
-        tenant_id: str,
         filter_: Optional[str] = None,
         sort: Optional[str] = None,
         offset: Optional[int] = 0,
@@ -375,9 +377,8 @@ class CustomFlows(BaseSDK):
     ) -> models.GetCustomFlowRunsForTenantResponse:
         r"""List tenant custom flow runs
 
-        Lists the custom flow runs of a tenant with their live state. Filter on flow_name to narrow down to a single flow.
+        Lists the custom flow runs of the API key's tenant with their live state. Filter on flow_name to narrow down to a single flow.
 
-        :param tenant_id:
         :param filter_: Comma-separated field:operator:value clauses, e.g. flow_name:eq:custom_sennebogen
         :param sort: Comma-separated field:asc|desc clauses, e.g. created_at:desc
         :param offset:
@@ -399,6 +400,231 @@ class CustomFlows(BaseSDK):
             base_url = self._get_url(base_url, url_variables)
 
         request = models.GetCustomFlowRunsForTenantRequest(
+            filter_=filter_,
+            sort=sort,
+            offset=offset,
+            limit=limit,
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/v2/custom-flows/runs/for-tenant",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value=accept_header_override.value
+            if accept_header_override is not None
+            else "application/json;q=1, application/problem+json;q=0",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="get-custom-flow-runs-for-tenant",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["custom-flows"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                List[models.CustomFlowRunDetailsResponse], http_res
+            )
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "default", "application/problem+json"):
+            return unmarshal_json_response(models.ErrorModel, http_res)
+
+        raise errors.FlyPixDefaultError("Unexpected response received", http_res)
+
+    @deprecated(
+        "warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+    )
+    def get_custom_flow_runs_for_tenant_by_tenant_id(
+        self,
+        *,
+        tenant_id: str,
+        filter_: Optional[str] = None,
+        sort: Optional[str] = None,
+        offset: Optional[int] = 0,
+        limit: Optional[int] = 200,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        accept_header_override: Optional[
+            GetCustomFlowRunsForTenantByTenantIdAcceptEnum
+        ] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.GetCustomFlowRunsForTenantByTenantIDResponse:
+        r"""List tenant custom flow runs
+
+        Lists the custom flow runs of the API key's tenant with their live state. Filter on flow_name to narrow down to a single flow. Deprecated: use `/v2/custom-flows/runs/for-tenant`, which takes the tenant from the API key.
+
+        :param tenant_id: The API key's tenant
+        :param filter_: Comma-separated field:operator:value clauses, e.g. flow_name:eq:custom_sennebogen
+        :param sort: Comma-separated field:asc|desc clauses, e.g. created_at:desc
+        :param offset:
+        :param limit:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param accept_header_override: Override the default accept header for this method
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.GetCustomFlowRunsForTenantByTenantIDRequest(
+            tenant_id=tenant_id,
+            filter_=filter_,
+            sort=sort,
+            offset=offset,
+            limit=limit,
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/v2/custom-flows/runs/for-tenant/{tenant_id}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value=accept_header_override.value
+            if accept_header_override is not None
+            else "application/json;q=1, application/problem+json;q=0",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="get-custom-flow-runs-for-tenant-by-tenant-id",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["custom-flows"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                List[models.CustomFlowRunDetailsResponse], http_res
+            )
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "default", "application/problem+json"):
+            return unmarshal_json_response(models.ErrorModel, http_res)
+
+        raise errors.FlyPixDefaultError("Unexpected response received", http_res)
+
+    @deprecated(
+        "warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+    )
+    async def get_custom_flow_runs_for_tenant_by_tenant_id_async(
+        self,
+        *,
+        tenant_id: str,
+        filter_: Optional[str] = None,
+        sort: Optional[str] = None,
+        offset: Optional[int] = 0,
+        limit: Optional[int] = 200,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        accept_header_override: Optional[
+            GetCustomFlowRunsForTenantByTenantIdAcceptEnum
+        ] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.GetCustomFlowRunsForTenantByTenantIDResponse:
+        r"""List tenant custom flow runs
+
+        Lists the custom flow runs of the API key's tenant with their live state. Filter on flow_name to narrow down to a single flow. Deprecated: use `/v2/custom-flows/runs/for-tenant`, which takes the tenant from the API key.
+
+        :param tenant_id: The API key's tenant
+        :param filter_: Comma-separated field:operator:value clauses, e.g. flow_name:eq:custom_sennebogen
+        :param sort: Comma-separated field:asc|desc clauses, e.g. created_at:desc
+        :param offset:
+        :param limit:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param accept_header_override: Override the default accept header for this method
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.GetCustomFlowRunsForTenantByTenantIDRequest(
             tenant_id=tenant_id,
             filter_=filter_,
             sort=sort,
@@ -437,7 +663,7 @@ class CustomFlows(BaseSDK):
             hook_ctx=HookContext(
                 config=self.sdk_configuration,
                 base_url=base_url or "",
-                operation_id="get-custom-flow-runs-for-tenant",
+                operation_id="get-custom-flow-runs-for-tenant-by-tenant-id",
                 oauth2_scopes=None,
                 security_source=self.sdk_configuration.security,
                 tags=["custom-flows"],

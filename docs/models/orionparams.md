@@ -1,0 +1,13 @@
+# OrionParams
+
+
+## Fields
+
+| Field                                                                             | Type                                                                              | Required                                                                          | Description                                                                       |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `annotation`                                                                      | List[*float*]                                                                     | :heavy_minus_sign:                                                                | Box around an example object, as minx,miny,maxx,maxy in EPSG:3857                 |
+| `class_id`                                                                        | *str*                                                                             | :heavy_check_mark:                                                                | Class of the objects found                                                        |
+| `class_name`                                                                      | *Optional[str]*                                                                   | :heavy_minus_sign:                                                                | Name of the objects to look for, used as a text prompt                            |
+| `extent`                                                                          | List[*float*]                                                                     | :heavy_check_mark:                                                                | Area to search, as minx,miny,maxx,maxy in EPSG:3857                               |
+| `height_pixels`                                                                   | *int*                                                                             | :heavy_check_mark:                                                                | Height, in pixels, the extent is viewed at                                        |
+| `width_pixels`                                                                    | *int*                                                                             | :heavy_check_mark:                                                                | Width, in pixels, the extent is viewed at: sets the scale objects are detected at |

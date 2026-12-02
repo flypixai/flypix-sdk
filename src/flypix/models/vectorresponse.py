@@ -19,6 +19,7 @@ class VectorResponseTypedDict(TypedDict):
     metadata: VectorMetadataTypedDict
     name: str
     project_id: str
+    raster_id: str
     tenant_id: str
     vector_id: str
     dollar_schema: NotRequired[str]
@@ -31,6 +32,8 @@ class VectorResponse(BaseModel):
     name: str
 
     project_id: str
+
+    raster_id: str
 
     tenant_id: str
 

@@ -1,0 +1,10 @@
+# DatasetRasterInput
+
+
+## Fields
+
+| Field                                                                                                 | Type                                                                                                  | Required                                                                                              | Description                                                                                           |
+| ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `raster_id`                                                                                           | *str*                                                                                                 | :heavy_check_mark:                                                                                    | N/A                                                                                                   |
+| `region_ids`                                                                                          | List[*str*]                                                                                           | :heavy_minus_sign:                                                                                    | Regions of the raster to use. Omit to use all of them, including ones added later; [] uses none       |
+| `vector_ids`                                                                                          | List[*str*]                                                                                           | :heavy_minus_sign:                                                                                    | Vector layers of the raster to use. Omit to use all of them, including ones added later; [] uses none |

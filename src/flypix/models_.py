@@ -7,9 +7,15 @@ from flypix._hooks import HookContext
 from flypix.types import Nullable, OptionalNullable, UNSET
 from flypix.utils.unmarshal_json_response import unmarshal_json_response
 from typing import Iterable, List, Mapping, Optional, Union
+from typing_extensions import deprecated
 
 
 class ApplyChangeDetectionAcceptEnum(str, Enum):
+    APPLICATION_JSON = "application/json"
+    APPLICATION_PROBLEM_PLUS_JSON = "application/problem+json"
+
+
+class EstimateChangeDetectionAcceptEnum(str, Enum):
     APPLICATION_JSON = "application/json"
     APPLICATION_PROBLEM_PLUS_JSON = "application/problem+json"
 
@@ -19,17 +25,27 @@ class GetModelsForProjectAcceptEnum(str, Enum):
     APPLICATION_PROBLEM_PLUS_JSON = "application/problem+json"
 
 
+class CountModelsForProjectAcceptEnum(str, Enum):
+    APPLICATION_JSON = "application/json"
+    APPLICATION_PROBLEM_PLUS_JSON = "application/problem+json"
+
+
 class GetModelsForTenantAcceptEnum(str, Enum):
     APPLICATION_JSON = "application/json"
     APPLICATION_PROBLEM_PLUS_JSON = "application/problem+json"
 
 
-class GetModelsByIdsAcceptEnum(str, Enum):
+class CountModelsForTenantAcceptEnum(str, Enum):
     APPLICATION_JSON = "application/json"
     APPLICATION_PROBLEM_PLUS_JSON = "application/problem+json"
 
 
-class GetInferenceStatusAcceptEnum(str, Enum):
+class GetModelsForTenantByTenantIdAcceptEnum(str, Enum):
+    APPLICATION_JSON = "application/json"
+    APPLICATION_PROBLEM_PLUS_JSON = "application/problem+json"
+
+
+class GetModelsByIdsAcceptEnum(str, Enum):
     APPLICATION_JSON = "application/json"
     APPLICATION_PROBLEM_PLUS_JSON = "application/problem+json"
 
@@ -44,6 +60,11 @@ class DeleteModelAcceptEnum(str, Enum):
     APPLICATION_PROBLEM_PLUS_JSON = "application/problem+json"
 
 
+class GetModelAcceptEnum(str, Enum):
+    APPLICATION_JSON = "application/json"
+    APPLICATION_PROBLEM_PLUS_JSON = "application/problem+json"
+
+
 class ApplyModelOnRasterAcceptEnum(str, Enum):
     APPLICATION_JSON = "application/json"
     APPLICATION_PROBLEM_PLUS_JSON = "application/problem+json"
@@ -54,18 +75,27 @@ class EstimateModelApplicationOnFileAcceptEnum(str, Enum):
     APPLICATION_PROBLEM_PLUS_JSON = "application/problem+json"
 
 
+class GetModelClassesAcceptEnum(str, Enum):
+    APPLICATION_JSON = "application/json"
+    APPLICATION_PROBLEM_PLUS_JSON = "application/problem+json"
+
+
 class Models(BaseSDK):
     def apply_change_detection(
         self,
         *,
         raster_id_a: str,
         raster_id_b: str,
+        mode: Optional[models.Mode] = None,
         normalization: OptionalNullable[
             Union[
                 Iterable[models.BandNormalization],
                 Iterable[models.BandNormalizationTypedDict],
             ]
         ] = UNSET,
+        raster_bands: OptionalNullable[Iterable[int]] = UNSET,
+        region_ids: OptionalNullable[Iterable[str]] = UNSET,
+        size_profiles: OptionalNullable[Iterable[models.SizeProfile]] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         accept_header_override: Optional[ApplyChangeDetectionAcceptEnum] = None,
@@ -74,11 +104,15 @@ class Models(BaseSDK):
     ) -> models.ApplyChangeDetectionResponse:
         r"""Apply change detection
 
-        Triggers asynchronous change-detection inference between two rasters.
+        Triggers asynchronous change-detection inference between two rasters. Returns 402 if the estimated cost exceeds the tenant's balance, unless its subscription grants unlimited credits.
 
-        :param raster_id_a:
-        :param raster_id_b:
+        :param raster_id_a: The earlier raster. The cost follows its pixels
+        :param raster_id_b: The later raster
+        :param mode: Detect changed objects (sized by size_profiles), changed areas, or both. Defaults to objects
         :param normalization: Per-band value range stretched to 8 bits, applied to both rasters. When omitted, non-8-bit rasters are stretched over their measured 2nd-98th percentiles
+        :param raster_bands: 1-based bands of both rasters fed to the model, in order, for rasters that are not 8-bit RGB
+        :param region_ids: Regions of raster A to look inside, paying only for their pixels. Omit for the whole raster
+        :param size_profiles: Sizes of the objects to detect. Defaults to every size. Not allowed with mode areas, which detects no objects
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -95,12 +129,18 @@ class Models(BaseSDK):
         else:
             base_url = self._get_url(base_url, url_variables)
 
-        request = models.ApplyChangeDetectionInputBody(
+        request = models.ChangeDetectionBody(
+            mode=mode,
             normalization=utils.get_pydantic_model(
                 normalization, OptionalNullable[List[models.BandNormalization]]
             ),
+            raster_bands=utils.unmarshal(raster_bands, OptionalNullable[List[int]]),
             raster_id_a=raster_id_a,
             raster_id_b=raster_id_b,
+            region_ids=utils.unmarshal(region_ids, OptionalNullable[List[str]]),
+            size_profiles=utils.unmarshal(
+                size_profiles, OptionalNullable[List[models.SizeProfile]]
+            ),
         )
 
         req = self._build_request(
@@ -119,7 +159,7 @@ class Models(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             get_serialized_body=lambda: utils.serialize_request_body(
-                request, False, False, "json", models.ApplyChangeDetectionInputBody
+                request, False, False, "json", models.ChangeDetectionBody
             ),
             allow_empty_value=None,
             timeout_ms=timeout_ms,
@@ -170,12 +210,16 @@ class Models(BaseSDK):
         *,
         raster_id_a: str,
         raster_id_b: str,
+        mode: Optional[models.Mode] = None,
         normalization: OptionalNullable[
             Union[
                 Iterable[models.BandNormalization],
                 Iterable[models.BandNormalizationTypedDict],
             ]
         ] = UNSET,
+        raster_bands: OptionalNullable[Iterable[int]] = UNSET,
+        region_ids: OptionalNullable[Iterable[str]] = UNSET,
+        size_profiles: OptionalNullable[Iterable[models.SizeProfile]] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         accept_header_override: Optional[ApplyChangeDetectionAcceptEnum] = None,
@@ -184,11 +228,15 @@ class Models(BaseSDK):
     ) -> models.ApplyChangeDetectionResponse:
         r"""Apply change detection
 
-        Triggers asynchronous change-detection inference between two rasters.
+        Triggers asynchronous change-detection inference between two rasters. Returns 402 if the estimated cost exceeds the tenant's balance, unless its subscription grants unlimited credits.
 
-        :param raster_id_a:
-        :param raster_id_b:
+        :param raster_id_a: The earlier raster. The cost follows its pixels
+        :param raster_id_b: The later raster
+        :param mode: Detect changed objects (sized by size_profiles), changed areas, or both. Defaults to objects
         :param normalization: Per-band value range stretched to 8 bits, applied to both rasters. When omitted, non-8-bit rasters are stretched over their measured 2nd-98th percentiles
+        :param raster_bands: 1-based bands of both rasters fed to the model, in order, for rasters that are not 8-bit RGB
+        :param region_ids: Regions of raster A to look inside, paying only for their pixels. Omit for the whole raster
+        :param size_profiles: Sizes of the objects to detect. Defaults to every size. Not allowed with mode areas, which detects no objects
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -205,12 +253,18 @@ class Models(BaseSDK):
         else:
             base_url = self._get_url(base_url, url_variables)
 
-        request = models.ApplyChangeDetectionInputBody(
+        request = models.ChangeDetectionBody(
+            mode=mode,
             normalization=utils.get_pydantic_model(
                 normalization, OptionalNullable[List[models.BandNormalization]]
             ),
+            raster_bands=utils.unmarshal(raster_bands, OptionalNullable[List[int]]),
             raster_id_a=raster_id_a,
             raster_id_b=raster_id_b,
+            region_ids=utils.unmarshal(region_ids, OptionalNullable[List[str]]),
+            size_profiles=utils.unmarshal(
+                size_profiles, OptionalNullable[List[models.SizeProfile]]
+            ),
         )
 
         req = self._build_request_async(
@@ -229,7 +283,7 @@ class Models(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             get_serialized_body=lambda: utils.serialize_request_body(
-                request, False, False, "json", models.ApplyChangeDetectionInputBody
+                request, False, False, "json", models.ChangeDetectionBody
             ),
             allow_empty_value=None,
             timeout_ms=timeout_ms,
@@ -260,6 +314,254 @@ class Models(BaseSDK):
 
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.ApplyModelResponse, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "default", "application/problem+json"):
+            return unmarshal_json_response(models.ErrorModel, http_res)
+
+        raise errors.FlyPixDefaultError("Unexpected response received", http_res)
+
+    def estimate_change_detection(
+        self,
+        *,
+        raster_id_a: str,
+        raster_id_b: str,
+        mode: Optional[models.Mode] = None,
+        normalization: OptionalNullable[
+            Union[
+                Iterable[models.BandNormalization],
+                Iterable[models.BandNormalizationTypedDict],
+            ]
+        ] = UNSET,
+        raster_bands: OptionalNullable[Iterable[int]] = UNSET,
+        region_ids: OptionalNullable[Iterable[str]] = UNSET,
+        size_profiles: OptionalNullable[Iterable[models.SizeProfile]] = UNSET,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        accept_header_override: Optional[EstimateChangeDetectionAcceptEnum] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.EstimateChangeDetectionResponse:
+        r"""Estimate change detection cost
+
+        Calculates the credit cost of change detection between two rasters, without triggering it. The cost follows raster A's pixels, or only those of `region_ids` when given.
+
+        :param raster_id_a: The earlier raster. The cost follows its pixels
+        :param raster_id_b: The later raster
+        :param mode: Detect changed objects (sized by size_profiles), changed areas, or both. Defaults to objects
+        :param normalization: Per-band value range stretched to 8 bits, applied to both rasters. When omitted, non-8-bit rasters are stretched over their measured 2nd-98th percentiles
+        :param raster_bands: 1-based bands of both rasters fed to the model, in order, for rasters that are not 8-bit RGB
+        :param region_ids: Regions of raster A to look inside, paying only for their pixels. Omit for the whole raster
+        :param size_profiles: Sizes of the objects to detect. Defaults to every size. Not allowed with mode areas, which detects no objects
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param accept_header_override: Override the default accept header for this method
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.ChangeDetectionBody(
+            mode=mode,
+            normalization=utils.get_pydantic_model(
+                normalization, OptionalNullable[List[models.BandNormalization]]
+            ),
+            raster_bands=utils.unmarshal(raster_bands, OptionalNullable[List[int]]),
+            raster_id_a=raster_id_a,
+            raster_id_b=raster_id_b,
+            region_ids=utils.unmarshal(region_ids, OptionalNullable[List[str]]),
+            size_profiles=utils.unmarshal(
+                size_profiles, OptionalNullable[List[models.SizeProfile]]
+            ),
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/v2/models/change-detection/apply/estimate",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value=accept_header_override.value
+            if accept_header_override is not None
+            else "application/json;q=1, application/problem+json;q=0",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request, False, False, "json", models.ChangeDetectionBody
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="estimate-change-detection",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["models"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.EstimateModelResponse, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "default", "application/problem+json"):
+            return unmarshal_json_response(models.ErrorModel, http_res)
+
+        raise errors.FlyPixDefaultError("Unexpected response received", http_res)
+
+    async def estimate_change_detection_async(
+        self,
+        *,
+        raster_id_a: str,
+        raster_id_b: str,
+        mode: Optional[models.Mode] = None,
+        normalization: OptionalNullable[
+            Union[
+                Iterable[models.BandNormalization],
+                Iterable[models.BandNormalizationTypedDict],
+            ]
+        ] = UNSET,
+        raster_bands: OptionalNullable[Iterable[int]] = UNSET,
+        region_ids: OptionalNullable[Iterable[str]] = UNSET,
+        size_profiles: OptionalNullable[Iterable[models.SizeProfile]] = UNSET,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        accept_header_override: Optional[EstimateChangeDetectionAcceptEnum] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.EstimateChangeDetectionResponse:
+        r"""Estimate change detection cost
+
+        Calculates the credit cost of change detection between two rasters, without triggering it. The cost follows raster A's pixels, or only those of `region_ids` when given.
+
+        :param raster_id_a: The earlier raster. The cost follows its pixels
+        :param raster_id_b: The later raster
+        :param mode: Detect changed objects (sized by size_profiles), changed areas, or both. Defaults to objects
+        :param normalization: Per-band value range stretched to 8 bits, applied to both rasters. When omitted, non-8-bit rasters are stretched over their measured 2nd-98th percentiles
+        :param raster_bands: 1-based bands of both rasters fed to the model, in order, for rasters that are not 8-bit RGB
+        :param region_ids: Regions of raster A to look inside, paying only for their pixels. Omit for the whole raster
+        :param size_profiles: Sizes of the objects to detect. Defaults to every size. Not allowed with mode areas, which detects no objects
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param accept_header_override: Override the default accept header for this method
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.ChangeDetectionBody(
+            mode=mode,
+            normalization=utils.get_pydantic_model(
+                normalization, OptionalNullable[List[models.BandNormalization]]
+            ),
+            raster_bands=utils.unmarshal(raster_bands, OptionalNullable[List[int]]),
+            raster_id_a=raster_id_a,
+            raster_id_b=raster_id_b,
+            region_ids=utils.unmarshal(region_ids, OptionalNullable[List[str]]),
+            size_profiles=utils.unmarshal(
+                size_profiles, OptionalNullable[List[models.SizeProfile]]
+            ),
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/v2/models/change-detection/apply/estimate",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value=accept_header_override.value
+            if accept_header_override is not None
+            else "application/json;q=1, application/problem+json;q=0",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request, False, False, "json", models.ChangeDetectionBody
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="estimate-change-detection",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["models"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.EstimateModelResponse, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.FlyPixDefaultError(
@@ -487,10 +789,203 @@ class Models(BaseSDK):
 
         raise errors.FlyPixDefaultError("Unexpected response received", http_res)
 
+    def count_models_for_project(
+        self,
+        *,
+        project_id: str,
+        filter_: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        accept_header_override: Optional[CountModelsForProjectAcceptEnum] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.CountModelsForProjectResponse:
+        r"""Count models for project
+
+        Counts what the list would return across every page, with the same filter.
+
+        :param project_id:
+        :param filter_: Comma-separated field:operator:value clauses, the same the list takes
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param accept_header_override: Override the default accept header for this method
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.CountModelsForProjectRequest(
+            project_id=project_id,
+            filter_=filter_,
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/v2/models/for-project/{project_id}/count",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value=accept_header_override.value
+            if accept_header_override is not None
+            else "application/json;q=1, application/problem+json;q=0",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="count-models-for-project",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["models"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.CountResponse, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "default", "application/problem+json"):
+            return unmarshal_json_response(models.ErrorModel, http_res)
+
+        raise errors.FlyPixDefaultError("Unexpected response received", http_res)
+
+    async def count_models_for_project_async(
+        self,
+        *,
+        project_id: str,
+        filter_: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        accept_header_override: Optional[CountModelsForProjectAcceptEnum] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.CountModelsForProjectResponse:
+        r"""Count models for project
+
+        Counts what the list would return across every page, with the same filter.
+
+        :param project_id:
+        :param filter_: Comma-separated field:operator:value clauses, the same the list takes
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param accept_header_override: Override the default accept header for this method
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.CountModelsForProjectRequest(
+            project_id=project_id,
+            filter_=filter_,
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/v2/models/for-project/{project_id}/count",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value=accept_header_override.value
+            if accept_header_override is not None
+            else "application/json;q=1, application/problem+json;q=0",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="count-models-for-project",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["models"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.CountResponse, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "default", "application/problem+json"):
+            return unmarshal_json_response(models.ErrorModel, http_res)
+
+        raise errors.FlyPixDefaultError("Unexpected response received", http_res)
+
     def get_models_for_tenant(
         self,
         *,
-        tenant_id: str,
         filter_: Optional[str] = None,
         sort: Optional[str] = None,
         offset: Optional[int] = 0,
@@ -503,9 +998,8 @@ class Models(BaseSDK):
     ) -> models.GetModelsForTenantResponse:
         r"""List tenant models
 
-        Lists the models available in a tenant.
+        Lists the models available in the API key's tenant.
 
-        :param tenant_id:
         :param filter_: Comma-separated field:operator:value clauses, e.g. status:eq:FAILED
         :param sort: Comma-separated field:asc|desc clauses, e.g. created_at:desc
         :param offset:
@@ -527,7 +1021,6 @@ class Models(BaseSDK):
             base_url = self._get_url(base_url, url_variables)
 
         request = models.GetModelsForTenantRequest(
-            tenant_id=tenant_id,
             filter_=filter_,
             sort=sort,
             offset=offset,
@@ -536,12 +1029,12 @@ class Models(BaseSDK):
 
         req = self._build_request(
             method="GET",
-            path="/v2/models/for-tenant/{tenant_id}",
+            path="/v2/models/for-tenant",
             base_url=base_url,
             url_variables=url_variables,
             request=request,
             request_body_required=False,
-            request_has_path_params=True,
+            request_has_path_params=False,
             request_has_query_params=True,
             user_agent_header="user-agent",
             accept_header_value=accept_header_override.value
@@ -596,7 +1089,6 @@ class Models(BaseSDK):
     async def get_models_for_tenant_async(
         self,
         *,
-        tenant_id: str,
         filter_: Optional[str] = None,
         sort: Optional[str] = None,
         offset: Optional[int] = 0,
@@ -609,9 +1101,8 @@ class Models(BaseSDK):
     ) -> models.GetModelsForTenantResponse:
         r"""List tenant models
 
-        Lists the models available in a tenant.
+        Lists the models available in the API key's tenant.
 
-        :param tenant_id:
         :param filter_: Comma-separated field:operator:value clauses, e.g. status:eq:FAILED
         :param sort: Comma-separated field:asc|desc clauses, e.g. created_at:desc
         :param offset:
@@ -633,6 +1124,411 @@ class Models(BaseSDK):
             base_url = self._get_url(base_url, url_variables)
 
         request = models.GetModelsForTenantRequest(
+            filter_=filter_,
+            sort=sort,
+            offset=offset,
+            limit=limit,
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/v2/models/for-tenant",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value=accept_header_override.value
+            if accept_header_override is not None
+            else "application/json;q=1, application/problem+json;q=0",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="get-models-for-tenant",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["models"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(List[models.PrivateModelResponse], http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "default", "application/problem+json"):
+            return unmarshal_json_response(models.ErrorModel, http_res)
+
+        raise errors.FlyPixDefaultError("Unexpected response received", http_res)
+
+    def count_models_for_tenant(
+        self,
+        *,
+        filter_: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        accept_header_override: Optional[CountModelsForTenantAcceptEnum] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.CountModelsForTenantResponse:
+        r"""Count models for tenant
+
+        Counts what the list would return across every page, with the same filter.
+
+        :param filter_: Comma-separated field:operator:value clauses, the same the list takes
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param accept_header_override: Override the default accept header for this method
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.CountModelsForTenantRequest(
+            filter_=filter_,
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/v2/models/for-tenant/count",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value=accept_header_override.value
+            if accept_header_override is not None
+            else "application/json;q=1, application/problem+json;q=0",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="count-models-for-tenant",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["models"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.CountResponse, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "default", "application/problem+json"):
+            return unmarshal_json_response(models.ErrorModel, http_res)
+
+        raise errors.FlyPixDefaultError("Unexpected response received", http_res)
+
+    async def count_models_for_tenant_async(
+        self,
+        *,
+        filter_: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        accept_header_override: Optional[CountModelsForTenantAcceptEnum] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.CountModelsForTenantResponse:
+        r"""Count models for tenant
+
+        Counts what the list would return across every page, with the same filter.
+
+        :param filter_: Comma-separated field:operator:value clauses, the same the list takes
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param accept_header_override: Override the default accept header for this method
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.CountModelsForTenantRequest(
+            filter_=filter_,
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/v2/models/for-tenant/count",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value=accept_header_override.value
+            if accept_header_override is not None
+            else "application/json;q=1, application/problem+json;q=0",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="count-models-for-tenant",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["models"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.CountResponse, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "default", "application/problem+json"):
+            return unmarshal_json_response(models.ErrorModel, http_res)
+
+        raise errors.FlyPixDefaultError("Unexpected response received", http_res)
+
+    @deprecated(
+        "warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+    )
+    def get_models_for_tenant_by_tenant_id(
+        self,
+        *,
+        tenant_id: str,
+        filter_: Optional[str] = None,
+        sort: Optional[str] = None,
+        offset: Optional[int] = 0,
+        limit: Optional[int] = 200,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        accept_header_override: Optional[GetModelsForTenantByTenantIdAcceptEnum] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.GetModelsForTenantByTenantIDResponse:
+        r"""List tenant models
+
+        Lists the models available in the API key's tenant. Deprecated: use `/v2/models/for-tenant`, which takes the tenant from the API key.
+
+        :param tenant_id: The API key's tenant
+        :param filter_: Comma-separated field:operator:value clauses, e.g. status:eq:FAILED
+        :param sort: Comma-separated field:asc|desc clauses, e.g. created_at:desc
+        :param offset:
+        :param limit:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param accept_header_override: Override the default accept header for this method
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.GetModelsForTenantByTenantIDRequest(
+            tenant_id=tenant_id,
+            filter_=filter_,
+            sort=sort,
+            offset=offset,
+            limit=limit,
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/v2/models/for-tenant/{tenant_id}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value=accept_header_override.value
+            if accept_header_override is not None
+            else "application/json;q=1, application/problem+json;q=0",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="get-models-for-tenant-by-tenant-id",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["models"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(List[models.PrivateModelResponse], http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "default", "application/problem+json"):
+            return unmarshal_json_response(models.ErrorModel, http_res)
+
+        raise errors.FlyPixDefaultError("Unexpected response received", http_res)
+
+    @deprecated(
+        "warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+    )
+    async def get_models_for_tenant_by_tenant_id_async(
+        self,
+        *,
+        tenant_id: str,
+        filter_: Optional[str] = None,
+        sort: Optional[str] = None,
+        offset: Optional[int] = 0,
+        limit: Optional[int] = 200,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        accept_header_override: Optional[GetModelsForTenantByTenantIdAcceptEnum] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.GetModelsForTenantByTenantIDResponse:
+        r"""List tenant models
+
+        Lists the models available in the API key's tenant. Deprecated: use `/v2/models/for-tenant`, which takes the tenant from the API key.
+
+        :param tenant_id: The API key's tenant
+        :param filter_: Comma-separated field:operator:value clauses, e.g. status:eq:FAILED
+        :param sort: Comma-separated field:asc|desc clauses, e.g. created_at:desc
+        :param offset:
+        :param limit:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param accept_header_override: Override the default accept header for this method
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.GetModelsForTenantByTenantIDRequest(
             tenant_id=tenant_id,
             filter_=filter_,
             sort=sort,
@@ -671,7 +1567,7 @@ class Models(BaseSDK):
             hook_ctx=HookContext(
                 config=self.sdk_configuration,
                 base_url=base_url or "",
-                operation_id="get-models-for-tenant",
+                operation_id="get-models-for-tenant-by-tenant-id",
                 oauth2_scopes=None,
                 security_source=self.sdk_configuration.security,
                 tags=["models"],
@@ -870,194 +1766,6 @@ class Models(BaseSDK):
 
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(List[models.PrivateModelResponse], http_res)
-        if utils.match_response(http_res, "4XX", "*"):
-            http_res_text = await utils.stream_to_text_async(http_res)
-            raise errors.FlyPixDefaultError(
-                "API error occurred", http_res, http_res_text
-            )
-        if utils.match_response(http_res, "5XX", "*"):
-            http_res_text = await utils.stream_to_text_async(http_res)
-            raise errors.FlyPixDefaultError(
-                "API error occurred", http_res, http_res_text
-            )
-        if utils.match_response(http_res, "default", "application/problem+json"):
-            return unmarshal_json_response(models.ErrorModel, http_res)
-
-        raise errors.FlyPixDefaultError("Unexpected response received", http_res)
-
-    def get_inference_status(
-        self,
-        *,
-        inference_id: str,
-        retries: OptionalNullable[utils.RetryConfig] = UNSET,
-        server_url: Optional[str] = None,
-        accept_header_override: Optional[GetInferenceStatusAcceptEnum] = None,
-        timeout_ms: Optional[int] = None,
-        http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.GetInferenceStatusResponse:
-        r"""Get inference status
-
-        Returns the current status of an inference from applying a model.
-
-        :param inference_id:
-        :param retries: Override the default retry configuration for this method
-        :param server_url: Override the default server URL for this method
-        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
-        :param accept_header_override: Override the default accept header for this method
-        :param http_headers: Additional headers to set or replace on requests.
-        """
-        base_url = None
-        url_variables = None
-        if timeout_ms is None:
-            timeout_ms = self.sdk_configuration.timeout_ms
-
-        if server_url is not None:
-            base_url = server_url
-        else:
-            base_url = self._get_url(base_url, url_variables)
-
-        request = models.GetInferenceStatusRequest(
-            inference_id=inference_id,
-        )
-
-        req = self._build_request(
-            method="GET",
-            path="/v2/models/inference/{inference_id}",
-            base_url=base_url,
-            url_variables=url_variables,
-            request=request,
-            request_body_required=False,
-            request_has_path_params=True,
-            request_has_query_params=True,
-            user_agent_header="user-agent",
-            accept_header_value=accept_header_override.value
-            if accept_header_override is not None
-            else "application/json;q=1, application/problem+json;q=0",
-            http_headers=http_headers,
-            security=self.sdk_configuration.security,
-            allow_empty_value=None,
-            timeout_ms=timeout_ms,
-        )
-
-        if retries == UNSET:
-            if self.sdk_configuration.retry_config is not UNSET:
-                retries = self.sdk_configuration.retry_config
-
-        retry_config = None
-        if isinstance(retries, utils.RetryConfig):
-            retry_config = (retries, ["429", "500", "502", "503", "504"])
-
-        http_res = self.do_request(
-            hook_ctx=HookContext(
-                config=self.sdk_configuration,
-                base_url=base_url or "",
-                operation_id="get-inference-status",
-                oauth2_scopes=None,
-                security_source=self.sdk_configuration.security,
-                tags=["models"],
-                extensions=None,
-            ),
-            request=req,
-            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
-            retry_config=retry_config,
-        )
-
-        if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.ApplyModelResponse, http_res)
-        if utils.match_response(http_res, "4XX", "*"):
-            http_res_text = utils.stream_to_text(http_res)
-            raise errors.FlyPixDefaultError(
-                "API error occurred", http_res, http_res_text
-            )
-        if utils.match_response(http_res, "5XX", "*"):
-            http_res_text = utils.stream_to_text(http_res)
-            raise errors.FlyPixDefaultError(
-                "API error occurred", http_res, http_res_text
-            )
-        if utils.match_response(http_res, "default", "application/problem+json"):
-            return unmarshal_json_response(models.ErrorModel, http_res)
-
-        raise errors.FlyPixDefaultError("Unexpected response received", http_res)
-
-    async def get_inference_status_async(
-        self,
-        *,
-        inference_id: str,
-        retries: OptionalNullable[utils.RetryConfig] = UNSET,
-        server_url: Optional[str] = None,
-        accept_header_override: Optional[GetInferenceStatusAcceptEnum] = None,
-        timeout_ms: Optional[int] = None,
-        http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.GetInferenceStatusResponse:
-        r"""Get inference status
-
-        Returns the current status of an inference from applying a model.
-
-        :param inference_id:
-        :param retries: Override the default retry configuration for this method
-        :param server_url: Override the default server URL for this method
-        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
-        :param accept_header_override: Override the default accept header for this method
-        :param http_headers: Additional headers to set or replace on requests.
-        """
-        base_url = None
-        url_variables = None
-        if timeout_ms is None:
-            timeout_ms = self.sdk_configuration.timeout_ms
-
-        if server_url is not None:
-            base_url = server_url
-        else:
-            base_url = self._get_url(base_url, url_variables)
-
-        request = models.GetInferenceStatusRequest(
-            inference_id=inference_id,
-        )
-
-        req = self._build_request_async(
-            method="GET",
-            path="/v2/models/inference/{inference_id}",
-            base_url=base_url,
-            url_variables=url_variables,
-            request=request,
-            request_body_required=False,
-            request_has_path_params=True,
-            request_has_query_params=True,
-            user_agent_header="user-agent",
-            accept_header_value=accept_header_override.value
-            if accept_header_override is not None
-            else "application/json;q=1, application/problem+json;q=0",
-            http_headers=http_headers,
-            security=self.sdk_configuration.security,
-            allow_empty_value=None,
-            timeout_ms=timeout_ms,
-        )
-
-        if retries == UNSET:
-            if self.sdk_configuration.retry_config is not UNSET:
-                retries = self.sdk_configuration.retry_config
-
-        retry_config = None
-        if isinstance(retries, utils.RetryConfig):
-            retry_config = (retries, ["429", "500", "502", "503", "504"])
-
-        http_res = await self.do_request_async(
-            hook_ctx=HookContext(
-                config=self.sdk_configuration,
-                base_url=base_url or "",
-                operation_id="get-inference-status",
-                oauth2_scopes=None,
-                security_source=self.sdk_configuration.security,
-                tags=["models"],
-                extensions=None,
-            ),
-            request=req,
-            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
-            retry_config=retry_config,
-        )
-
-        if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.ApplyModelResponse, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.FlyPixDefaultError(
@@ -1435,11 +2143,203 @@ class Models(BaseSDK):
 
         raise errors.FlyPixDefaultError("Unexpected response received", http_res)
 
+    def get_model(
+        self,
+        *,
+        model_id: str,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        accept_header_override: Optional[GetModelAcceptEnum] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.GetModelResponse:
+        r"""Get model
+
+        Returns one model.
+
+        :param model_id:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param accept_header_override: Override the default accept header for this method
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.GetModelRequest(
+            model_id=model_id,
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/v2/models/{model_id}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value=accept_header_override.value
+            if accept_header_override is not None
+            else "application/json;q=1, application/problem+json;q=0",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="get-model",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["models"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.PrivateModelResponse, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "default", "application/problem+json"):
+            return unmarshal_json_response(models.ErrorModel, http_res)
+
+        raise errors.FlyPixDefaultError("Unexpected response received", http_res)
+
+    async def get_model_async(
+        self,
+        *,
+        model_id: str,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        accept_header_override: Optional[GetModelAcceptEnum] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.GetModelResponse:
+        r"""Get model
+
+        Returns one model.
+
+        :param model_id:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param accept_header_override: Override the default accept header for this method
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.GetModelRequest(
+            model_id=model_id,
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/v2/models/{model_id}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value=accept_header_override.value
+            if accept_header_override is not None
+            else "application/json;q=1, application/problem+json;q=0",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="get-model",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["models"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.PrivateModelResponse, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "default", "application/problem+json"):
+            return unmarshal_json_response(models.ErrorModel, http_res)
+
+        raise errors.FlyPixDefaultError("Unexpected response received", http_res)
+
     def apply_model_on_raster(
         self,
         *,
         model_id: str,
         raster_id: str,
+        inference_params: Optional[
+            Union[models.InferenceParams, models.InferenceParamsTypedDict]
+        ] = None,
+        region_ids: OptionalNullable[Iterable[str]] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         accept_header_override: Optional[ApplyModelOnRasterAcceptEnum] = None,
@@ -1448,10 +2348,12 @@ class Models(BaseSDK):
     ) -> models.ApplyModelOnRasterResponse:
         r"""Apply model to raster
 
-        Triggers asynchronous inference of a model on a raster. Returns 402 if the estimated cost exceeds the tenant's balance, unless its subscription grants unlimited credits.
+        Triggers asynchronous inference of a model on a raster, or only inside some of its regions. `orion` as the model id finds objects like an example one, with no trained model. Returns 402 if the estimated cost exceeds the tenant's balance, unless its subscription grants unlimited credits.
 
-        :param model_id:
+        :param model_id: A model id, or \"orion\" to find objects like an example one with no trained model
         :param raster_id:
+        :param inference_params:
+        :param region_ids: Run only inside these regions of the raster, and pay only for their pixels. Omit to run on the whole raster
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1470,8 +2372,12 @@ class Models(BaseSDK):
 
         request = models.ApplyModelOnRasterRequest(
             model_id=model_id,
-            body=models.ApplyModelInputBody(
+            body=models.ApplyModelBody(
+                inference_params=utils.get_pydantic_model(
+                    inference_params, Optional[models.InferenceParams]
+                ),
                 raster_id=raster_id,
+                region_ids=utils.unmarshal(region_ids, OptionalNullable[List[str]]),
             ),
         )
 
@@ -1491,7 +2397,7 @@ class Models(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             get_serialized_body=lambda: utils.serialize_request_body(
-                request.body, False, False, "json", models.ApplyModelInputBody
+                request.body, False, False, "json", models.ApplyModelBody
             ),
             allow_empty_value=None,
             timeout_ms=timeout_ms,
@@ -1542,6 +2448,10 @@ class Models(BaseSDK):
         *,
         model_id: str,
         raster_id: str,
+        inference_params: Optional[
+            Union[models.InferenceParams, models.InferenceParamsTypedDict]
+        ] = None,
+        region_ids: OptionalNullable[Iterable[str]] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         accept_header_override: Optional[ApplyModelOnRasterAcceptEnum] = None,
@@ -1550,10 +2460,12 @@ class Models(BaseSDK):
     ) -> models.ApplyModelOnRasterResponse:
         r"""Apply model to raster
 
-        Triggers asynchronous inference of a model on a raster. Returns 402 if the estimated cost exceeds the tenant's balance, unless its subscription grants unlimited credits.
+        Triggers asynchronous inference of a model on a raster, or only inside some of its regions. `orion` as the model id finds objects like an example one, with no trained model. Returns 402 if the estimated cost exceeds the tenant's balance, unless its subscription grants unlimited credits.
 
-        :param model_id:
+        :param model_id: A model id, or \"orion\" to find objects like an example one with no trained model
         :param raster_id:
+        :param inference_params:
+        :param region_ids: Run only inside these regions of the raster, and pay only for their pixels. Omit to run on the whole raster
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1572,8 +2484,12 @@ class Models(BaseSDK):
 
         request = models.ApplyModelOnRasterRequest(
             model_id=model_id,
-            body=models.ApplyModelInputBody(
+            body=models.ApplyModelBody(
+                inference_params=utils.get_pydantic_model(
+                    inference_params, Optional[models.InferenceParams]
+                ),
                 raster_id=raster_id,
+                region_ids=utils.unmarshal(region_ids, OptionalNullable[List[str]]),
             ),
         )
 
@@ -1593,7 +2509,7 @@ class Models(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             get_serialized_body=lambda: utils.serialize_request_body(
-                request.body, False, False, "json", models.ApplyModelInputBody
+                request.body, False, False, "json", models.ApplyModelBody
             ),
             allow_empty_value=None,
             timeout_ms=timeout_ms,
@@ -1644,6 +2560,10 @@ class Models(BaseSDK):
         *,
         model_id: str,
         raster_id: str,
+        inference_params: Optional[
+            Union[models.InferenceParams, models.InferenceParamsTypedDict]
+        ] = None,
+        region_ids: OptionalNullable[Iterable[str]] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         accept_header_override: Optional[
@@ -1654,10 +2574,12 @@ class Models(BaseSDK):
     ) -> models.EstimateModelApplicationOnFileResponse:
         r"""Estimate model application cost
 
-        Calculates the credit cost to apply a model on a raster, without triggering it.
+        Calculates the credit cost to apply a model on a raster, without triggering it. Takes the same body as applying it.
 
-        :param model_id:
+        :param model_id: A model id, or \"orion\"
         :param raster_id:
+        :param inference_params:
+        :param region_ids: Run only inside these regions of the raster, and pay only for their pixels. Omit to run on the whole raster
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1676,8 +2598,12 @@ class Models(BaseSDK):
 
         request = models.EstimateModelApplicationOnFileRequest(
             model_id=model_id,
-            body=models.EstimateModelApplicationInputBody(
+            body=models.ApplyModelBody(
+                inference_params=utils.get_pydantic_model(
+                    inference_params, Optional[models.InferenceParams]
+                ),
                 raster_id=raster_id,
+                region_ids=utils.unmarshal(region_ids, OptionalNullable[List[str]]),
             ),
         )
 
@@ -1697,11 +2623,7 @@ class Models(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             get_serialized_body=lambda: utils.serialize_request_body(
-                request.body,
-                False,
-                False,
-                "json",
-                models.EstimateModelApplicationInputBody,
+                request.body, False, False, "json", models.ApplyModelBody
             ),
             allow_empty_value=None,
             timeout_ms=timeout_ms,
@@ -1752,6 +2674,10 @@ class Models(BaseSDK):
         *,
         model_id: str,
         raster_id: str,
+        inference_params: Optional[
+            Union[models.InferenceParams, models.InferenceParamsTypedDict]
+        ] = None,
+        region_ids: OptionalNullable[Iterable[str]] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         accept_header_override: Optional[
@@ -1762,10 +2688,12 @@ class Models(BaseSDK):
     ) -> models.EstimateModelApplicationOnFileResponse:
         r"""Estimate model application cost
 
-        Calculates the credit cost to apply a model on a raster, without triggering it.
+        Calculates the credit cost to apply a model on a raster, without triggering it. Takes the same body as applying it.
 
-        :param model_id:
+        :param model_id: A model id, or \"orion\"
         :param raster_id:
+        :param inference_params:
+        :param region_ids: Run only inside these regions of the raster, and pay only for their pixels. Omit to run on the whole raster
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1784,8 +2712,12 @@ class Models(BaseSDK):
 
         request = models.EstimateModelApplicationOnFileRequest(
             model_id=model_id,
-            body=models.EstimateModelApplicationInputBody(
+            body=models.ApplyModelBody(
+                inference_params=utils.get_pydantic_model(
+                    inference_params, Optional[models.InferenceParams]
+                ),
                 raster_id=raster_id,
+                region_ids=utils.unmarshal(region_ids, OptionalNullable[List[str]]),
             ),
         )
 
@@ -1805,11 +2737,7 @@ class Models(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             get_serialized_body=lambda: utils.serialize_request_body(
-                request.body,
-                False,
-                False,
-                "json",
-                models.EstimateModelApplicationInputBody,
+                request.body, False, False, "json", models.ApplyModelBody
             ),
             allow_empty_value=None,
             timeout_ms=timeout_ms,
@@ -1840,6 +2768,194 @@ class Models(BaseSDK):
 
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.EstimateModelResponse, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "default", "application/problem+json"):
+            return unmarshal_json_response(models.ErrorModel, http_res)
+
+        raise errors.FlyPixDefaultError("Unexpected response received", http_res)
+
+    def get_model_classes(
+        self,
+        *,
+        model_id: str,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        accept_header_override: Optional[GetModelClassesAcceptEnum] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.GetModelClassesResponse:
+        r"""Get model classes
+
+        Returns the classes a model produces, which applying it creates in the raster's project when missing.
+
+        :param model_id:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param accept_header_override: Override the default accept header for this method
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.GetModelClassesRequest(
+            model_id=model_id,
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/v2/models/{model_id}/classes",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value=accept_header_override.value
+            if accept_header_override is not None
+            else "application/json;q=1, application/problem+json;q=0",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="get-model-classes",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["models"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.ModelClassesResponse, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "default", "application/problem+json"):
+            return unmarshal_json_response(models.ErrorModel, http_res)
+
+        raise errors.FlyPixDefaultError("Unexpected response received", http_res)
+
+    async def get_model_classes_async(
+        self,
+        *,
+        model_id: str,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        accept_header_override: Optional[GetModelClassesAcceptEnum] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.GetModelClassesResponse:
+        r"""Get model classes
+
+        Returns the classes a model produces, which applying it creates in the raster's project when missing.
+
+        :param model_id:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param accept_header_override: Override the default accept header for this method
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.GetModelClassesRequest(
+            model_id=model_id,
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/v2/models/{model_id}/classes",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value=accept_header_override.value
+            if accept_header_override is not None
+            else "application/json;q=1, application/problem+json;q=0",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="get-model-classes",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["models"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.ModelClassesResponse, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.FlyPixDefaultError(

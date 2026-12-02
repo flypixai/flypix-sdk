@@ -18,6 +18,8 @@ class ClassResponseTypedDict(TypedDict):
     class_id: str
     color: str
     name: str
+    project_id: str
+    tenant_id: str
     dollar_schema: NotRequired[str]
     r"""A URL to the JSON Schema for this object."""
 
@@ -28,6 +30,10 @@ class ClassResponse(BaseModel):
     color: str
 
     name: str
+
+    project_id: str
+
+    tenant_id: str
 
     dollar_schema: Annotated[Optional[str], pydantic.Field(alias="$schema")] = None
     r"""A URL to the JSON Schema for this object."""

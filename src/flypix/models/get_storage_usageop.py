@@ -6,20 +6,8 @@ from .getstorageusageoutputbody import (
     GetStorageUsageOutputBody,
     GetStorageUsageOutputBodyTypedDict,
 )
-from flypix.types import BaseModel
-from flypix.utils import FieldMetadata, PathParamMetadata
 from typing import Union
-from typing_extensions import Annotated, TypeAliasType, TypedDict
-
-
-class GetStorageUsageRequestTypedDict(TypedDict):
-    tenant_id: str
-
-
-class GetStorageUsageRequest(BaseModel):
-    tenant_id: Annotated[
-        str, FieldMetadata(path=PathParamMetadata(style="simple", explode=False))
-    ]
+from typing_extensions import TypeAliasType
 
 
 GetStorageUsageResponseTypedDict = TypeAliasType(

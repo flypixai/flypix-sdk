@@ -1,0 +1,14 @@
+# FileResponse
+
+
+## Fields
+
+| Field                                                                | Type                                                                 | Required                                                             | Description                                                          |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `created_at`                                                         | [date](https://docs.python.org/3/library/datetime.html#date-objects) | :heavy_check_mark:                                                   | N/A                                                                  |
+| `extension`                                                          | *str*                                                                | :heavy_check_mark:                                                   | N/A                                                                  |
+| `file_id`                                                            | *str*                                                                | :heavy_check_mark:                                                   | N/A                                                                  |
+| `name`                                                               | *str*                                                                | :heavy_check_mark:                                                   | N/A                                                                  |
+| `size`                                                               | *Nullable[int]*                                                      | :heavy_check_mark:                                                   | Size in bytes, unknown until the file is processed                   |
+| `status`                                                             | *str*                                                                | :heavy_check_mark:                                                   | N/A                                                                  |
+| `type`                                                               | *Nullable[str]*                                                      | :heavy_check_mark:                                                   | N/A                                                                  |
