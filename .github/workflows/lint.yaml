@@ -30,8 +30,8 @@ jobs:
       - uses: astral-sh/setup-uv@v5
       - name: Install dev dependencies
         run: uv sync --group dev
-      - name: mypy
-        run: uv run mypy src
+      - name: ty
+        run: uv run ty check src
       - name: pyright
         run: uv run pyright
       - name: pylint
