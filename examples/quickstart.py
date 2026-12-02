@@ -125,7 +125,7 @@ def wait_for_inference(client: Flypix, inference_id: str) -> None:
     print("Waiting for inference to finish...")
     deadline = time.monotonic() + POLL_TIMEOUT
     while time.monotonic() < deadline:
-        status = client.models.get_inference_status(inference_id=inference_id).status
+        status = client.inferences.get_inference(inference_id=inference_id).status
         print(f"  inference status: {status}")
         if status == "FINISHED":
             return

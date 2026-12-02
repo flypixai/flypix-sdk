@@ -19,19 +19,18 @@ from typing_extensions import Annotated, NotRequired, TypeAliasType, TypedDict
 
 
 class FilesUploadV2RequestTypedDict(TypedDict):
-    tenant_id: str
     project_id: str
     filename: str
     body: Union[bytes, IO[bytes], io.IOBase]
+    tenant_id: NotRequired[str]
+    r"""Ignored but for a check: the tenant is the API key's"""
     folder_id: NotRequired[str]
+    description: NotRequired[str]
+    r"""Description of the raster the file becomes"""
     content_length: NotRequired[str]
 
 
 class FilesUploadV2Request(BaseModel):
-    tenant_id: Annotated[
-        str, FieldMetadata(query=QueryParamMetadata(style="form", explode=False))
-    ]
-
     project_id: Annotated[
         str, FieldMetadata(query=QueryParamMetadata(style="form", explode=False))
     ]
@@ -42,10 +41,22 @@ class FilesUploadV2Request(BaseModel):
 
     body: Annotated[Union[bytes, IO[bytes], io.IOBase], FieldMetadata(request=True)]
 
+    tenant_id: Annotated[
+        Optional[str],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=False)),
+    ] = None
+    r"""Ignored but for a check: the tenant is the API key's"""
+
     folder_id: Annotated[
         Optional[str],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=False)),
     ] = None
+
+    description: Annotated[
+        Optional[str],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=False)),
+    ] = None
+    r"""Description of the raster the file becomes"""
 
     content_length: Annotated[
         Optional[str],
@@ -58,7 +69,9 @@ class FilesUploadV2Request(BaseModel):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["folder_id", "Content-Length"])
+        optional_fields = set(
+            ["tenant_id", "folder_id", "description", "Content-Length"]
+        )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

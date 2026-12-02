@@ -5,6 +5,9 @@ from .errormodel import ErrorModel, ErrorModelTypedDict
 from .rasterresponse import RasterResponse, RasterResponseTypedDict
 from flypix.types import (
     BaseModel,
+    Nullable,
+    OptionalNullable,
+    UNSET,
     UNSET_SENTINEL,
     current_exclude_none,
     serialize_with_info,
@@ -13,8 +16,15 @@ from flypix.types.basemodel import current_filtered_dump
 from flypix.utils import FieldMetadata, PathParamMetadata, QueryParamMetadata
 import pydantic
 from pydantic import model_serializer
-from typing import List, Optional, Union
+from typing import List, Literal, Optional, Union
 from typing_extensions import Annotated, NotRequired, TypeAliasType, TypedDict
+
+
+GetRastersForProjectExpand = Literal[
+    "file",
+    "processed_file",
+    "reprojected_file",
+]
 
 
 class GetRastersForProjectRequestTypedDict(TypedDict):
@@ -27,6 +37,8 @@ class GetRastersForProjectRequestTypedDict(TypedDict):
     r"""Comma-separated field:asc|desc clauses, e.g. created_at:desc"""
     offset: NotRequired[int]
     limit: NotRequired[int]
+    expand: NotRequired[Nullable[List[GetRastersForProjectExpand]]]
+    r"""Embed the raster's files in each raster's expanded field, comma-separated"""
 
 
 class GetRastersForProjectRequest(BaseModel):
@@ -63,12 +75,21 @@ class GetRastersForProjectRequest(BaseModel):
         FieldMetadata(query=QueryParamMetadata(style="form", explode=False)),
     ] = 200
 
+    expand: Annotated[
+        OptionalNullable[List[GetRastersForProjectExpand]],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=False)),
+    ] = UNSET
+    r"""Embed the raster's files in each raster's expanded field, comma-separated"""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["folder_id", "filter", "sort", "offset", "limit"])
+        optional_fields = set(
+            ["folder_id", "filter", "sort", "offset", "limit", "expand"]
+        )
+        nullable_fields = set(["expand"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -79,9 +100,17 @@ class GetRastersForProjectRequest(BaseModel):
             if k not in serialized and n not in serialized and skip_filtered:
                 continue
             val = serialized.get(k, serialized.get(n))
+            is_nullable_and_explicitly_set = (
+                k in nullable_fields
+                and (self.__pydantic_fields_set__.intersection({n}))  # pylint: disable=no-member
+            )
 
             if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
+                if (
+                    val is not None
+                    or k not in optional_fields
+                    or is_nullable_and_explicitly_set
+                ):
                     m[k] = val
 
         return m

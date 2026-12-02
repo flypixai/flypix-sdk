@@ -1,0 +1,13 @@
+# UpdateDatasetInputBody
+
+
+## Fields
+
+| Field                                                                             | Type                                                                              | Required                                                                          | Description                                                                       |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `alpha_band`                                                                      | *Optional[int]*                                                                   | :heavy_minus_sign:                                                                | 1-based band that masks out no-data pixels; 0 removes it                          |
+| `class_ids`                                                                       | List[*str*]                                                                       | :heavy_minus_sign:                                                                | Replaces the classes to train on                                                  |
+| `description`                                                                     | *Optional[str]*                                                                   | :heavy_minus_sign:                                                                | "" removes it                                                                     |
+| `name`                                                                            | *Optional[str]*                                                                   | :heavy_minus_sign:                                                                | N/A                                                                               |
+| `normalization`                                                                   | List[[models.BandNormalization](../models/bandnormalization.md)]                  | :heavy_minus_sign:                                                                | Replaces the per-band value range stretched to 8 bits; [] turns normalization off |
+| `raster_bands`                                                                    | List[*int*]                                                                       | :heavy_minus_sign:                                                                | Replaces the 1-based raster bands to train on, in order                           |

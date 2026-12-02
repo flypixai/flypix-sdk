@@ -17,9 +17,9 @@ class BandNormalizationTypedDict(TypedDict):
     band: int
     r"""1-based raster band"""
     max: NotRequired[float]
-    r"""Value mapped to 255. Measured over both rasters (98th percentile) when unset"""
+    r"""Value mapped to 255. Measured (98th percentile) when unset"""
     min: NotRequired[float]
-    r"""Value mapped to 0. Measured over both rasters (2nd percentile) when unset"""
+    r"""Value mapped to 0. Measured (2nd percentile) when unset"""
 
 
 class BandNormalization(BaseModel):
@@ -27,10 +27,10 @@ class BandNormalization(BaseModel):
     r"""1-based raster band"""
 
     max: Optional[float] = None
-    r"""Value mapped to 255. Measured over both rasters (98th percentile) when unset"""
+    r"""Value mapped to 255. Measured (98th percentile) when unset"""
 
     min: Optional[float] = None
-    r"""Value mapped to 0. Measured over both rasters (2nd percentile) when unset"""
+    r"""Value mapped to 0. Measured (2nd percentile) when unset"""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

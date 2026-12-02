@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 from .cograstersource import COGRasterSource, COGRasterSourceTypedDict
+from .expandedfiles import ExpandedFiles, ExpandedFilesTypedDict
 from .osmrastersource import OSMRasterSource, OSMRasterSourceTypedDict
 from .uploadrastersource import UploadRasterSource, UploadRasterSourceTypedDict
 from .wmtsrastersource import WMTSRasterSource, WMTSRasterSourceTypedDict
@@ -74,6 +75,7 @@ Source = Annotated[
 
 class RasterResponseTypedDict(TypedDict):
     created_at: datetime
+    description: str
     folder_id: Nullable[str]
     name: str
     project_id: Nullable[str]
@@ -83,10 +85,13 @@ class RasterResponseTypedDict(TypedDict):
     tenant_id: str
     dollar_schema: NotRequired[str]
     r"""A URL to the JSON Schema for this object."""
+    expanded: NotRequired[ExpandedFilesTypedDict]
 
 
 class RasterResponse(BaseModel):
     created_at: datetime
+
+    description: str
 
     folder_id: Nullable[str]
 
@@ -105,12 +110,14 @@ class RasterResponse(BaseModel):
     dollar_schema: Annotated[Optional[str], pydantic.Field(alias="$schema")] = None
     r"""A URL to the JSON Schema for this object."""
 
+    expanded: Optional[ExpandedFiles] = None
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["$schema"])
+        optional_fields = set(["$schema", "expanded"])
         nullable_fields = set(["folder_id", "project_id"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()

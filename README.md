@@ -231,15 +231,29 @@ with Flypix(
 
 * [get_custom_flow_runs_for_project](docs/sdks/customflows/README.md#get_custom_flow_runs_for_project) - List project custom flow runs
 * [get_custom_flow_runs_for_tenant](docs/sdks/customflows/README.md#get_custom_flow_runs_for_tenant) - List tenant custom flow runs
+* [~~get_custom_flow_runs_for_tenant_by_tenant_id~~](docs/sdks/customflows/README.md#get_custom_flow_runs_for_tenant_by_tenant_id) - List tenant custom flow runs :warning: **Deprecated**
 * [get_custom_flow_run](docs/sdks/customflows/README.md#get_custom_flow_run) - Get a custom flow run
 * [get_custom_flow_run_outputs](docs/sdks/customflows/README.md#get_custom_flow_run_outputs) - Get a custom flow run's outputs
 * [run_custom_flow](docs/sdks/customflows/README.md#run_custom_flow) - Run a custom flow
+
+### [Datasets](docs/sdks/datasets/README.md)
+
+* [create_dataset](docs/sdks/datasets/README.md#create_dataset) - Create dataset
+* [get_datasets_for_project](docs/sdks/datasets/README.md#get_datasets_for_project) - List datasets for project
+* [count_datasets_for_project](docs/sdks/datasets/README.md#count_datasets_for_project) - Count datasets for project
+* [delete_dataset](docs/sdks/datasets/README.md#delete_dataset) - Delete dataset
+* [get_dataset](docs/sdks/datasets/README.md#get_dataset) - Get dataset
+* [update_dataset](docs/sdks/datasets/README.md#update_dataset) - Update dataset
+* [add_dataset_rasters](docs/sdks/datasets/README.md#add_dataset_rasters) - Add rasters to dataset
+* [remove_dataset_raster](docs/sdks/datasets/README.md#remove_dataset_raster) - Remove raster from dataset
+* [update_dataset_raster](docs/sdks/datasets/README.md#update_dataset_raster) - Update dataset raster
 
 ### [Files](docs/sdks/files/README.md)
 
 * [upload_v2](docs/sdks/files/README.md#upload_v2) - Upload a file
 * [upload_from_url](docs/sdks/files/README.md#upload_from_url) - Upload a file from a URL
 * [get_storage_usage](docs/sdks/files/README.md#get_storage_usage) - Get storage usage
+* [~~get_storage_usage_by_tenant_id~~](docs/sdks/files/README.md#get_storage_usage_by_tenant_id) - Get storage usage :warning: **Deprecated**
 * [get_file_download_link](docs/sdks/files/README.md#get_file_download_link) - Get file download link
 
 ### [Folders](docs/sdks/folders/README.md)
@@ -249,58 +263,96 @@ with Flypix(
 * [get_folders_in_project_root](docs/sdks/folders/README.md#get_folders_in_project_root) - List root folders
 * [get_folders_by_ids](docs/sdks/folders/README.md#get_folders_by_ids) - Get folders by ids
 * [delete_folder](docs/sdks/folders/README.md#delete_folder) - Delete folder
+* [rename_folder](docs/sdks/folders/README.md#rename_folder) - Rename folder
+
+### [FrozenDatasets](docs/sdks/frozendatasets/README.md)
+
+* [get_frozen_datasets_for_project](docs/sdks/frozendatasets/README.md#get_frozen_datasets_for_project) - List frozen datasets for project
+* [count_frozen_datasets_for_project](docs/sdks/frozendatasets/README.md#count_frozen_datasets_for_project) - Count frozen datasets for project
+* [delete_frozen_dataset](docs/sdks/frozendatasets/README.md#delete_frozen_dataset) - Delete frozen dataset
+* [get_frozen_dataset](docs/sdks/frozendatasets/README.md#get_frozen_dataset) - Get frozen dataset
+* [freeze_dataset](docs/sdks/frozendatasets/README.md#freeze_dataset) - Freeze dataset
 
 ### [Geosense](docs/sdks/geosense/README.md)
 
 * [create_session_in_project](docs/sdks/geosense/README.md#create_session_in_project) - Start geosense session
+* [get_sessions_for_project](docs/sdks/geosense/README.md#get_sessions_for_project) - List geosense sessions for project
+* [get_session](docs/sdks/geosense/README.md#get_session) - Get geosense session
 * [create_session_artifact](docs/sdks/geosense/README.md#create_session_artifact) - Create session artifact
 * [get_session_artifact](docs/sdks/geosense/README.md#get_session_artifact) - Get session artifact
 * [send_message](docs/sdks/geosense/README.md#send_message) - Send geosense message
+* [resume_message](docs/sdks/geosense/README.md#resume_message) - Resume paused geosense turn
 
 ### [Inferences](docs/sdks/inferences/README.md)
 
 * [get_inferences_for_project](docs/sdks/inferences/README.md#get_inferences_for_project) - List project inferences
+* [count_inferences_for_project](docs/sdks/inferences/README.md#count_inferences_for_project) - Count inferences for project
 * [get_inferences_for_raster](docs/sdks/inferences/README.md#get_inferences_for_raster) - List raster inferences
 * [get_inferences_for_tenant](docs/sdks/inferences/README.md#get_inferences_for_tenant) - List tenant inferences
+* [count_inferences_for_tenant](docs/sdks/inferences/README.md#count_inferences_for_tenant) - Count inferences for tenant
+* [~~get_inferences_for_tenant_by_tenant_id~~](docs/sdks/inferences/README.md#get_inferences_for_tenant_by_tenant_id) - List tenant inferences :warning: **Deprecated**
 * [get_inferences_by_ids](docs/sdks/inferences/README.md#get_inferences_by_ids) - Get inferences by ids
+* [get_inference](docs/sdks/inferences/README.md#get_inference) - Get inference
+* [cancel_inference](docs/sdks/inferences/README.md#cancel_inference) - Cancel inference
+* [get_inference_progress](docs/sdks/inferences/README.md#get_inference_progress) - Get inference progress
+* [~~get_inference_status~~](docs/sdks/inferences/README.md#get_inference_status) - Get inference status :warning: **Deprecated**
 
 ### [Models](docs/sdks/models/README.md)
 
 * [apply_change_detection](docs/sdks/models/README.md#apply_change_detection) - Apply change detection
+* [estimate_change_detection](docs/sdks/models/README.md#estimate_change_detection) - Estimate change detection cost
 * [get_models_for_project](docs/sdks/models/README.md#get_models_for_project) - List project models
+* [count_models_for_project](docs/sdks/models/README.md#count_models_for_project) - Count models for project
 * [get_models_for_tenant](docs/sdks/models/README.md#get_models_for_tenant) - List tenant models
+* [count_models_for_tenant](docs/sdks/models/README.md#count_models_for_tenant) - Count models for tenant
+* [~~get_models_for_tenant_by_tenant_id~~](docs/sdks/models/README.md#get_models_for_tenant_by_tenant_id) - List tenant models :warning: **Deprecated**
 * [get_models_by_ids](docs/sdks/models/README.md#get_models_by_ids) - Get models by ids
-* [get_inference_status](docs/sdks/models/README.md#get_inference_status) - Get inference status
 * [get_official_models](docs/sdks/models/README.md#get_official_models) - List official models
 * [delete_model](docs/sdks/models/README.md#delete_model) - Delete model
+* [get_model](docs/sdks/models/README.md#get_model) - Get model
 * [apply_model_on_raster](docs/sdks/models/README.md#apply_model_on_raster) - Apply model to raster
 * [estimate_model_application_on_file](docs/sdks/models/README.md#estimate_model_application_on_file) - Estimate model application cost
+* [get_model_classes](docs/sdks/models/README.md#get_model_classes) - Get model classes
 
 ### [Payments](docs/sdks/payments/README.md)
 
 * [get_tenant_balance](docs/sdks/payments/README.md#get_tenant_balance) - Get tenant balance
 * [get_tenant_transactions](docs/sdks/payments/README.md#get_tenant_transactions) - List tenant transactions
+* [count_tenant_transactions](docs/sdks/payments/README.md#count_tenant_transactions) - Count tenant transactions
+* [~~get_tenant_balance_by_tenant_id~~](docs/sdks/payments/README.md#get_tenant_balance_by_tenant_id) - Get tenant balance :warning: **Deprecated**
+* [~~get_tenant_transactions_by_tenant_id~~](docs/sdks/payments/README.md#get_tenant_transactions_by_tenant_id) - List tenant transactions :warning: **Deprecated**
 
 ### [Projects](docs/sdks/projects/README.md)
 
 * [create_project](docs/sdks/projects/README.md#create_project) - Create project
 * [get_projects_for_tenant](docs/sdks/projects/README.md#get_projects_for_tenant) - List projects for tenant
+* [count_projects_for_tenant](docs/sdks/projects/README.md#count_projects_for_tenant) - Count projects for tenant
+* [~~get_projects_for_tenant_by_tenant_id~~](docs/sdks/projects/README.md#get_projects_for_tenant_by_tenant_id) - List projects for tenant :warning: **Deprecated**
 * [delete_project](docs/sdks/projects/README.md#delete_project) - Delete project
+* [rename_project](docs/sdks/projects/README.md#rename_project) - Rename project
 
 ### [Rasters](docs/sdks/rasters/README.md)
 
 * [get_rasters_for_project](docs/sdks/rasters/README.md#get_rasters_for_project) - List project rasters
+* [count_rasters_for_project](docs/sdks/rasters/README.md#count_rasters_for_project) - Count rasters for project
 * [get_project_raster_tree](docs/sdks/rasters/README.md#get_project_raster_tree) - Get project raster tree
 * [get_rasters_for_tenant](docs/sdks/rasters/README.md#get_rasters_for_tenant) - List tenant rasters
+* [count_rasters_for_tenant](docs/sdks/rasters/README.md#count_rasters_for_tenant) - Count rasters for tenant
+* [~~get_rasters_for_tenant_by_tenant_id~~](docs/sdks/rasters/README.md#get_rasters_for_tenant_by_tenant_id) - List tenant rasters :warning: **Deprecated**
 * [get_rasters_by_ids](docs/sdks/rasters/README.md#get_rasters_by_ids) - Get rasters by ids
 * [delete_raster](docs/sdks/rasters/README.md#delete_raster) - Delete raster
 * [get_raster](docs/sdks/rasters/README.md#get_raster) - Get raster details
+* [update_raster](docs/sdks/rasters/README.md#update_raster) - Update raster
+* [get_raster_progress](docs/sdks/rasters/README.md#get_raster_progress) - Get raster processing progress
 
 ### [Regions](docs/sdks/regions/README.md)
 
 * [delete_regions](docs/sdks/regions/README.md#delete_regions) - Delete regions
 * [get_regions_for_raster](docs/sdks/regions/README.md#get_regions_for_raster) - List raster regions
 * [get_regions_by_ids](docs/sdks/regions/README.md#get_regions_by_ids) - Get regions by ids
+* [update_regions_inference_behavior](docs/sdks/regions/README.md#update_regions_inference_behavior) - Update regions inference behavior
+* [update_regions_metadata](docs/sdks/regions/README.md#update_regions_metadata) - Update regions metadata
+* [update_regions_training_behavior](docs/sdks/regions/README.md#update_regions_training_behavior) - Update regions training behavior
 * [create_regions_in_raster](docs/sdks/regions/README.md#create_regions_in_raster) - Create regions on a raster
 
 ### [System](docs/sdks/system/README.md)
@@ -314,14 +366,21 @@ with Flypix(
 ### [Vectors](docs/sdks/vectors/README.md)
 
 * [create_empty_vector](docs/sdks/vectors/README.md#create_empty_vector) - Create empty vector layer
+* [get_annotations_by_ids](docs/sdks/vectors/README.md#get_annotations_by_ids) - Get annotations by IDs
 * [get_annotation_preview](docs/sdks/vectors/README.md#get_annotation_preview) - Get annotation preview
 * [get_classes_for_project](docs/sdks/vectors/README.md#get_classes_for_project) - List project classes
 * [get_vectors_for_raster](docs/sdks/vectors/README.md#get_vectors_for_raster) - List raster vector layers
 * [get_vectors_by_ids](docs/sdks/vectors/README.md#get_vectors_by_ids) - Get vector layers by ids
 * [create_class_in_project](docs/sdks/vectors/README.md#create_class_in_project) - Create project class
+* [delete_class_in_project](docs/sdks/vectors/README.md#delete_class_in_project) - Delete class
+* [update_class_in_project](docs/sdks/vectors/README.md#update_class_in_project) - Update class
 * [delete_vector](docs/sdks/vectors/README.md#delete_vector) - Delete vector
+* [delete_annotations_in_vector](docs/sdks/vectors/README.md#delete_annotations_in_vector) - Delete annotations
 * [create_annotations_in_vector](docs/sdks/vectors/README.md#create_annotations_in_vector) - Create annotations in a vector
+* [update_annotations_class](docs/sdks/vectors/README.md#update_annotations_class) - Change annotations class
+* [update_annotations_properties](docs/sdks/vectors/README.md#update_annotations_properties) - Update annotations properties
 * [get_vector_features](docs/sdks/vectors/README.md#get_vector_features) - List vector annotations
+* [rename_vector](docs/sdks/vectors/README.md#rename_vector) - Rename vector
 * [upload_geojson](docs/sdks/vectors/README.md#upload_geojson) - Upload GeoJSON annotations
 * [upload_geopkg](docs/sdks/vectors/README.md#upload_geopkg) - Upload GeoPackage annotations
 * [upload_shapefile](docs/sdks/vectors/README.md#upload_shapefile) - Upload Shapefile annotations
@@ -349,7 +408,7 @@ with Flypix(
     ),
 ) as f_client:
 
-    res = f_client.files.upload_v2(tenant_id="170b602d-192c-4e40-a031-f5892fa57f45", project_id="55299aef-34b1-4aaa-a1aa-cbeca6dd058b", filename="example.file", body=open("example.file", "rb"))
+    res = f_client.files.upload_v2(project_id="55299aef-34b1-4aaa-a1aa-cbeca6dd058b", filename="example.file", body=open("example.file", "rb"), tenant_id="170b602d-192c-4e40-a031-f5892fa57f45")
 
     # Handle response
     print(res)
