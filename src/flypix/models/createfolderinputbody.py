@@ -8,16 +8,18 @@ from flypix.types import (
     serialize_with_info,
 )
 from flypix.types.basemodel import current_filtered_dump
+import pydantic
 from pydantic import model_serializer
 from typing import Optional
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class CreateFolderInputBodyTypedDict(TypedDict):
     name: str
     project_id: str
-    tenant_id: str
     parent_id: NotRequired[str]
+    tenant_id: NotRequired[str]
+    r"""Ignored but for a check: the tenant is the API key's"""
 
 
 class CreateFolderInputBody(BaseModel):
@@ -25,16 +27,22 @@ class CreateFolderInputBody(BaseModel):
 
     project_id: str
 
-    tenant_id: str
-
     parent_id: Optional[str] = None
+
+    tenant_id: Annotated[
+        Optional[str],
+        pydantic.Field(
+            deprecated="warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+        ),
+    ] = None
+    r"""Ignored but for a check: the tenant is the API key's"""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["parent_id"])
+        optional_fields = set(["parent_id", "tenant_id"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

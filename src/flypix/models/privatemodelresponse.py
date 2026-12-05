@@ -6,34 +6,54 @@ from flypix.types import (
     BaseModel,
     Nullable,
     UNSET_SENTINEL,
+    UnrecognizedStr,
     current_exclude_none,
     serialize_with_info,
 )
 from flypix.types.basemodel import current_filtered_dump
+import pydantic
 from pydantic import model_serializer
-from typing import Any, Dict
-from typing_extensions import TypedDict
+from typing import Any, Dict, Literal, Optional, Union
+from typing_extensions import Annotated, NotRequired, TypedDict
+
+
+PrivateModelResponseOwnership = Union[
+    Literal[
+        "COMMUNITY",
+        "OFFICIAL",
+        "PRIVATE",
+    ],
+    UnrecognizedStr,
+]
 
 
 class PrivateModelResponseTypedDict(TypedDict):
     created_at: datetime
+    description: Nullable[str]
     metadata: Dict[str, Any]
     model_id: str
     name: str
+    ownership: PrivateModelResponseOwnership
     project_id: str
     status: str
     tenant_id: str
     training_id: Nullable[str]
+    dollar_schema: NotRequired[str]
+    r"""A URL to the JSON Schema for this object."""
 
 
 class PrivateModelResponse(BaseModel):
     created_at: datetime
 
+    description: Nullable[str]
+
     metadata: Dict[str, Any]
 
     model_id: str
 
     name: str
+
+    ownership: PrivateModelResponseOwnership
 
     project_id: str
 
@@ -42,12 +62,17 @@ class PrivateModelResponse(BaseModel):
     tenant_id: str
 
     training_id: Nullable[str]
+
+    dollar_schema: Annotated[Optional[str], pydantic.Field(alias="$schema")] = None
+    r"""A URL to the JSON Schema for this object."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
+        optional_fields = set(["$schema"])
+        nullable_fields = set(["description", "training_id"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -58,8 +83,23 @@ class PrivateModelResponse(BaseModel):
             if k not in serialized and n not in serialized and skip_filtered:
                 continue
             val = serialized.get(k, serialized.get(n))
+            is_nullable_and_explicitly_set = (
+                k in nullable_fields
+                and (self.__pydantic_fields_set__.intersection({n}))  # pylint: disable=no-member
+            )
 
             if val != UNSET_SENTINEL:
-                m[k] = val
+                if (
+                    val is not None
+                    or k not in optional_fields
+                    or is_nullable_and_explicitly_set
+                ):
+                    m[k] = val
 
         return m
+
+
+try:
+    PrivateModelResponse.model_rebuild()
+except NameError:
+    pass

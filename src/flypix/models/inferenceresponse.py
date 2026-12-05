@@ -11,6 +11,7 @@ from flypix.types import (
 )
 from flypix.types.basemodel import current_filtered_dump
 from pydantic import model_serializer
+from typing import Any, Dict, List
 from typing_extensions import TypedDict
 
 
@@ -18,7 +19,12 @@ class InferenceResponseTypedDict(TypedDict):
     created_at: datetime
     inference_id: str
     model_id: Nullable[str]
+    output_file_id: Nullable[str]
+    params: Dict[str, Any]
+    pixels: Nullable[int]
     project_id: str
+    raster_id: str
+    region_ids: Nullable[List[str]]
     status: str
     tenant_id: str
 
@@ -30,7 +36,17 @@ class InferenceResponse(BaseModel):
 
     model_id: Nullable[str]
 
+    output_file_id: Nullable[str]
+
+    params: Dict[str, Any]
+
+    pixels: Nullable[int]
+
     project_id: str
+
+    raster_id: str
+
+    region_ids: Nullable[List[str]]
 
     status: str
 

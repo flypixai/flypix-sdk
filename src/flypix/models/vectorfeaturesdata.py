@@ -10,7 +10,7 @@ from flypix.types import (
 )
 from flypix.types.basemodel import current_filtered_dump
 from pydantic import model_serializer
-from typing import List
+from typing import Any, Dict, List
 from typing_extensions import TypedDict
 
 
@@ -20,6 +20,8 @@ class VectorFeaturesDataTypedDict(TypedDict):
     confidences: Nullable[List[float]]
     ids: Nullable[List[int]]
     polygons: Nullable[List[str]]
+    properties: Nullable[List[Dict[str, Any]]]
+    r"""Each annotation's free-form attributes, empty when it has none"""
 
 
 class VectorFeaturesData(BaseModel):
@@ -32,6 +34,9 @@ class VectorFeaturesData(BaseModel):
     ids: Nullable[List[int]]
 
     polygons: Nullable[List[str]]
+
+    properties: Nullable[List[Dict[str, Any]]]
+    r"""Each annotation's free-form attributes, empty when it has none"""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

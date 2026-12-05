@@ -9,6 +9,7 @@
 * [get_folders_in_project_root](#get_folders_in_project_root) - List root folders
 * [get_folders_by_ids](#get_folders_by_ids) - Get folders by ids
 * [delete_folder](#delete_folder) - Delete folder
+* [rename_folder](#rename_folder) - Rename folder
 
 ## create_folder
 
@@ -27,7 +28,7 @@ with Flypix(
     ),
 ) as f_client:
 
-    res = f_client.folders.create_folder(name="<value>", project_id="<id>", tenant_id="<id>")
+    res = f_client.folders.create_folder(name="<value>", project_id="<id>")
 
     # Handle response
     print(res)
@@ -36,13 +37,13 @@ with Flypix(
 
 ### Parameters
 
-| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `name`                                                              | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
-| `project_id`                                                        | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
-| `tenant_id`                                                         | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
-| `parent_id`                                                         | *Optional[str]*                                                     | :heavy_minus_sign:                                                  | N/A                                                                 |
-| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+| Parameter                                                                                                                                                                  | Type                                                                                                                                                                       | Required                                                                                                                                                                   | Description                                                                                                                                                                |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`                                                                                                                                                                     | *str*                                                                                                                                                                      | :heavy_check_mark:                                                                                                                                                         | N/A                                                                                                                                                                        |
+| `project_id`                                                                                                                                                               | *str*                                                                                                                                                                      | :heavy_check_mark:                                                                                                                                                         | N/A                                                                                                                                                                        |
+| `parent_id`                                                                                                                                                                | *Optional[str]*                                                                                                                                                            | :heavy_minus_sign:                                                                                                                                                         | N/A                                                                                                                                                                        |
+| `tenant_id`                                                                                                                                                                | *Optional[str]*                                                                                                                                                            | :heavy_minus_sign:                                                                                                                                                         | :warning: **DEPRECATED**: This will be removed in a future release, please migrate away from it as soon as possible.<br/><br/>Ignored but for a check: the tenant is the API key's |
+| `retries`                                                                                                                                                                  | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                                                                           | :heavy_minus_sign:                                                                                                                                                         | Configuration to override the default retry behavior of the client.                                                                                                        |
 
 ### Response
 
@@ -215,6 +216,48 @@ with Flypix(
 ### Response
 
 **[models.DeleteFolderResponse](../../models/deletefolderresponse.md)**
+
+### Errors
+
+| Error Type                | Status Code               | Content Type              |
+| ------------------------- | ------------------------- | ------------------------- |
+| errors.FlyPixDefaultError | 4XX, 5XX                  | \*/\*                     |
+
+## rename_folder
+
+Renames a folder.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="rename-folder" method="patch" path="/v2/folders/{folder_id}/rename" -->
+```python
+from flypix import Flypix, models
+
+
+with Flypix(
+    security=models.Security(
+        api_key="<YOUR_API_KEY_HERE>",
+    ),
+) as f_client:
+
+    res = f_client.folders.rename_folder(folder_id="<id>", name="<value>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `folder_id`                                                         | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
+| `name`                                                              | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.RenameFolderResponse](../../models/renamefolderresponse.md)**
 
 ### Errors
 

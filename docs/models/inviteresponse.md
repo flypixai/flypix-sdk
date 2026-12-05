@@ -1,0 +1,12 @@
+# InviteResponse
+
+
+## Fields
+
+| Field                                                            | Type                                                             | Required                                                         | Description                                                      | Example                                                          |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `dollar_schema`                                                  | *Optional[str]*                                                  | :heavy_minus_sign:                                               | A URL to the JSON Schema for this object.                        | https://example.com/schemas/InviteResponse.json                  |
+| `email`                                                          | *str*                                                            | :heavy_check_mark:                                               | N/A                                                              |                                                                  |
+| `invite_id`                                                      | *str*                                                            | :heavy_check_mark:                                               | N/A                                                              |                                                                  |
+| `role`                                                           | *str*                                                            | :heavy_check_mark:                                               | The tenant role the invitee gets on accepting                    |                                                                  |
+| `status`                                                         | [models.InviteResponseStatus](../models/inviteresponsestatus.md) | :heavy_check_mark:                                               | N/A                                                              |                                                                  |

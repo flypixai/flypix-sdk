@@ -2,26 +2,72 @@
 
 from __future__ import annotations
 from datetime import datetime
-from flypix.types import BaseModel
-from typing import Any, Dict
+from flypix.types import (
+    BaseModel,
+    Nullable,
+    UNSET_SENTINEL,
+    UnrecognizedStr,
+    current_exclude_none,
+    serialize_with_info,
+)
+from flypix.types.basemodel import current_filtered_dump
+from pydantic import model_serializer
+from typing import Any, Dict, Literal, Union
 from typing_extensions import TypedDict
+
+
+OfficialModelResponseOwnership = Union[
+    Literal[
+        "COMMUNITY",
+        "OFFICIAL",
+        "PRIVATE",
+    ],
+    UnrecognizedStr,
+]
 
 
 class OfficialModelResponseTypedDict(TypedDict):
     created_at: datetime
+    description: Nullable[str]
     metadata: Dict[str, Any]
     model_id: str
     name: str
+    ownership: OfficialModelResponseOwnership
     status: str
 
 
 class OfficialModelResponse(BaseModel):
     created_at: datetime
 
+    description: Nullable[str]
+
     metadata: Dict[str, Any]
 
     model_id: str
 
     name: str
 
+    ownership: OfficialModelResponseOwnership
+
     status: str
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                m[k] = val
+
+        return m

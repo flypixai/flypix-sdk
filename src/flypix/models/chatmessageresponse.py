@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 from .messagecontext import MessageContext, MessageContextTypedDict
+from .pendingapproval import PendingApproval, PendingApprovalTypedDict
 from datetime import datetime
 from flypix.types import (
     BaseModel,
@@ -21,6 +22,8 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 class ChatMessageResponseTypedDict(TypedDict):
     created_at: datetime
+    message_id: str
+    pending_approval: PendingApprovalTypedDict
     response: str
     session_id: str
     dollar_schema: NotRequired[str]
@@ -30,6 +33,10 @@ class ChatMessageResponseTypedDict(TypedDict):
 
 class ChatMessageResponse(BaseModel):
     created_at: datetime
+
+    message_id: str
+
+    pending_approval: PendingApproval
 
     response: str
 

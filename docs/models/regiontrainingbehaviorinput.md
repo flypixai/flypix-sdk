@@ -1,0 +1,9 @@
+# RegionTrainingBehaviorInput
+
+
+## Fields
+
+| Field                                                                                          | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `behavior`                                                                                     | [models.RegionTrainingBehaviorInputBehavior](../models/regiontrainingbehaviorinputbehavior.md) | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `region_id`                                                                                    | *str*                                                                                          | :heavy_check_mark:                                                                             | N/A                                                                                            |

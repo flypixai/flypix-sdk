@@ -19,24 +19,31 @@ from typing_extensions import NotRequired, TypedDict
 
 class SendMessageInputBodyTypedDict(TypedDict):
     user_message: str
-    vector_ids: Nullable[List[str]]
     context: NotRequired[Nullable[List[MessageContextInputTypedDict]]]
+    raster_ids: NotRequired[Nullable[List[str]]]
+    r"""Rasters the message is about"""
+    vector_ids: NotRequired[Nullable[List[str]]]
+    r"""Vector layers the message is about"""
 
 
 class SendMessageInputBody(BaseModel):
     user_message: str
 
-    vector_ids: Nullable[List[str]]
-
     context: OptionalNullable[List[MessageContextInput]] = UNSET
+
+    raster_ids: OptionalNullable[List[str]] = UNSET
+    r"""Rasters the message is about"""
+
+    vector_ids: OptionalNullable[List[str]] = UNSET
+    r"""Vector layers the message is about"""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["context"])
-        nullable_fields = set(["context", "vector_ids"])
+        optional_fields = set(["context", "raster_ids", "vector_ids"])
+        nullable_fields = set(["context", "raster_ids", "vector_ids"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

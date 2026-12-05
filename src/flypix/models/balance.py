@@ -16,6 +16,8 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 class BalanceTypedDict(TypedDict):
     credits: float
+    spendable: float
+    unlimited: bool
     withheld: float
     dollar_schema: NotRequired[str]
     r"""A URL to the JSON Schema for this object."""
@@ -23,6 +25,10 @@ class BalanceTypedDict(TypedDict):
 
 class Balance(BaseModel):
     credits: float
+
+    spendable: float
+
+    unlimited: bool
 
     withheld: float
 

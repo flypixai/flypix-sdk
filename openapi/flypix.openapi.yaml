@@ -1,5 +1,48 @@
 components:
   schemas:
+    AddDatasetRastersInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/AddDatasetRastersInputBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        rasters:
+          items:
+            $ref: "#/components/schemas/DatasetRasterInput"
+          minItems: 1
+          type:
+            - "array"
+            - "null"
+      required:
+        - "rasters"
+      type: "object"
+    AgentFunction:
+      additionalProperties: false
+      properties:
+        arguments:
+          additionalProperties: {}
+          type: "object"
+        name:
+          type: "string"
+      required:
+        - "name"
+        - "arguments"
+      type: "object"
+    AgentTool:
+      additionalProperties: false
+      properties:
+        function:
+          $ref: "#/components/schemas/AgentFunction"
+        type:
+          type: "string"
+      required:
+        - "type"
+        - "function"
+      type: "object"
     AnnotationPayloadInput:
       additionalProperties: false
       properties:
@@ -10,47 +53,111 @@ components:
           type: "number"
         polygon:
           type: "string"
+        properties:
+          additionalProperties: {}
+          description: "Free-form attributes kept on the annotation"
+          type: "object"
       required:
         - "polygon"
         - "confidence"
       type: "object"
-    ApplyChangeDetectionInputBody:
+    AnnotationPropertiesUpdate:
+      additionalProperties: false
+      properties:
+        annotation_id:
+          format: "int64"
+          type: "integer"
+        properties:
+          additionalProperties: {}
+          description: "Merged into the annotation's properties, its keys replacing the same keys"
+          type: "object"
+      required:
+        - "annotation_id"
+        - "properties"
+      type: "object"
+    AnnotationResponse:
       additionalProperties: false
       properties:
         $schema:
           description: "A URL to the JSON Schema for this object."
           examples:
-            - "https://example.com/schemas/ApplyChangeDetectionInputBody.json"
+            - "https://example.com/schemas/AnnotationResponse.json"
           format: "uri"
           readOnly: true
           type: "string"
-        normalization:
-          description: "Per-band value range stretched to 8 bits, applied to both rasters. When omitted, non-8-bit rasters are stretched over their measured 2nd-98th percentiles"
+        annotation_id:
+          format: "int64"
+          type: "integer"
+        area:
+          format: "double"
+          type: "number"
+        class_id:
+          type: "string"
+        confidence:
+          format: "double"
+          type: "number"
+        polygon:
+          description: "WKB of the polygon, base64-encoded, in EPSG:3857"
+          type: "string"
+        properties:
+          additionalProperties: {}
+          type: "object"
+        vector_id:
+          type: "string"
+      required:
+        - "annotation_id"
+        - "vector_id"
+        - "class_id"
+        - "polygon"
+        - "confidence"
+        - "area"
+        - "properties"
+      type: "object"
+    AnnotationsChangeResponse:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/AnnotationsChangeResponse.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        annotation_ids:
           items:
-            $ref: "#/components/schemas/BandNormalization"
+            format: "int64"
+            type: "integer"
           type:
             - "array"
             - "null"
-        raster_id_a:
-          type: "string"
-        raster_id_b:
+        vector_id:
           type: "string"
       required:
-        - "raster_id_a"
-        - "raster_id_b"
+        - "vector_id"
+        - "annotation_ids"
       type: "object"
-    ApplyModelInputBody:
+    ApplyModelBody:
       additionalProperties: false
       properties:
         $schema:
           description: "A URL to the JSON Schema for this object."
           examples:
-            - "https://example.com/schemas/ApplyModelInputBody.json"
+            - "https://example.com/schemas/ApplyModelBody.json"
           format: "uri"
           readOnly: true
           type: "string"
+        inference_params:
+          $ref: "#/components/schemas/InferenceParams"
+          description: "Set exactly one member"
         raster_id:
           type: "string"
+        region_ids:
+          description: "Run only inside these regions of the raster, and pay only for their pixels. Omit to run on the whole raster"
+          items:
+            type: "string"
+          type:
+            - "array"
+            - "null"
       required:
         - "raster_id"
       type: "object"
@@ -64,16 +171,56 @@ components:
           format: "uri"
           readOnly: true
           type: "string"
+        created_at:
+          format: "date-time"
+          type: "string"
         data:
           additionalProperties: {}
           type: "object"
         inference_id:
           type: "string"
+        model_id:
+          type:
+            - "string"
+            - "null"
+        output_file_id:
+          type:
+            - "string"
+            - "null"
+        params:
+          additionalProperties: {}
+          type: "object"
+        pixels:
+          format: "int64"
+          type:
+            - "integer"
+            - "null"
+        project_id:
+          type: "string"
+        raster_id:
+          type: "string"
+        region_ids:
+          items:
+            type: "string"
+          type:
+            - "array"
+            - "null"
         status:
           type: "string"
+        tenant_id:
+          type: "string"
       required:
-        - "status"
         - "inference_id"
+        - "tenant_id"
+        - "project_id"
+        - "model_id"
+        - "raster_id"
+        - "region_ids"
+        - "params"
+        - "pixels"
+        - "output_file_id"
+        - "status"
+        - "created_at"
       type: "object"
     ArtifactResponse:
       additionalProperties: false
@@ -123,12 +270,19 @@ components:
         credits:
           format: "double"
           type: "number"
+        spendable:
+          format: "double"
+          type: "number"
+        unlimited:
+          type: "boolean"
         withheld:
           format: "double"
           type: "number"
       required:
         - "credits"
         - "withheld"
+        - "spendable"
+        - "unlimited"
       type: "object"
     BandNormalization:
       additionalProperties: false
@@ -139,15 +293,34 @@ components:
           minimum: 1
           type: "integer"
         max:
-          description: "Value mapped to 255. Measured over both rasters (98th percentile) when unset"
+          description: "Value mapped to 255. Measured (98th percentile) when unset"
           format: "double"
           type: "number"
         min:
-          description: "Value mapped to 0. Measured over both rasters (2nd percentile) when unset"
+          description: "Value mapped to 0. Measured (2nd percentile) when unset"
           format: "double"
           type: "number"
       required:
         - "band"
+      type: "object"
+    BandOverrideParams:
+      additionalProperties: false
+      properties:
+        normalization:
+          description: "Per-band value range stretched to 8 bits"
+          items:
+            $ref: "#/components/schemas/BandNormalization"
+          type:
+            - "array"
+            - "null"
+        raster_bands:
+          description: "1-based raster bands fed to the model, in order"
+          items:
+            format: "int64"
+            type: "integer"
+          type:
+            - "array"
+            - "null"
       type: "object"
     Bounds3857:
       additionalProperties: false
@@ -181,6 +354,67 @@ components:
         - "type"
         - "url"
       type: "object"
+    ChangeDetectionBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/ChangeDetectionBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        mode:
+          description: "Detect changed objects (sized by size_profiles), changed areas, or both. Defaults to objects"
+          enum:
+            - "objects"
+            - "areas"
+            - "objects_and_areas"
+          type: "string"
+        normalization:
+          description: "Per-band value range stretched to 8 bits, applied to both rasters. When omitted, non-8-bit rasters are stretched over their measured 2nd-98th percentiles"
+          items:
+            $ref: "#/components/schemas/BandNormalization"
+          type:
+            - "array"
+            - "null"
+        raster_bands:
+          description: "1-based bands of both rasters fed to the model, in order, for rasters that are not 8-bit RGB"
+          items:
+            format: "int64"
+            type: "integer"
+          type:
+            - "array"
+            - "null"
+        raster_id_a:
+          description: "The earlier raster. The cost follows its pixels"
+          type: "string"
+        raster_id_b:
+          description: "The later raster"
+          type: "string"
+        region_ids:
+          description: "Regions of raster A to look inside, paying only for their pixels. Omit for the whole raster"
+          items:
+            type: "string"
+          type:
+            - "array"
+            - "null"
+        size_profiles:
+          description: "Sizes of the objects to detect. Defaults to every size. Not allowed with mode areas, which detects no objects"
+          items:
+            enum:
+              - "XS"
+              - "S"
+              - "M"
+              - "L"
+            type: "string"
+          type:
+            - "array"
+            - "null"
+      required:
+        - "raster_id_a"
+        - "raster_id_b"
+      type: "object"
     ChatMessageResponse:
       additionalProperties: false
       properties:
@@ -200,14 +434,20 @@ components:
         created_at:
           format: "date-time"
           type: "string"
+        message_id:
+          type: "string"
+        pending_approval:
+          $ref: "#/components/schemas/PendingApproval"
         response:
           type: "string"
         session_id:
           type: "string"
       required:
+        - "message_id"
         - "session_id"
         - "response"
         - "created_at"
+        - "pending_approval"
       type: "object"
     ClassResponse:
       additionalProperties: false
@@ -225,10 +465,32 @@ components:
           type: "string"
         name:
           type: "string"
+        project_id:
+          type: "string"
+        tenant_id:
+          type: "string"
       required:
         - "class_id"
+        - "tenant_id"
+        - "project_id"
         - "name"
         - "color"
+      type: "object"
+    CountResponse:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/CountResponse.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        count:
+          format: "int64"
+          type: "integer"
+      required:
+        - "count"
       type: "object"
     CreateAnnotationsInVectorInputBody:
       additionalProperties: false
@@ -272,6 +534,63 @@ components:
       required:
         - "name"
       type: "object"
+    CreateDatasetInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/CreateDatasetInputBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        alpha_band:
+          description: "1-based band that masks out no-data pixels"
+          format: "int64"
+          minimum: 1
+          type: "integer"
+        class_ids:
+          description: "Classes to train on"
+          items:
+            type: "string"
+          type:
+            - "array"
+            - "null"
+        description:
+          type: "string"
+        name:
+          minLength: 1
+          type: "string"
+        normalization:
+          description: "Per-band value range stretched to 8 bits"
+          items:
+            $ref: "#/components/schemas/BandNormalization"
+          type:
+            - "array"
+            - "null"
+        project_id:
+          type: "string"
+        raster_bands:
+          description: "1-based raster bands to train on, in order, for rasters that are not 8-bit RGB"
+          items:
+            format: "int64"
+            type: "integer"
+          type:
+            - "array"
+            - "null"
+        raster_ids:
+          description: "Rasters to train on, each with all its vectors and regions"
+          items:
+            type: "string"
+          type:
+            - "array"
+            - "null"
+      required:
+        - "project_id"
+        - "name"
+        - "raster_ids"
+        - "class_ids"
+      type: "object"
     CreateEmptyVectorInputBody:
       additionalProperties: false
       properties:
@@ -290,6 +609,49 @@ components:
           type: "string"
       required:
         - "raster_id"
+      type: "object"
+    CreateExternalRasterInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/CreateExternalRasterInputBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        description:
+          maxLength: 2000
+          type: "string"
+        folder_id:
+          description: "Omit for the project's root"
+          type: "string"
+        layer:
+          description: "The WMTS layer to show. Required with type WMTS, refused with EXTERNAL_COG"
+          type: "string"
+        name:
+          description: "Needs an extension, e.g. orthophoto.tif"
+          maxLength: 200
+          minLength: 1
+          pattern: "^[^.].*\\.[^.]+$"
+          type: "string"
+        project_id:
+          type: "string"
+        type:
+          description: "WMTS: a layer of a WMTS server. EXTERNAL_COG: a Cloud-Optimized GeoTIFF"
+          enum:
+            - "WMTS"
+            - "EXTERNAL_COG"
+          type: "string"
+        url:
+          description: "The WMTS server's capabilities URL, or the COG's URL"
+          format: "uri"
+          type: "string"
+      required:
+        - "type"
+        - "url"
+        - "project_id"
+        - "name"
       type: "object"
     CreateFolderInputBody:
       additionalProperties: false
@@ -310,9 +672,74 @@ components:
         project_id:
           type: "string"
         tenant_id:
+          deprecated: true
+          description: "Ignored but for a check: the tenant is the API key's"
           type: "string"
       required:
-        - "tenant_id"
+        - "project_id"
+        - "name"
+      type: "object"
+    CreateInviteInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/CreateInviteInputBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        email:
+          format: "email"
+          maxLength: 100
+          type: "string"
+        role:
+          default: "GUEST"
+          description: "The tenant role the invitee gets. OPERATOR is the annotator role"
+          enum:
+            - "MEMBER"
+            - "OPERATOR"
+            - "VIEWER"
+            - "GUEST"
+          type: "string"
+      required:
+        - "email"
+      type: "object"
+    CreateMapInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/CreateMapInputBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        description:
+          type: "string"
+        name:
+          minLength: 1
+          type: "string"
+        project_id:
+          type: "string"
+        raster_ids:
+          description: "Rasters of the project to show"
+          items:
+            type: "string"
+          type:
+            - "array"
+            - "null"
+        sharing:
+          $ref: "#/components/schemas/MapSharing"
+          description: "Omit to keep the map private to the project"
+        vector_ids:
+          description: "Vectors of the project to show"
+          items:
+            type: "string"
+          type:
+            - "array"
+            - "null"
+      required:
         - "project_id"
         - "name"
       type: "object"
@@ -331,9 +758,10 @@ components:
           minLength: 3
           type: "string"
         tenant_id:
+          deprecated: true
+          description: "Ignored but for a check: the tenant is the API key's"
           type: "string"
       required:
-        - "tenant_id"
         - "name"
       type: "object"
     CreateRegionsInRasterInputBody:
@@ -355,6 +783,27 @@ components:
       required:
         - "region_payloads"
       type: "object"
+    CreateScenesInWorkspaceInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/CreateScenesInWorkspaceInputBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        scenes:
+          items:
+            $ref: "#/components/schemas/SceneBody"
+          maxItems: 100
+          minItems: 1
+          type:
+            - "array"
+            - "null"
+      required:
+        - "scenes"
+      type: "object"
     CreateSessionArtifactInputBody:
       additionalProperties: false
       properties:
@@ -375,6 +824,40 @@ components:
       required:
         - "artifact_data"
         - "type"
+      type: "object"
+    CreateWorkspaceInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/CreateWorkspaceInputBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        description:
+          maxLength: 500
+          type: "string"
+        folder_id:
+          description: "Omit for the project's root"
+          type: "string"
+        name:
+          maxLength: 100
+          minLength: 1
+          type: "string"
+        project_id:
+          type: "string"
+        tags:
+          items:
+            type: "string"
+          type:
+            - "array"
+            - "null"
+        thumbnail_file_id:
+          type: "string"
+      required:
+        - "project_id"
+        - "name"
       type: "object"
     CustomFlowRunDetailsResponse:
       additionalProperties: false
@@ -493,6 +976,147 @@ components:
         - "input"
         - "created_at"
       type: "object"
+    DatasetRaster:
+      additionalProperties: false
+      properties:
+        raster_id:
+          type: "string"
+        region_ids:
+          items:
+            type: "string"
+          type: "array"
+        vector_ids:
+          items:
+            type: "string"
+          type: "array"
+      required:
+        - "raster_id"
+      type: "object"
+    DatasetRasterInput:
+      additionalProperties: false
+      properties:
+        raster_id:
+          type: "string"
+        region_ids:
+          description: "Regions of the raster to use. Omit to use all of them, including ones added later; [] uses none"
+          items:
+            type: "string"
+          type:
+            - "array"
+            - "null"
+        vector_ids:
+          description: "Vector layers of the raster to use. Omit to use all of them, including ones added later; [] uses none"
+          items:
+            type: "string"
+          type:
+            - "array"
+            - "null"
+      required:
+        - "raster_id"
+      type: "object"
+    DatasetResponse:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/DatasetResponse.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        alpha_band:
+          format: "int64"
+          type:
+            - "integer"
+            - "null"
+        classes:
+          items:
+            type: "string"
+          type:
+            - "array"
+            - "null"
+        created_at:
+          format: "date-time"
+          type: "string"
+        dataset_id:
+          type: "string"
+        description:
+          type:
+            - "string"
+            - "null"
+        name:
+          type: "string"
+        normalization:
+          items:
+            $ref: "#/components/schemas/BandNormalization"
+          type:
+            - "array"
+            - "null"
+        project_id:
+          type: "string"
+        raster_bands:
+          items:
+            format: "int64"
+            type: "integer"
+          type:
+            - "array"
+            - "null"
+        rasters:
+          items:
+            $ref: "#/components/schemas/DatasetRaster"
+          type:
+            - "array"
+            - "null"
+        region_statuses:
+          additionalProperties:
+            type: "string"
+          type: "object"
+        status:
+          enum:
+            - "created"
+            - "frozen"
+            - "exported"
+            - "failed"
+            - "removed"
+          type: "string"
+        tenant_id:
+          type: "string"
+      required:
+        - "dataset_id"
+        - "tenant_id"
+        - "project_id"
+        - "name"
+        - "description"
+        - "status"
+        - "classes"
+        - "rasters"
+        - "region_statuses"
+        - "raster_bands"
+        - "alpha_band"
+        - "normalization"
+        - "created_at"
+      type: "object"
+    DeleteAnnotationsInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/DeleteAnnotationsInputBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        annotation_ids:
+          items:
+            format: "int64"
+            type: "integer"
+          minItems: 1
+          type:
+            - "array"
+            - "null"
+      required:
+        - "annotation_ids"
+      type: "object"
     EntityDeletionResponse:
       additionalProperties: false
       properties:
@@ -582,21 +1206,6 @@ components:
         - "Index"
         - "Message"
       type: "object"
-    EstimateModelApplicationInputBody:
-      additionalProperties: false
-      properties:
-        $schema:
-          description: "A URL to the JSON Schema for this object."
-          examples:
-            - "https://example.com/schemas/EstimateModelApplicationInputBody.json"
-          format: "uri"
-          readOnly: true
-          type: "string"
-        raster_id:
-          type: "string"
-      required:
-        - "raster_id"
-      type: "object"
     EstimateModelResponse:
       additionalProperties: false
       properties:
@@ -607,15 +1216,64 @@ components:
           format: "uri"
           readOnly: true
           type: "string"
+        modifiers:
+          items:
+            $ref: "#/components/schemas/EstimateModifier"
+          type:
+            - "array"
+            - "null"
+        raster:
+          $ref: "#/components/schemas/RasterEstimate"
+        regions:
+          items:
+            $ref: "#/components/schemas/RegionEstimate"
+          type:
+            - "array"
+            - "null"
         total_cost:
-          format: "int64"
-          type: "integer"
+          format: "double"
+          type: "number"
         total_pixels:
           format: "int64"
           type: "integer"
       required:
         - "total_cost"
         - "total_pixels"
+        - "raster"
+        - "regions"
+        - "modifiers"
+      type: "object"
+    EstimateModifier:
+      additionalProperties: false
+      properties:
+        reason:
+          type: "string"
+        type:
+          enum:
+            - "add"
+            - "multiply"
+          type: "string"
+        value:
+          format: "double"
+          type: "number"
+      required:
+        - "type"
+        - "value"
+        - "reason"
+      type: "object"
+    ExpandedFiles:
+      additionalProperties: false
+      properties:
+        file:
+          $ref: "#/components/schemas/FileResponse"
+        processed_file:
+          $ref: "#/components/schemas/FileResponse"
+        reprojected_file:
+          $ref: "#/components/schemas/FileResponse"
+      required:
+        - "file"
+        - "processed_file"
+        - "reprojected_file"
       type: "object"
     FileLinkResponse:
       additionalProperties: false
@@ -631,6 +1289,39 @@ components:
           type: "string"
       required:
         - "url"
+      type: "object"
+    FileResponse:
+      additionalProperties: false
+      properties:
+        created_at:
+          format: "date-time"
+          type: "string"
+        extension:
+          type: "string"
+        file_id:
+          type: "string"
+        name:
+          type: "string"
+        size:
+          description: "Size in bytes, unknown until the file is processed"
+          format: "int64"
+          type:
+            - "integer"
+            - "null"
+        status:
+          type: "string"
+        type:
+          type:
+            - "string"
+            - "null"
+      required:
+        - "file_id"
+        - "name"
+        - "extension"
+        - "type"
+        - "size"
+        - "status"
+        - "created_at"
       type: "object"
     FolderResponse:
       additionalProperties: false
@@ -650,10 +1341,135 @@ components:
           type:
             - "string"
             - "null"
+        project_id:
+          type: "string"
       required:
         - "folder_id"
+        - "project_id"
         - "name"
         - "parent_id"
+      type: "object"
+    FreezeDatasetInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/FreezeDatasetInputBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        class_ids:
+          description: "Classes to keep. Defaults to the dataset's"
+          items:
+            type: "string"
+          type:
+            - "array"
+            - "null"
+        description:
+          description: "Defaults to the dataset's"
+          type: "string"
+        name:
+          description: "Defaults to the dataset's"
+          minLength: 1
+          type: "string"
+      type: "object"
+    FrozenDatasetResponse:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/FrozenDatasetResponse.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        alpha_band:
+          format: "int64"
+          type:
+            - "integer"
+            - "null"
+        classes:
+          items:
+            type: "string"
+          type:
+            - "array"
+            - "null"
+        created_at:
+          format: "date-time"
+          type: "string"
+        dataset_id:
+          type: "string"
+        description:
+          type:
+            - "string"
+            - "null"
+        export_file_id:
+          description: "The exported dataset, downloadable through the file download link. Null until the export finishes"
+          type:
+            - "string"
+            - "null"
+        metrics:
+          additionalProperties: {}
+          type: "object"
+        name:
+          type: "string"
+        normalization:
+          items:
+            $ref: "#/components/schemas/BandNormalization"
+          type:
+            - "array"
+            - "null"
+        parent_dataset_id:
+          type: "string"
+        pixels:
+          format: "int64"
+          type:
+            - "integer"
+            - "null"
+        project_id:
+          type: "string"
+        raster_bands:
+          items:
+            format: "int64"
+            type: "integer"
+          type:
+            - "array"
+            - "null"
+        resolution:
+          items:
+            format: "double"
+            type: "number"
+          type:
+            - "array"
+            - "null"
+        status:
+          enum:
+            - "created"
+            - "frozen"
+            - "exported"
+            - "failed"
+            - "removed"
+          type: "string"
+        tenant_id:
+          type: "string"
+      required:
+        - "dataset_id"
+        - "parent_dataset_id"
+        - "tenant_id"
+        - "project_id"
+        - "name"
+        - "description"
+        - "status"
+        - "classes"
+        - "raster_bands"
+        - "alpha_band"
+        - "normalization"
+        - "export_file_id"
+        - "pixels"
+        - "resolution"
+        - "metrics"
+        - "created_at"
       type: "object"
     GetStorageUsageOutputBody:
       additionalProperties: false
@@ -693,6 +1509,19 @@ components:
       required:
         - "status"
       type: "object"
+    InferenceParams:
+      additionalProperties: false
+      properties:
+        bands:
+          $ref: "#/components/schemas/BandOverrideParams"
+          description: "Raster bands and normalization fed to the model, for rasters that are not 8-bit RGB"
+        orion:
+          $ref: "#/components/schemas/OrionParams"
+          description: "Required, and only allowed, with the model-less model id \"orion\""
+        smartseg:
+          $ref: "#/components/schemas/SmartsegParams"
+          description: "Only for SmartSeg models"
+      type: "object"
     InferenceResponse:
       additionalProperties: false
       properties:
@@ -705,8 +1534,28 @@ components:
           type:
             - "string"
             - "null"
+        output_file_id:
+          type:
+            - "string"
+            - "null"
+        params:
+          additionalProperties: {}
+          type: "object"
+        pixels:
+          format: "int64"
+          type:
+            - "integer"
+            - "null"
         project_id:
           type: "string"
+        raster_id:
+          type: "string"
+        region_ids:
+          items:
+            type: "string"
+          type:
+            - "array"
+            - "null"
         status:
           type: "string"
         tenant_id:
@@ -716,8 +1565,44 @@ components:
         - "tenant_id"
         - "project_id"
         - "model_id"
+        - "raster_id"
+        - "region_ids"
+        - "params"
+        - "pixels"
+        - "output_file_id"
         - "status"
         - "created_at"
+      type: "object"
+    InviteResponse:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/InviteResponse.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        email:
+          type: "string"
+        invite_id:
+          type: "string"
+        role:
+          description: "The tenant role the invitee gets on accepting"
+          type: "string"
+        status:
+          enum:
+            - "CREATED"
+            - "SENT"
+            - "ACCEPTED"
+            - "DECLINED"
+            - "REVOKED"
+          type: "string"
+      required:
+        - "invite_id"
+        - "email"
+        - "status"
+        - "role"
       type: "object"
     LoginResponse:
       additionalProperties: false
@@ -761,6 +1646,132 @@ components:
         - "username"
         - "password"
       type: "object"
+    MapMetadata:
+      additionalProperties: false
+      properties:
+        description:
+          type:
+            - "string"
+            - "null"
+        name:
+          type:
+            - "string"
+            - "null"
+        published_at:
+          description: "When the map was last created or updated"
+          format: "date-time"
+          type: "string"
+      required:
+        - "published_at"
+        - "name"
+        - "description"
+      type: "object"
+    MapResponse:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/MapResponse.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        created_at:
+          format: "date-time"
+          type: "string"
+        map_id:
+          type: "string"
+        metadata:
+          $ref: "#/components/schemas/MapMetadata"
+        project_id:
+          type: "string"
+        raster_ids:
+          items:
+            type: "string"
+          type:
+            - "array"
+            - "null"
+        sharing:
+          $ref: "#/components/schemas/MapSharing"
+        tenant_id:
+          type: "string"
+        vector_ids:
+          items:
+            type: "string"
+          type:
+            - "array"
+            - "null"
+      required:
+        - "map_id"
+        - "tenant_id"
+        - "project_id"
+        - "raster_ids"
+        - "vector_ids"
+        - "sharing"
+        - "metadata"
+        - "created_at"
+      type: "object"
+    MapSharing:
+      additionalProperties: false
+      properties:
+        is_community:
+          description: "Published to the community: listed publicly and viewable without signing in. Needs is_shared"
+          type: "boolean"
+        is_shared:
+          description: "Anyone signed in who has the map's id can view it"
+          type: "boolean"
+      required:
+        - "is_shared"
+        - "is_community"
+      type: "object"
+    MemberResponse:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/MemberResponse.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        email:
+          type: "string"
+        roles:
+          description: "Tenant roles: OWNER, MEMBER, OPERATOR (annotator), VIEWER, GUEST or SUPPORT"
+          items:
+            type: "string"
+          type:
+            - "array"
+            - "null"
+        user_id:
+          type: "string"
+      required:
+        - "user_id"
+        - "email"
+        - "roles"
+      type: "object"
+    MergeVectorsInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/MergeVectorsInputBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        source_vector_ids:
+          description: "Vectors of the same project whose annotations move into this one. They are deleted"
+          items:
+            type: "string"
+          minItems: 1
+          type:
+            - "array"
+            - "null"
+          uniqueItems: true
+      required:
+        - "source_vector_ids"
+      type: "object"
     MessageContext:
       additionalProperties: false
       properties:
@@ -785,6 +1796,52 @@ components:
         - "artifact_id"
         - "type"
       type: "object"
+    ModelClassesResponse:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/ModelClassesResponse.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        class_ids:
+          items:
+            type: "string"
+          type:
+            - "array"
+            - "null"
+        model_id:
+          type: "string"
+        project_id:
+          type: "string"
+        tenant_id:
+          type: "string"
+      required:
+        - "model_id"
+        - "tenant_id"
+        - "project_id"
+        - "class_ids"
+      type: "object"
+    NewModelResponse:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/NewModelResponse.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        model:
+          $ref: "#/components/schemas/PrivateModelResponse"
+        training:
+          $ref: "#/components/schemas/TrainingResponse"
+      required:
+        - "model"
+        - "training"
+      type: "object"
     OSMRasterSource:
       additionalProperties: false
       properties:
@@ -802,34 +1859,119 @@ components:
         created_at:
           format: "date-time"
           type: "string"
+        description:
+          type:
+            - "string"
+            - "null"
         metadata:
           additionalProperties: {}
           type: "object"
         model_id:
           type: "string"
         name:
+          type: "string"
+        ownership:
+          enum:
+            - "COMMUNITY"
+            - "OFFICIAL"
+            - "PRIVATE"
           type: "string"
         status:
           type: "string"
       required:
         - "name"
+        - "description"
         - "status"
+        - "ownership"
         - "model_id"
         - "metadata"
         - "created_at"
       type: "object"
+    OrionParams:
+      additionalProperties: false
+      properties:
+        annotation:
+          description: "Box around an example object, as minx,miny,maxx,maxy in EPSG:3857"
+          items:
+            format: "double"
+            type: "number"
+          maxItems: 4
+          minItems: 4
+          type:
+            - "array"
+            - "null"
+        class_id:
+          description: "Class of the objects found"
+          type: "string"
+        class_name:
+          description: "Name of the objects to look for, used as a text prompt"
+          type: "string"
+        extent:
+          description: "Area to search, as minx,miny,maxx,maxy in EPSG:3857"
+          items:
+            format: "double"
+            type: "number"
+          maxItems: 4
+          minItems: 4
+          type:
+            - "array"
+            - "null"
+        height_pixels:
+          description: "Height, in pixels, the extent is viewed at"
+          format: "int64"
+          minimum: 1
+          type: "integer"
+        width_pixels:
+          description: "Width, in pixels, the extent is viewed at: sets the scale objects are detected at"
+          format: "int64"
+          minimum: 1
+          type: "integer"
+      required:
+        - "extent"
+        - "class_id"
+        - "width_pixels"
+        - "height_pixels"
+      type: "object"
+    PendingApproval:
+      additionalProperties: false
+      properties:
+        tool:
+          $ref: "#/components/schemas/AgentTool"
+        tool_description:
+          type: "string"
+      required:
+        - "tool"
+        - "tool_description"
+      type: "object"
     PrivateModelResponse:
       additionalProperties: false
       properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/PrivateModelResponse.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
         created_at:
           format: "date-time"
           type: "string"
+        description:
+          type:
+            - "string"
+            - "null"
         metadata:
           additionalProperties: {}
           type: "object"
         model_id:
           type: "string"
         name:
+          type: "string"
+        ownership:
+          enum:
+            - "COMMUNITY"
+            - "OFFICIAL"
+            - "PRIVATE"
           type: "string"
         project_id:
           type: "string"
@@ -846,7 +1988,9 @@ components:
         - "project_id"
         - "training_id"
         - "name"
+        - "description"
         - "status"
+        - "ownership"
         - "model_id"
         - "metadata"
         - "created_at"
@@ -876,6 +2020,40 @@ components:
         - "name"
         - "created_at"
       type: "object"
+    RasterDestinationBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/RasterDestinationBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        folder_id:
+          description: "A folder of the project. Omit for the project's root"
+          type: "string"
+        project_id:
+          type: "string"
+      required:
+        - "project_id"
+      type: "object"
+    RasterEstimate:
+      additionalProperties: false
+      properties:
+        cost:
+          format: "double"
+          type: "number"
+        pixels:
+          format: "int64"
+          type: "integer"
+        raster_id:
+          type: "string"
+      required:
+        - "raster_id"
+        - "pixels"
+        - "cost"
+      type: "object"
     RasterResponse:
       additionalProperties: false
       properties:
@@ -889,6 +2067,10 @@ components:
         created_at:
           format: "date-time"
           type: "string"
+        description:
+          type: "string"
+        expanded:
+          $ref: "#/components/schemas/ExpandedFiles"
         folder_id:
           type:
             - "string"
@@ -924,6 +2106,7 @@ components:
         - "project_id"
         - "folder_id"
         - "name"
+        - "description"
         - "status"
         - "created_at"
         - "source"
@@ -972,6 +2155,39 @@ components:
       required:
         - "refresh_token"
       type: "object"
+    RegionEstimate:
+      additionalProperties: false
+      properties:
+        cost:
+          format: "double"
+          type: "number"
+        pixels:
+          format: "int64"
+          type: "integer"
+        raster_id:
+          type: "string"
+        region_id:
+          type: "string"
+      required:
+        - "raster_id"
+        - "region_id"
+        - "pixels"
+        - "cost"
+      type: "object"
+    RegionInferenceBehaviorInput:
+      additionalProperties: false
+      properties:
+        behavior:
+          enum:
+            - "USE"
+            - "IGNORE"
+          type: "string"
+        region_id:
+          type: "string"
+      required:
+        - "region_id"
+        - "behavior"
+      type: "object"
     RegionMetadata:
       additionalProperties: false
       properties:
@@ -997,13 +2213,25 @@ components:
           pattern: "^[a-fA-F0-9]{6}$"
           type: "string"
         description:
-          maxLength: 150
+          maxLength: 250
           type: "string"
         name:
           maxLength: 50
           type: "string"
       required:
         - "color"
+      type: "object"
+    RegionMetadataUpdateInput:
+      additionalProperties: false
+      properties:
+        metadata:
+          $ref: "#/components/schemas/RegionMetadataInput"
+          description: "Replaces the region's metadata"
+        region_id:
+          type: "string"
+      required:
+        - "region_id"
+        - "metadata"
       type: "object"
     RegionPayloadInput:
       additionalProperties: false
@@ -1059,6 +2287,126 @@ components:
         - "training_behavior"
         - "inference_behavior"
       type: "object"
+    RegionStatusInput:
+      additionalProperties: false
+      properties:
+        region_id:
+          type: "string"
+        status:
+          enum:
+            - "pending"
+            - "done"
+            - "reviewed"
+            - "changes_requested"
+          type: "string"
+      required:
+        - "region_id"
+        - "status"
+      type: "object"
+    RegionTrainingBehaviorInput:
+      additionalProperties: false
+      properties:
+        behavior:
+          enum:
+            - "TRAINING"
+            - "VALIDATION"
+            - "TEST"
+            - "IGNORE"
+          type: "string"
+        region_id:
+          type: "string"
+      required:
+        - "region_id"
+        - "behavior"
+      type: "object"
+    RenameFolderInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/RenameFolderInputBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        name:
+          maxLength: 200
+          minLength: 3
+          type: "string"
+      required:
+        - "name"
+      type: "object"
+    RenameProjectInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/RenameProjectInputBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        name:
+          maxLength: 50
+          minLength: 3
+          type: "string"
+      required:
+        - "name"
+      type: "object"
+    RenameVectorInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/RenameVectorInputBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        name:
+          maxLength: 50
+          minLength: 1
+          type: "string"
+      required:
+        - "name"
+      type: "object"
+    ReorderScenesInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/ReorderScenesInputBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        scene_ids:
+          description: "Every scene of the workspace, in the new order"
+          items:
+            type: "string"
+          type:
+            - "array"
+            - "null"
+          uniqueItems: true
+      required:
+        - "scene_ids"
+      type: "object"
+    ResumeMessageInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/ResumeMessageInputBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        approved:
+          description: "Run the paused tool call, or skip it"
+          type: "boolean"
+      required:
+        - "approved"
+      type: "object"
     RunCustomFlowInputBody:
       additionalProperties: false
       properties:
@@ -1078,6 +2426,132 @@ components:
       required:
         - "project_id"
       type: "object"
+    SceneBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/SceneBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        is_locked:
+          description: "Keeps the scene from being edited in the app"
+          type: "boolean"
+        name:
+          maxLength: 50
+          type: "string"
+        rasters:
+          description: "The rasters the scene shows, bottom first"
+          items:
+            $ref: "#/components/schemas/SceneRasterInput"
+          type:
+            - "array"
+            - "null"
+      required:
+        - "rasters"
+      type: "object"
+    SceneChannel:
+      additionalProperties: false
+      properties:
+        channel_index:
+          format: "int64"
+          type: "integer"
+        channel_name:
+          type: "string"
+        opacity:
+          format: "double"
+          maximum: 1
+          minimum: 0
+          type: "number"
+      required:
+        - "channel_index"
+        - "channel_name"
+        - "opacity"
+      type: "object"
+    SceneRaster:
+      additionalProperties: false
+      properties:
+        channel_info:
+          items:
+            $ref: "#/components/schemas/SceneChannel"
+          type:
+            - "array"
+            - "null"
+        opacity:
+          format: "double"
+          type: "number"
+        raster_id:
+          type: "string"
+        visibility:
+          type: "boolean"
+      required:
+        - "raster_id"
+        - "channel_info"
+        - "opacity"
+        - "visibility"
+      type: "object"
+    SceneRasterInput:
+      additionalProperties: false
+      properties:
+        channel_info:
+          description: "Per-band display settings. Omit for the raster's defaults"
+          items:
+            $ref: "#/components/schemas/SceneChannel"
+          type:
+            - "array"
+            - "null"
+        opacity:
+          description: "Defaults to 1, opaque"
+          format: "double"
+          maximum: 1
+          minimum: 0
+          type: "number"
+        raster_id:
+          type: "string"
+        visibility:
+          description: "Defaults to true"
+          type: "boolean"
+      required:
+        - "raster_id"
+      type: "object"
+    SceneResponse:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/SceneResponse.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        is_locked:
+          type: "boolean"
+        name:
+          type:
+            - "string"
+            - "null"
+        project_id:
+          type: "string"
+        rasters:
+          items:
+            $ref: "#/components/schemas/SceneRaster"
+          type:
+            - "array"
+            - "null"
+        scene_id:
+          type: "string"
+        tenant_id:
+          type: "string"
+      required:
+        - "scene_id"
+        - "tenant_id"
+        - "project_id"
+        - "name"
+        - "rasters"
+        - "is_locked"
+      type: "object"
     SendMessageInputBody:
       additionalProperties: false
       properties:
@@ -1094,11 +2568,19 @@ components:
           type:
             - "array"
             - "null"
+        raster_ids:
+          description: "Rasters the message is about"
+          items:
+            type: "string"
+          type:
+            - "array"
+            - "null"
         user_message:
           maxLength: 10000
           minLength: 1
           type: "string"
         vector_ids:
+          description: "Vector layers the message is about"
           items:
             type: "string"
           type:
@@ -1106,7 +2588,159 @@ components:
             - "null"
       required:
         - "user_message"
-        - "vector_ids"
+      type: "object"
+    SessionContext:
+      additionalProperties: false
+      properties:
+        entity_id:
+          type: "string"
+        entity_type:
+          type: "string"
+      required:
+        - "entity_id"
+        - "entity_type"
+      type: "object"
+    SessionMessage:
+      additionalProperties: false
+      properties:
+        content:
+          type: "string"
+        created_at:
+          format: "date-time"
+          type: "string"
+        message_id:
+          type: "string"
+        role:
+          enum:
+            - "user"
+            - "assistant"
+            - "tool"
+          type: "string"
+      required:
+        - "message_id"
+        - "role"
+        - "content"
+        - "created_at"
+      type: "object"
+    SessionResponse:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/SessionResponse.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        created_at:
+          format: "date-time"
+          type: "string"
+        messages:
+          items:
+            $ref: "#/components/schemas/SessionMessage"
+          type:
+            - "array"
+            - "null"
+        pending_approval:
+          $ref: "#/components/schemas/PendingApproval"
+        project_id:
+          type:
+            - "string"
+            - "null"
+        session_context:
+          $ref: "#/components/schemas/SessionContext"
+        session_id:
+          type: "string"
+        tenant_id:
+          type: "string"
+        title:
+          type:
+            - "string"
+            - "null"
+      required:
+        - "session_id"
+        - "tenant_id"
+        - "project_id"
+        - "session_context"
+        - "title"
+        - "created_at"
+        - "pending_approval"
+      type: "object"
+    SetMemberRoleInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/SetMemberRoleInputBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        role:
+          description: "OPERATOR is the annotator role"
+          enum:
+            - "MEMBER"
+            - "OPERATOR"
+            - "VIEWER"
+            - "GUEST"
+          type: "string"
+      required:
+        - "role"
+      type: "object"
+    SmartsegParams:
+      additionalProperties: false
+      properties:
+        refining_mode:
+          enum:
+            - "simple"
+            - "advanced"
+          type: "string"
+      required:
+        - "refining_mode"
+      type: "object"
+    TaskProgress:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/TaskProgress.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        error_message:
+          type:
+            - "string"
+            - "null"
+        error_type:
+          type:
+            - "string"
+            - "null"
+        finished_at:
+          format: "date-time"
+          type:
+            - "string"
+            - "null"
+        metadata:
+          additionalProperties: {}
+          type: "object"
+        progress:
+          format: "int64"
+          type:
+            - "integer"
+            - "null"
+        started_at:
+          format: "date-time"
+          type:
+            - "string"
+            - "null"
+      required:
+        - "progress"
+        - "started_at"
+        - "finished_at"
+        - "error_type"
+        - "error_message"
+        - "metadata"
       type: "object"
     TenantResponse:
       additionalProperties: false
@@ -1118,6 +2752,110 @@ components:
       required:
         - "tenant_id"
         - "name"
+      type: "object"
+    TrainModelBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/TrainModelBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        advanced:
+          $ref: "#/components/schemas/TrainingSettings"
+          description: "Omit for the model type's defaults"
+        dataset_id:
+          description: "A frozen dataset whose status is exported. Freeze a dataset with freeze-dataset"
+          type: "string"
+        description:
+          maxLength: 500
+          type: "string"
+        model_type:
+          description: "TRANSSEG segments areas; TRANSDET detects objects"
+          enum:
+            - "TRANSSEG"
+            - "TRANSDET"
+          type: "string"
+        name:
+          maxLength: 50
+          minLength: 1
+          type: "string"
+      required:
+        - "dataset_id"
+        - "name"
+        - "model_type"
+      type: "object"
+    TrainingResponse:
+      additionalProperties: false
+      properties:
+        created_at:
+          format: "date-time"
+          type: "string"
+        project_id:
+          type: "string"
+        specification:
+          $ref: "#/components/schemas/TrainingSpecification"
+        status:
+          enum:
+            - "CREATED"
+            - "STARTED"
+            - "FAILED"
+            - "FINISHED"
+            - "CANCELED"
+          type: "string"
+        tenant_id:
+          type: "string"
+        training_id:
+          type: "string"
+      required:
+        - "training_id"
+        - "tenant_id"
+        - "project_id"
+        - "status"
+        - "specification"
+        - "created_at"
+      type: "object"
+    TrainingSettings:
+      additionalProperties: false
+      properties:
+        epochs:
+          format: "int64"
+          minimum: 1
+          type: "integer"
+        geometry:
+          description: "Detection boxes axis-aligned or rotated. oriented needs model_type TRANSDET. Defaults to box"
+          enum:
+            - "box"
+            - "oriented"
+          type: "string"
+        target_gsd:
+          description: "Ground sampling distance, in meters per pixel, the dataset is resampled to. Omit to train at its own"
+          exclusiveMinimum: 0
+          format: "double"
+          type: "number"
+      required:
+        - "epochs"
+      type: "object"
+    TrainingSpecification:
+      additionalProperties: false
+      properties:
+        advanced:
+          $ref: "#/components/schemas/TrainingSettings"
+        dataset_id:
+          type:
+            - "string"
+            - "null"
+        model_name:
+          type: "string"
+        model_type:
+          type: "string"
+      required:
+        - "model_name"
+        - "model_type"
+        - "advanced"
+        - "dataset_id"
       type: "object"
     Transaction:
       additionalProperties: false
@@ -1157,6 +2895,320 @@ components:
         - "type"
         - "multiplier"
         - "created_at"
+      type: "object"
+    UndeleteAnnotationsInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/UndeleteAnnotationsInputBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        annotation_ids:
+          items:
+            format: "int64"
+            type: "integer"
+          minItems: 1
+          type:
+            - "array"
+            - "null"
+      required:
+        - "annotation_ids"
+      type: "object"
+    UndeleteRegionsInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/UndeleteRegionsInputBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        region_ids:
+          items:
+            type: "string"
+          minItems: 1
+          type:
+            - "array"
+            - "null"
+          uniqueItems: true
+      required:
+        - "region_ids"
+      type: "object"
+    UpdateAnnotationGeometryInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/UpdateAnnotationGeometryInputBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        confidence:
+          description: "Omit to keep the annotation's"
+          format: "double"
+          maximum: 1
+          minimum: 0
+          type: "number"
+        polygon:
+          description: "WKB of the polygon, base64-encoded, in EPSG:3857"
+          type: "string"
+      required:
+        - "polygon"
+      type: "object"
+    UpdateAnnotationsClassInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/UpdateAnnotationsClassInputBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        annotation_ids:
+          items:
+            format: "int64"
+            type: "integer"
+          minItems: 1
+          type:
+            - "array"
+            - "null"
+        class_id:
+          type: "string"
+      required:
+        - "class_id"
+        - "annotation_ids"
+      type: "object"
+    UpdateAnnotationsPropertiesInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/UpdateAnnotationsPropertiesInputBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        annotations:
+          items:
+            $ref: "#/components/schemas/AnnotationPropertiesUpdate"
+          minItems: 1
+          type:
+            - "array"
+            - "null"
+      required:
+        - "annotations"
+      type: "object"
+    UpdateClassInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/UpdateClassInputBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        color:
+          pattern: "^[a-fA-F0-9]{6}$"
+          type: "string"
+        name:
+          maxLength: 64
+          minLength: 1
+          type: "string"
+      type: "object"
+    UpdateDatasetInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/UpdateDatasetInputBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        alpha_band:
+          description: "1-based band that masks out no-data pixels; 0 removes it"
+          format: "int64"
+          minimum: 0
+          type: "integer"
+        class_ids:
+          description: "Replaces the classes to train on"
+          items:
+            type: "string"
+          type:
+            - "array"
+            - "null"
+        description:
+          description: "\"\" removes it"
+          type: "string"
+        name:
+          minLength: 1
+          type: "string"
+        normalization:
+          description: "Replaces the per-band value range stretched to 8 bits; [] turns normalization off"
+          items:
+            $ref: "#/components/schemas/BandNormalization"
+          type:
+            - "array"
+            - "null"
+        raster_bands:
+          description: "Replaces the 1-based raster bands to train on, in order"
+          items:
+            format: "int64"
+            type: "integer"
+          type:
+            - "array"
+            - "null"
+      type: "object"
+    UpdateDatasetRasterInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/UpdateDatasetRasterInputBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        region_ids:
+          description: "Regions of the raster to use. Omit to use all of them, including ones added later; [] uses none"
+          items:
+            type: "string"
+          type:
+            - "array"
+            - "null"
+        vector_ids:
+          description: "Vector layers of the raster to use. Omit to use all of them, including ones added later; [] uses none"
+          items:
+            type: "string"
+          type:
+            - "array"
+            - "null"
+      type: "object"
+    UpdateDatasetRegionStatusesInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/UpdateDatasetRegionStatusesInputBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        statuses:
+          items:
+            $ref: "#/components/schemas/RegionStatusInput"
+          minItems: 1
+          type:
+            - "array"
+            - "null"
+      required:
+        - "statuses"
+      type: "object"
+    UpdateMapInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/UpdateMapInputBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        description:
+          type: "string"
+        name:
+          minLength: 1
+          type: "string"
+        raster_ids:
+          description: "Replaces the rasters the map shows"
+          items:
+            type: "string"
+          type:
+            - "array"
+            - "null"
+        sharing:
+          $ref: "#/components/schemas/MapSharing"
+          description: "Share or publish the map, or make it private again"
+        vector_ids:
+          description: "Replaces the vectors the map shows"
+          items:
+            type: "string"
+          type:
+            - "array"
+            - "null"
+      type: "object"
+    UpdateModelInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/UpdateModelInputBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        description:
+          description: "An empty description removes it"
+          maxLength: 500
+          type: "string"
+        name:
+          maxLength: 50
+          minLength: 1
+          type: "string"
+      type: "object"
+    UpdateRasterInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/UpdateRasterInputBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        description:
+          maxLength: 2000
+          type: "string"
+        name:
+          maxLength: 200
+          minLength: 1
+          type: "string"
+      type: "object"
+    UpdateWorkspaceInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/UpdateWorkspaceInputBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        description:
+          maxLength: 500
+          minLength: 1
+          type: "string"
+        name:
+          maxLength: 100
+          minLength: 1
+          type: "string"
+        tags:
+          description: "Replaces the workspace's tags"
+          items:
+            type: "string"
+          minItems: 1
+          type:
+            - "array"
+            - "null"
+        thumbnail_file_id:
+          type: "string"
       type: "object"
     UploadAnnotationsOutputBody:
       additionalProperties: false
@@ -1224,6 +3276,22 @@ components:
         - "processed_file_id"
         - "reprojected_file_id"
       type: "object"
+    VectorDestinationInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/VectorDestinationInputBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        raster_id:
+          description: "The raster to put the vector on, in any project"
+          type: "string"
+      required:
+        - "raster_id"
+      type: "object"
     VectorFeatures:
       additionalProperties: false
       properties:
@@ -1281,12 +3349,21 @@ components:
           type:
             - "array"
             - "null"
+        properties:
+          description: "Each annotation's free-form attributes, empty when it has none"
+          items:
+            additionalProperties: {}
+            type: "object"
+          type:
+            - "array"
+            - "null"
       required:
         - "ids"
         - "areas"
         - "polygons"
         - "confidences"
         - "class_ids"
+        - "properties"
       type: "object"
     VectorMetadata:
       additionalProperties: false
@@ -1312,6 +3389,8 @@ components:
           type: "string"
         project_id:
           type: "string"
+        raster_id:
+          type: "string"
         tenant_id:
           type: "string"
         vector_id:
@@ -1319,6 +3398,7 @@ components:
       required:
         - "tenant_id"
         - "project_id"
+        - "raster_id"
         - "vector_id"
         - "metadata"
         - "name"
@@ -1337,6 +3417,68 @@ components:
         - "layer"
         - "url"
       type: "object"
+    WorkspaceMetadata:
+      additionalProperties: false
+      properties:
+        description:
+          type: "string"
+        tags:
+          items:
+            type: "string"
+          type:
+            - "array"
+            - "null"
+        thumbnail_file_id:
+          type:
+            - "string"
+            - "null"
+      required:
+        - "description"
+        - "thumbnail_file_id"
+        - "tags"
+      type: "object"
+    WorkspaceResponse:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/WorkspaceResponse.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        folder_id:
+          type:
+            - "string"
+            - "null"
+        metadata:
+          $ref: "#/components/schemas/WorkspaceMetadata"
+        name:
+          type:
+            - "string"
+            - "null"
+        project_id:
+          type: "string"
+        scene_ids:
+          description: "The workspace's scenes, in order"
+          items:
+            type: "string"
+          type:
+            - "array"
+            - "null"
+        tenant_id:
+          type: "string"
+        workspace_id:
+          type: "string"
+      required:
+        - "workspace_id"
+        - "tenant_id"
+        - "project_id"
+        - "folder_id"
+        - "name"
+        - "metadata"
+        - "scene_ids"
+      type: "object"
   securitySchemes:
     ApiKey:
       description: "Paste your API key here to use it with every request."
@@ -1351,7 +3493,7 @@ components:
 info:
   description: "\nPublic OpenAPI Schema\n\nThis API lets you interact directly with the application with HTTP requests.\n\nYou will need to set a valid authorization header for every request:\n\n`Authorization: Bearer <token>`\n\nExample use case: Find an existing raster and its vector features:\n\n```\nPOST /auth/login/password -> Fetch token and use it in subsequent requests\nGET /users/tenant/for-user/ -> Get your tenant id for subsequent requests\nGET /projects/for-tenant/{tenant_id} -> Find your project\nGET /rasters/for-project/{project_id}/tree -> Find your raster\nGET /vectors/for-raster/{raster_id} -> Get the vector ids for the raster\nGET /vectors/{vector_id}/features -> Get the annotations\n```\n"
   title: "Public API"
-  version: "100.13.0"
+  version: "100.18.1"
 openapi: "3.1.0"
 paths:
   /health:
@@ -1487,12 +3629,67 @@ paths:
       summary: "List project custom flow runs"
       tags:
         - "custom-flows"
-  /v2/custom-flows/runs/for-tenant/{tenant_id}:
+  /v2/custom-flows/runs/for-tenant:
     get:
-      description: "Lists the custom flow runs of a tenant with their live state. Filter on flow_name to narrow down to a single flow."
+      description: "Lists the custom flow runs of the API key's tenant with their live state. Filter on flow_name to narrow down to a single flow."
       operationId: "get-custom-flow-runs-for-tenant"
       parameters:
-        - in: "path"
+        - description: "Comma-separated field:operator:value clauses, e.g. flow_name:eq:custom_sennebogen"
+          explode: false
+          in: "query"
+          name: "filter"
+          schema:
+            description: "Comma-separated field:operator:value clauses, e.g. flow_name:eq:custom_sennebogen"
+            type: "string"
+        - description: "Comma-separated field:asc|desc clauses, e.g. created_at:desc"
+          explode: false
+          in: "query"
+          name: "sort"
+          schema:
+            description: "Comma-separated field:asc|desc clauses, e.g. created_at:desc"
+            type: "string"
+        - explode: false
+          in: "query"
+          name: "offset"
+          schema:
+            default: 0
+            format: "int64"
+            type: "integer"
+        - explode: false
+          in: "query"
+          name: "limit"
+          schema:
+            default: 200
+            format: "int64"
+            type: "integer"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/CustomFlowRunDetailsResponse"
+                type:
+                  - "array"
+                  - "null"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "List tenant custom flow runs"
+      tags:
+        - "custom-flows"
+  /v2/custom-flows/runs/for-tenant/{tenant_id}:
+    get:
+      deprecated: true
+      description: "Lists the custom flow runs of the API key's tenant with their live state. Filter on flow_name to narrow down to a single flow. Deprecated: use `/v2/custom-flows/runs/for-tenant`, which takes the tenant from the API key."
+      operationId: "get-custom-flow-runs-for-tenant-by-tenant-id"
+      parameters:
+        - description: "The API key's tenant"
+          in: "path"
           name: "tenant_id"
           required: true
           schema:
@@ -1632,16 +3829,522 @@ paths:
       summary: "Run a custom flow"
       tags:
         - "custom-flows"
-  /v2/files/upload:
+  /v2/datasets/:
     post:
-      description: "Uploads a file directly, streamed from the request body. Rejected if it would push the tenant over its subscription's storage quota."
-      operationId: "files_upload_v2"
+      description: "Creates a dynamic dataset in a project, from rasters (with all their vectors and regions) and the classes to train on."
+      operationId: "create-dataset"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateDatasetInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DatasetResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Create dataset"
+      tags:
+        - "datasets"
+  /v2/datasets/for-project/{project_id}:
+    get:
+      description: "Lists a project's dynamic datasets."
+      operationId: "get-datasets-for-project"
       parameters:
-        - explode: false
-          in: "query"
-          name: "tenant_id"
+        - in: "path"
+          name: "project_id"
           required: true
           schema:
+            type: "string"
+        - description: "Comma-separated field:operator:value clauses, e.g. status:eq:created"
+          explode: false
+          in: "query"
+          name: "filter"
+          schema:
+            description: "Comma-separated field:operator:value clauses, e.g. status:eq:created"
+            type: "string"
+        - description: "Comma-separated field:asc|desc clauses, e.g. created_at:desc"
+          explode: false
+          in: "query"
+          name: "sort"
+          schema:
+            description: "Comma-separated field:asc|desc clauses, e.g. created_at:desc"
+            type: "string"
+        - explode: false
+          in: "query"
+          name: "offset"
+          schema:
+            default: 0
+            format: "int64"
+            type: "integer"
+        - explode: false
+          in: "query"
+          name: "limit"
+          schema:
+            default: 200
+            format: "int64"
+            type: "integer"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/DatasetResponse"
+                type:
+                  - "array"
+                  - "null"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "List datasets for project"
+      tags:
+        - "datasets"
+  /v2/datasets/for-project/{project_id}/count:
+    get:
+      description: "Counts what the list would return across every page, with the same filter."
+      operationId: "count-datasets-for-project"
+      parameters:
+        - in: "path"
+          name: "project_id"
+          required: true
+          schema:
+            type: "string"
+        - description: "Comma-separated field:operator:value clauses, the same the list takes"
+          explode: false
+          in: "query"
+          name: "filter"
+          schema:
+            description: "Comma-separated field:operator:value clauses, the same the list takes"
+            type: "string"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CountResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Count datasets for project"
+      tags:
+        - "datasets"
+  /v2/datasets/frozen/for-project/{project_id}:
+    get:
+      description: "Lists a project's frozen datasets."
+      operationId: "get-frozen-datasets-for-project"
+      parameters:
+        - in: "path"
+          name: "project_id"
+          required: true
+          schema:
+            type: "string"
+        - description: "Comma-separated field:operator:value clauses, e.g. status:eq:created"
+          explode: false
+          in: "query"
+          name: "filter"
+          schema:
+            description: "Comma-separated field:operator:value clauses, e.g. status:eq:created"
+            type: "string"
+        - description: "Comma-separated field:asc|desc clauses, e.g. created_at:desc"
+          explode: false
+          in: "query"
+          name: "sort"
+          schema:
+            description: "Comma-separated field:asc|desc clauses, e.g. created_at:desc"
+            type: "string"
+        - explode: false
+          in: "query"
+          name: "offset"
+          schema:
+            default: 0
+            format: "int64"
+            type: "integer"
+        - explode: false
+          in: "query"
+          name: "limit"
+          schema:
+            default: 200
+            format: "int64"
+            type: "integer"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/FrozenDatasetResponse"
+                type:
+                  - "array"
+                  - "null"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "List frozen datasets for project"
+      tags:
+        - "frozen-datasets"
+  /v2/datasets/frozen/for-project/{project_id}/count:
+    get:
+      description: "Counts what the list would return across every page, with the same filter."
+      operationId: "count-frozen-datasets-for-project"
+      parameters:
+        - in: "path"
+          name: "project_id"
+          required: true
+          schema:
+            type: "string"
+        - description: "Comma-separated field:operator:value clauses, the same the list takes"
+          explode: false
+          in: "query"
+          name: "filter"
+          schema:
+            description: "Comma-separated field:operator:value clauses, the same the list takes"
+            type: "string"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CountResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Count frozen datasets for project"
+      tags:
+        - "frozen-datasets"
+  /v2/datasets/frozen/{dataset_id}:
+    delete:
+      description: "Deletes a frozen dataset. This cannot be undone."
+      operationId: "delete-frozen-dataset"
+      parameters:
+        - in: "path"
+          name: "dataset_id"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EntityDeletionResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Delete frozen dataset"
+      tags:
+        - "frozen-datasets"
+    get:
+      description: "Returns one frozen dataset."
+      operationId: "get-frozen-dataset"
+      parameters:
+        - in: "path"
+          name: "dataset_id"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FrozenDatasetResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Get frozen dataset"
+      tags:
+        - "frozen-datasets"
+  /v2/datasets/{dataset_id}:
+    delete:
+      description: "Deletes a dynamic dataset. Its frozen snapshots, and its rasters, stay. This cannot be undone."
+      operationId: "delete-dataset"
+      parameters:
+        - in: "path"
+          name: "dataset_id"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EntityDeletionResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Delete dataset"
+      tags:
+        - "datasets"
+    get:
+      description: "Returns one dynamic dataset."
+      operationId: "get-dataset"
+      parameters:
+        - in: "path"
+          name: "dataset_id"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DatasetResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Get dataset"
+      tags:
+        - "datasets"
+    patch:
+      description: "Changes a dataset's name, description, classes, raster bands, alpha band or normalization; a field left out is left as it is. Fields are applied one group after another, so a failure can leave the earlier ones applied."
+      operationId: "update-dataset"
+      parameters:
+        - in: "path"
+          name: "dataset_id"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateDatasetInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DatasetResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Update dataset"
+      tags:
+        - "datasets"
+  /v2/datasets/{dataset_id}/freeze:
+    post:
+      description: "Snapshots a dynamic dataset into a frozen one and exports it; the frozen dataset's `export_file_id` downloads through the file download link. The dynamic dataset stays editable."
+      operationId: "freeze-dataset"
+      parameters:
+        - in: "path"
+          name: "dataset_id"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FreezeDatasetInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FrozenDatasetResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Freeze dataset"
+      tags:
+        - "frozen-datasets"
+  /v2/datasets/{dataset_id}/rasters:
+    patch:
+      description: "Adds rasters to a dataset, each with all or some of its vectors and regions."
+      operationId: "add-dataset-rasters"
+      parameters:
+        - in: "path"
+          name: "dataset_id"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AddDatasetRastersInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DatasetResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Add rasters to dataset"
+      tags:
+        - "datasets"
+  /v2/datasets/{dataset_id}/rasters/{raster_id}:
+    delete:
+      description: "Takes a raster out of a dataset. The raster itself stays."
+      operationId: "remove-dataset-raster"
+      parameters:
+        - in: "path"
+          name: "dataset_id"
+          required: true
+          schema:
+            type: "string"
+        - in: "path"
+          name: "raster_id"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DatasetResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Remove raster from dataset"
+      tags:
+        - "datasets"
+    put:
+      description: "Replaces which vectors and regions of one of its rasters a dataset uses."
+      operationId: "update-dataset-raster"
+      parameters:
+        - in: "path"
+          name: "dataset_id"
+          required: true
+          schema:
+            type: "string"
+        - in: "path"
+          name: "raster_id"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateDatasetRasterInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DatasetResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Update dataset raster"
+      tags:
+        - "datasets"
+  /v2/datasets/{dataset_id}/region-statuses:
+    patch:
+      description: "Sets the review status of regions in a dataset: pending, done, reviewed or changes_requested. A region left out keeps its status; one never marked is pending."
+      operationId: "update-dataset-region-statuses"
+      parameters:
+        - in: "path"
+          name: "dataset_id"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateDatasetRegionStatusesInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DatasetResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Mark region statuses"
+      tags:
+        - "datasets"
+  /v2/files/upload:
+    post:
+      description: "Uploads a file directly, streamed from the request body. Rejected if it would push the tenant over its subscription's storage quota. A file already reachable at a URL can be uploaded with upload-file-from-url instead."
+      operationId: "files_upload_v2"
+      parameters:
+        - description: "Ignored but for a check: the tenant is the API key's"
+          explode: false
+          in: "query"
+          name: "tenant_id"
+          schema:
+            deprecated: true
+            description: "Ignored but for a check: the tenant is the API key's"
             type: "string"
         - explode: false
           in: "query"
@@ -1659,6 +4362,14 @@ paths:
           name: "filename"
           required: true
           schema:
+            type: "string"
+        - description: "Description of the raster the file becomes"
+          explode: false
+          in: "query"
+          name: "description"
+          schema:
+            description: "Description of the raster the file becomes"
+            maxLength: 2000
             type: "string"
         - in: "header"
           name: "Content-Type"
@@ -1698,11 +4409,13 @@ paths:
       description: "Uploads a file by fetching it from a remote URL; the download is streamed straight into the upload, never buffered."
       operationId: "files_upload_from_url"
       parameters:
-        - explode: false
+        - description: "Ignored but for a check: the tenant is the API key's"
+          explode: false
           in: "query"
           name: "tenant_id"
-          required: true
           schema:
+            deprecated: true
+            description: "Ignored but for a check: the tenant is the API key's"
             type: "string"
         - explode: false
           in: "query"
@@ -1720,6 +4433,14 @@ paths:
           name: "filename"
           required: true
           schema:
+            type: "string"
+        - description: "Description of the raster the file becomes"
+          explode: false
+          in: "query"
+          name: "description"
+          schema:
+            description: "Description of the raster the file becomes"
+            maxLength: 2000
             type: "string"
         - in: "header"
           name: "Content-Type"
@@ -1752,12 +4473,34 @@ paths:
       tags:
         - "files"
       x-speakeasy-name-override: upload_from_url
+  /v2/files/usage:
+    get:
+      description: "Returns the API key's tenant's storage usage against its subscription quota."
+      operationId: "get-storage-usage"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetStorageUsageOutputBody"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Get storage usage"
+      tags:
+        - "files"
   /v2/files/usage/{tenant_id}:
     get:
-      description: "Returns a tenant's storage usage against its subscription quota."
-      operationId: "get-storage-usage"
+      deprecated: true
+      description: "Returns the API key's tenant's storage usage against its subscription quota. Deprecated: use `/v2/files/usage`, which takes the tenant from the API key."
+      operationId: "get-storage-usage-by-tenant-id"
       parameters:
-        - in: "path"
+        - description: "The API key's tenant"
+          in: "path"
           name: "tenant_id"
           required: true
           schema:
@@ -1978,6 +4721,38 @@ paths:
       summary: "Delete folder"
       tags:
         - "folders"
+  /v2/folders/{folder_id}/rename:
+    patch:
+      description: "Renames a folder."
+      operationId: "rename-folder"
+      parameters:
+        - in: "path"
+          name: "folder_id"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RenameFolderInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FolderResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Rename folder"
+      tags:
+        - "folders"
   /v2/geosense/session/{project_id}/:
     post:
       description: "Starts a new geosense chat session for a project."
@@ -2002,6 +4777,62 @@ paths:
                 $ref: "#/components/schemas/ErrorModel"
           description: "Error"
       summary: "Start geosense session"
+      tags:
+        - "geosense"
+  /v2/geosense/sessions/for-project/{project_id}:
+    get:
+      description: "Lists a project's geosense sessions, without their messages."
+      operationId: "get-sessions-for-project"
+      parameters:
+        - in: "path"
+          name: "project_id"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/SessionResponse"
+                type:
+                  - "array"
+                  - "null"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "List geosense sessions for project"
+      tags:
+        - "geosense"
+  /v2/geosense/{session_id}:
+    get:
+      description: "Returns a geosense session with its messages, and the tool call its last turn is paused on, if any."
+      operationId: "get-session"
+      parameters:
+        - in: "path"
+          name: "session_id"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Get geosense session"
       tags:
         - "geosense"
   /v2/geosense/{session_id}/artifact/:
@@ -2069,7 +4900,7 @@ paths:
         - "geosense"
   /v2/geosense/{session_id}/message/:
     post:
-      description: "Sends a chat message in a geosense session, optionally grounded in prior artifacts via `context`."
+      description: "Sends a chat message in a geosense session, optionally grounded in prior artifacts via `context` and in vectors or rasters. When the reply has a `pending_approval`, the turn is paused on a destructive or credit-spending tool call until it is resumed."
       operationId: "send-message"
       parameters:
         - in: "path"
@@ -2097,6 +4928,38 @@ paths:
                 $ref: "#/components/schemas/ErrorModel"
           description: "Error"
       summary: "Send geosense message"
+      tags:
+        - "geosense"
+  /v2/geosense/{session_id}/message/resume:
+    post:
+      description: "Approves or rejects the tool call a turn is paused on (the message's `pending_approval`), then continues the turn and returns its reply."
+      operationId: "resume-message"
+      parameters:
+        - in: "path"
+          name: "session_id"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ResumeMessageInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatMessageResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Resume paused geosense turn"
       tags:
         - "geosense"
   /v2/inferences/for-project/{project_id}:
@@ -2157,6 +5020,39 @@ paths:
       summary: "List project inferences"
       tags:
         - "inferences"
+  /v2/inferences/for-project/{project_id}/count:
+    get:
+      description: "Counts what the list would return across every page, with the same filter."
+      operationId: "count-inferences-for-project"
+      parameters:
+        - in: "path"
+          name: "project_id"
+          required: true
+          schema:
+            type: "string"
+        - description: "Comma-separated field:operator:value clauses, the same the list takes"
+          explode: false
+          in: "query"
+          name: "filter"
+          schema:
+            description: "Comma-separated field:operator:value clauses, the same the list takes"
+            type: "string"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CountResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Count inferences for project"
+      tags:
+        - "inferences"
   /v2/inferences/for-raster/{raster_id}:
     get:
       description: "Lists the inferences for a raster."
@@ -2187,12 +5083,95 @@ paths:
       summary: "List raster inferences"
       tags:
         - "inferences"
-  /v2/inferences/for-tenant/{tenant_id}:
+  /v2/inferences/for-tenant:
     get:
-      description: "Lists the inferences in a tenant."
+      description: "Lists the inferences in the API key's tenant."
       operationId: "get-inferences-for-tenant"
       parameters:
-        - in: "path"
+        - description: "Comma-separated field:operator:value clauses, e.g. status:eq:FAILED"
+          explode: false
+          in: "query"
+          name: "filter"
+          schema:
+            description: "Comma-separated field:operator:value clauses, e.g. status:eq:FAILED"
+            type: "string"
+        - description: "Comma-separated field:asc|desc clauses, e.g. created_at:desc"
+          explode: false
+          in: "query"
+          name: "sort"
+          schema:
+            description: "Comma-separated field:asc|desc clauses, e.g. created_at:desc"
+            type: "string"
+        - explode: false
+          in: "query"
+          name: "offset"
+          schema:
+            default: 0
+            format: "int64"
+            type: "integer"
+        - explode: false
+          in: "query"
+          name: "limit"
+          schema:
+            default: 200
+            format: "int64"
+            type: "integer"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/InferenceResponse"
+                type:
+                  - "array"
+                  - "null"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "List tenant inferences"
+      tags:
+        - "inferences"
+  /v2/inferences/for-tenant/count:
+    get:
+      description: "Counts what the list would return across every page, with the same filter."
+      operationId: "count-inferences-for-tenant"
+      parameters:
+        - description: "Comma-separated field:operator:value clauses, the same the list takes"
+          explode: false
+          in: "query"
+          name: "filter"
+          schema:
+            description: "Comma-separated field:operator:value clauses, the same the list takes"
+            type: "string"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CountResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Count inferences for tenant"
+      tags:
+        - "inferences"
+  /v2/inferences/for-tenant/{tenant_id}:
+    get:
+      deprecated: true
+      description: "Lists the inferences in the API key's tenant. Deprecated: use `/v2/inferences/for-tenant`, which takes the tenant from the API key."
+      operationId: "get-inferences-for-tenant-by-tenant-id"
+      parameters:
+        - description: "The API key's tenant"
+          in: "path"
           name: "tenant_id"
           required: true
           schema:
@@ -2279,15 +5258,247 @@ paths:
       summary: "Get inferences by ids"
       tags:
         - "inferences"
+  /v2/inferences/{inference_id}:
+    get:
+      description: "Returns an inference with its current status, the raster and regions it ran on, and the file it produced once finished."
+      operationId: "get-inference"
+      parameters:
+        - in: "path"
+          name: "inference_id"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApplyModelResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Get inference"
+      tags:
+        - "inferences"
+  /v2/inferences/{inference_id}/cancel:
+    post:
+      description: "Stops a running inference. A cancelled inference is deleted, along with what it produced so far. This cannot be undone."
+      operationId: "cancel-inference"
+      parameters:
+        - in: "path"
+          name: "inference_id"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EntityDeletionResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Cancel inference"
+      tags:
+        - "inferences"
+  /v2/inferences/{inference_id}/progress:
+    get:
+      description: "Returns how far a running inference is, as a percentage, with the error when it failed."
+      operationId: "get-inference-progress"
+      parameters:
+        - in: "path"
+          name: "inference_id"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TaskProgress"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Get inference progress"
+      tags:
+        - "inferences"
+  /v2/maps/:
+    post:
+      description: "Creates a map of rasters and vectors of a project. Private to the project unless `sharing` says otherwise: `is_shared` lets anyone signed in who has the map's id view it, and `is_community` (which needs `is_shared`) publishes it, listing it publicly and letting anyone view it without signing in."
+      operationId: "create-map"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateMapInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MapResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Create map"
+      tags:
+        - "maps"
+  /v2/maps/for-project/{project_id}:
+    get:
+      description: "Lists the maps of a project the caller may edit."
+      operationId: "get-maps-for-project"
+      parameters:
+        - in: "path"
+          name: "project_id"
+          required: true
+          schema:
+            type: "string"
+        - explode: false
+          in: "query"
+          name: "offset"
+          schema:
+            default: 0
+            format: "int64"
+            minimum: 0
+            type: "integer"
+        - explode: false
+          in: "query"
+          name: "limit"
+          schema:
+            default: 200
+            format: "int64"
+            minimum: 1
+            type: "integer"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/MapResponse"
+                type:
+                  - "array"
+                  - "null"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "List maps for project"
+      tags:
+        - "maps"
+  /v2/maps/{map_id}:
+    delete:
+      description: "Deletes a map. The rasters and vectors it shows stay. This cannot be undone."
+      operationId: "delete-map"
+      parameters:
+        - in: "path"
+          name: "map_id"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EntityDeletionResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Delete map"
+      tags:
+        - "maps"
+    get:
+      description: "Returns one map."
+      operationId: "get-map"
+      parameters:
+        - in: "path"
+          name: "map_id"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MapResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Get map"
+      tags:
+        - "maps"
+    patch:
+      description: "Changes what a map shows, its name or description, or who can see it: set `sharing` to share it, publish it to the community, or make it private again. A field left out is left as it is."
+      operationId: "update-map"
+      parameters:
+        - in: "path"
+          name: "map_id"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateMapInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MapResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Update map"
+      tags:
+        - "maps"
   /v2/models/change-detection/apply:
     post:
-      description: "Triggers asynchronous change-detection inference between two rasters."
+      description: "Triggers asynchronous change-detection inference between two rasters. Returns 402 if the estimated cost exceeds the tenant's balance, unless its subscription grants unlimited credits."
       operationId: "apply-change-detection"
       requestBody:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ApplyChangeDetectionInputBody"
+              $ref: "#/components/schemas/ChangeDetectionBody"
         required: true
       responses:
         "200":
@@ -2303,6 +5514,32 @@ paths:
                 $ref: "#/components/schemas/ErrorModel"
           description: "Error"
       summary: "Apply change detection"
+      tags:
+        - "models"
+  /v2/models/change-detection/apply/estimate:
+    post:
+      description: "Calculates the credit cost of change detection between two rasters, without triggering it. The cost follows raster A's pixels, or only those of `region_ids` when given."
+      operationId: "estimate-change-detection"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChangeDetectionBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EstimateModelResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Estimate change detection cost"
       tags:
         - "models"
   /v2/models/for-project/{project_id}:
@@ -2363,12 +5600,128 @@ paths:
       summary: "List project models"
       tags:
         - "models"
-  /v2/models/for-tenant/{tenant_id}:
+  /v2/models/for-project/{project_id}/count:
     get:
-      description: "Lists the models available in a tenant."
-      operationId: "get-models-for-tenant"
+      description: "Counts what the list would return across every page, with the same filter."
+      operationId: "count-models-for-project"
       parameters:
         - in: "path"
+          name: "project_id"
+          required: true
+          schema:
+            type: "string"
+        - description: "Comma-separated field:operator:value clauses, the same the list takes"
+          explode: false
+          in: "query"
+          name: "filter"
+          schema:
+            description: "Comma-separated field:operator:value clauses, the same the list takes"
+            type: "string"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CountResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Count models for project"
+      tags:
+        - "models"
+  /v2/models/for-tenant:
+    get:
+      description: "Lists the models available in the API key's tenant."
+      operationId: "get-models-for-tenant"
+      parameters:
+        - description: "Comma-separated field:operator:value clauses, e.g. status:eq:FAILED"
+          explode: false
+          in: "query"
+          name: "filter"
+          schema:
+            description: "Comma-separated field:operator:value clauses, e.g. status:eq:FAILED"
+            type: "string"
+        - description: "Comma-separated field:asc|desc clauses, e.g. created_at:desc"
+          explode: false
+          in: "query"
+          name: "sort"
+          schema:
+            description: "Comma-separated field:asc|desc clauses, e.g. created_at:desc"
+            type: "string"
+        - explode: false
+          in: "query"
+          name: "offset"
+          schema:
+            default: 0
+            format: "int64"
+            type: "integer"
+        - explode: false
+          in: "query"
+          name: "limit"
+          schema:
+            default: 200
+            format: "int64"
+            type: "integer"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/PrivateModelResponse"
+                type:
+                  - "array"
+                  - "null"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "List tenant models"
+      tags:
+        - "models"
+  /v2/models/for-tenant/count:
+    get:
+      description: "Counts what the list would return across every page, with the same filter."
+      operationId: "count-models-for-tenant"
+      parameters:
+        - description: "Comma-separated field:operator:value clauses, the same the list takes"
+          explode: false
+          in: "query"
+          name: "filter"
+          schema:
+            description: "Comma-separated field:operator:value clauses, the same the list takes"
+            type: "string"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CountResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Count models for tenant"
+      tags:
+        - "models"
+  /v2/models/for-tenant/{tenant_id}:
+    get:
+      deprecated: true
+      description: "Lists the models available in the API key's tenant. Deprecated: use `/v2/models/for-tenant`, which takes the tenant from the API key."
+      operationId: "get-models-for-tenant-by-tenant-id"
+      parameters:
+        - description: "The API key's tenant"
+          in: "path"
           name: "tenant_id"
           required: true
           schema:
@@ -2457,7 +5810,8 @@ paths:
         - "models"
   /v2/models/inference/{inference_id}:
     get:
-      description: "Returns the current status of an inference from applying a model."
+      deprecated: true
+      description: "Returns an inference with its current status. Deprecated: use `GET /v2/inferences/{inference_id}`."
       operationId: "get-inference-status"
       parameters:
         - in: "path"
@@ -2480,7 +5834,7 @@ paths:
           description: "Error"
       summary: "Get inference status"
       tags:
-        - "models"
+        - "inferences"
   /v2/models/official:
     get:
       description: "Lists official models, available to be applied on any file in any project."
@@ -2503,6 +5857,58 @@ paths:
                 $ref: "#/components/schemas/ErrorModel"
           description: "Error"
       summary: "List official models"
+      tags:
+        - "models"
+  /v2/models/train:
+    post:
+      description: "Starts training a model on a frozen dataset (see freeze-dataset), in the dataset's project. The frozen dataset must be exported (409 otherwise). Returns the new model, in status TRAINING, and its training; follow it with get-model, stop it with cancel-training. When the tenant's subscription doesn't grant unlimited credits, it 402s if the estimated cost exceeds the tenant's balance."
+      operationId: "train-model"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TrainModelBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NewModelResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Train model"
+      tags:
+        - "models"
+  /v2/models/train/estimate:
+    post:
+      description: "Calculates the credit cost of training a model, without starting it. Takes exactly what train-model takes."
+      operationId: "estimate-model-training"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TrainModelBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EstimateModelResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Estimate model training"
       tags:
         - "models"
   /v2/models/{model_id}:
@@ -2531,10 +5937,34 @@ paths:
       summary: "Delete model"
       tags:
         - "models"
-  /v2/models/{model_id}/apply:
-    post:
-      description: "Triggers asynchronous inference of a model on a raster. Returns 402 if the estimated cost exceeds the tenant's balance, unless its subscription grants unlimited credits."
-      operationId: "apply-model-on-raster"
+    get:
+      description: "Returns one model."
+      operationId: "get-model"
+      parameters:
+        - in: "path"
+          name: "model_id"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PrivateModelResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Get model"
+      tags:
+        - "models"
+    patch:
+      description: "Renames a model and/or replaces its description; an empty description removes it. A field left out is left as it is."
+      operationId: "update-model"
       parameters:
         - in: "path"
           name: "model_id"
@@ -2545,7 +5975,41 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ApplyModelInputBody"
+              $ref: "#/components/schemas/UpdateModelInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PrivateModelResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Update model"
+      tags:
+        - "models"
+  /v2/models/{model_id}/apply:
+    post:
+      description: "Triggers asynchronous inference of a model on a raster, or only inside some of its regions. `orion` as the model id finds objects like an example one, with no trained model. Returns 402 if the estimated cost exceeds the tenant's balance, unless its subscription grants unlimited credits."
+      operationId: "apply-model-on-raster"
+      parameters:
+        - description: "A model id, or \"orion\" to find objects like an example one with no trained model"
+          in: "path"
+          name: "model_id"
+          required: true
+          schema:
+            description: "A model id, or \"orion\" to find objects like an example one with no trained model"
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ApplyModelBody"
         required: true
       responses:
         "200":
@@ -2565,19 +6029,21 @@ paths:
         - "models"
   /v2/models/{model_id}/apply/estimate:
     post:
-      description: "Calculates the credit cost to apply a model on a raster, without triggering it."
+      description: "Calculates the credit cost to apply a model on a raster, without triggering it. Takes the same body as applying it."
       operationId: "estimate-model-application-on-file"
       parameters:
-        - in: "path"
+        - description: "A model id, or \"orion\""
+          in: "path"
           name: "model_id"
           required: true
           schema:
+            description: "A model id, or \"orion\""
             type: "string"
       requestBody:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EstimateModelApplicationInputBody"
+              $ref: "#/components/schemas/ApplyModelBody"
         required: true
       responses:
         "200":
@@ -2595,12 +6061,141 @@ paths:
       summary: "Estimate model application cost"
       tags:
         - "models"
-  /v2/payments/balance/{tenant_id}:
+  /v2/models/{model_id}/classes:
     get:
-      description: "Returns a tenant's current credit balance."
-      operationId: "get-tenant-balance"
+      description: "Returns the classes a model produces, which applying it creates in the raster's project when missing."
+      operationId: "get-model-classes"
       parameters:
         - in: "path"
+          name: "model_id"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ModelClassesResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Get model classes"
+      tags:
+        - "models"
+  /v2/payments/balance:
+    get:
+      description: "Returns the API key's tenant's current credit balance."
+      operationId: "get-tenant-balance"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Balance"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Get tenant balance"
+      tags:
+        - "payments"
+  /v2/payments/balance/transactions:
+    get:
+      description: "Lists the API key's tenant's credit ledger entries, paginated."
+      operationId: "get-tenant-transactions"
+      parameters:
+        - description: "Comma-separated field:operator:value clauses, e.g. type:eq:DEBIT"
+          explode: false
+          in: "query"
+          name: "filter"
+          schema:
+            description: "Comma-separated field:operator:value clauses, e.g. type:eq:DEBIT"
+            type: "string"
+        - description: "Comma-separated field:asc|desc clauses, e.g. created_at:desc"
+          explode: false
+          in: "query"
+          name: "sort"
+          schema:
+            description: "Comma-separated field:asc|desc clauses, e.g. created_at:desc"
+            type: "string"
+        - explode: false
+          in: "query"
+          name: "offset"
+          schema:
+            default: 0
+            format: "int64"
+            type: "integer"
+        - explode: false
+          in: "query"
+          name: "limit"
+          schema:
+            default: 200
+            format: "int64"
+            type: "integer"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/Transaction"
+                type:
+                  - "array"
+                  - "null"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "List tenant transactions"
+      tags:
+        - "payments"
+  /v2/payments/balance/transactions/count:
+    get:
+      description: "Counts what the list would return across every page, with the same filter."
+      operationId: "count-tenant-transactions"
+      parameters:
+        - description: "Comma-separated field:operator:value clauses, the same the list takes"
+          explode: false
+          in: "query"
+          name: "filter"
+          schema:
+            description: "Comma-separated field:operator:value clauses, the same the list takes"
+            type: "string"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CountResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Count tenant transactions"
+      tags:
+        - "payments"
+  /v2/payments/balance/{tenant_id}:
+    get:
+      deprecated: true
+      description: "Returns the API key's tenant's current credit balance. Deprecated: use `/v2/payments/balance`, which takes the tenant from the API key."
+      operationId: "get-tenant-balance-by-tenant-id"
+      parameters:
+        - description: "The API key's tenant"
+          in: "path"
           name: "tenant_id"
           required: true
           schema:
@@ -2623,13 +6218,29 @@ paths:
         - "payments"
   /v2/payments/balance/{tenant_id}/transactions:
     get:
-      description: "Lists a tenant's credit ledger entries, paginated."
-      operationId: "get-tenant-transactions"
+      deprecated: true
+      description: "Lists the API key's tenant's credit ledger entries, paginated. Deprecated: use `/v2/payments/balance/transactions`, which takes the tenant from the API key."
+      operationId: "get-tenant-transactions-by-tenant-id"
       parameters:
-        - in: "path"
+        - description: "The API key's tenant"
+          in: "path"
           name: "tenant_id"
           required: true
           schema:
+            type: "string"
+        - description: "Comma-separated field:operator:value clauses, e.g. type:eq:DEBIT"
+          explode: false
+          in: "query"
+          name: "filter"
+          schema:
+            description: "Comma-separated field:operator:value clauses, e.g. type:eq:DEBIT"
+            type: "string"
+        - description: "Comma-separated field:asc|desc clauses, e.g. created_at:desc"
+          explode: false
+          in: "query"
+          name: "sort"
+          schema:
+            description: "Comma-separated field:asc|desc clauses, e.g. created_at:desc"
             type: "string"
         - explode: false
           in: "query"
@@ -2691,16 +6302,127 @@ paths:
       summary: "Create project"
       tags:
         - "projects"
-  /v2/projects/for-tenant/{tenant_id}:
+  /v2/projects/for-tenant:
     get:
-      description: "Lists a tenant's projects."
+      description: "Lists the projects of the API key's tenant."
       operationId: "get-projects-for-tenant"
       parameters:
-        - in: "path"
+        - description: "Comma-separated field:operator:value clauses, e.g. name:like:farm%"
+          explode: false
+          in: "query"
+          name: "filter"
+          schema:
+            description: "Comma-separated field:operator:value clauses, e.g. name:like:farm%"
+            type: "string"
+        - description: "Comma-separated field:asc|desc clauses, e.g. created_at:desc"
+          explode: false
+          in: "query"
+          name: "sort"
+          schema:
+            description: "Comma-separated field:asc|desc clauses, e.g. created_at:desc"
+            type: "string"
+        - explode: false
+          in: "query"
+          name: "offset"
+          schema:
+            default: 0
+            format: "int64"
+            type: "integer"
+        - explode: false
+          in: "query"
+          name: "limit"
+          schema:
+            default: 200
+            format: "int64"
+            type: "integer"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/ProjectResponse"
+                type:
+                  - "array"
+                  - "null"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "List projects for tenant"
+      tags:
+        - "projects"
+  /v2/projects/for-tenant/count:
+    get:
+      description: "Counts what the list would return across every page, with the same filter."
+      operationId: "count-projects-for-tenant"
+      parameters:
+        - description: "Comma-separated field:operator:value clauses, the same the list takes"
+          explode: false
+          in: "query"
+          name: "filter"
+          schema:
+            description: "Comma-separated field:operator:value clauses, the same the list takes"
+            type: "string"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CountResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Count projects for tenant"
+      tags:
+        - "projects"
+  /v2/projects/for-tenant/{tenant_id}:
+    get:
+      deprecated: true
+      description: "Lists the projects of the API key's tenant. Deprecated: use `/v2/projects/for-tenant`, which takes the tenant from the API key."
+      operationId: "get-projects-for-tenant-by-tenant-id"
+      parameters:
+        - description: "The API key's tenant"
+          in: "path"
           name: "tenant_id"
           required: true
           schema:
             type: "string"
+        - description: "Comma-separated field:operator:value clauses, e.g. name:like:farm%"
+          explode: false
+          in: "query"
+          name: "filter"
+          schema:
+            description: "Comma-separated field:operator:value clauses, e.g. name:like:farm%"
+            type: "string"
+        - description: "Comma-separated field:asc|desc clauses, e.g. created_at:desc"
+          explode: false
+          in: "query"
+          name: "sort"
+          schema:
+            description: "Comma-separated field:asc|desc clauses, e.g. created_at:desc"
+            type: "string"
+        - explode: false
+          in: "query"
+          name: "offset"
+          schema:
+            default: 0
+            format: "int64"
+            type: "integer"
+        - explode: false
+          in: "query"
+          name: "limit"
+          schema:
+            default: 200
+            format: "int64"
+            type: "integer"
       responses:
         "200":
           content:
@@ -2747,6 +6469,64 @@ paths:
       summary: "Delete project"
       tags:
         - "projects"
+  /v2/projects/{project_id}/rename:
+    patch:
+      description: "Renames a project."
+      operationId: "rename-project"
+      parameters:
+        - in: "path"
+          name: "project_id"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RenameProjectInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Rename project"
+      tags:
+        - "projects"
+  /v2/rasters/external:
+    post:
+      description: "Adds imagery served from elsewhere as a raster: a layer of a WMTS server (`type` WMTS, with `layer`), or a Cloud-Optimized GeoTIFF reachable at a URL (`type` EXTERNAL_COG). It is read from there, never copied, and needs no processing. A local or downloadable file is uploaded instead, with upload-file or upload-file-from-url."
+      operationId: "create-external-raster"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateExternalRasterInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RasterResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Add external imagery"
+      tags:
+        - "rasters"
   /v2/rasters/for-project/{project_id}:
     get:
       description: "Lists the rasters in a project, optionally scoped to a single folder via `folder_id` (\"root\", a folder UUID, or omitted for all)."
@@ -2792,6 +6572,21 @@ paths:
             default: 200
             format: "int64"
             type: "integer"
+        - description: "Embed the raster's files in each raster's expanded field, comma-separated"
+          explode: false
+          in: "query"
+          name: "expand"
+          schema:
+            description: "Embed the raster's files in each raster's expanded field, comma-separated"
+            items:
+              enum:
+                - "file"
+                - "processed_file"
+                - "reprojected_file"
+              type: "string"
+            type:
+              - "array"
+              - "null"
       responses:
         "200":
           content:
@@ -2810,6 +6605,39 @@ paths:
                 $ref: "#/components/schemas/ErrorModel"
           description: "Error"
       summary: "List project rasters"
+      tags:
+        - "rasters"
+  /v2/rasters/for-project/{project_id}/count:
+    get:
+      description: "Counts what the list would return across every page, with the same filter. Counts every folder of the project."
+      operationId: "count-rasters-for-project"
+      parameters:
+        - in: "path"
+          name: "project_id"
+          required: true
+          schema:
+            type: "string"
+        - description: "Comma-separated field:operator:value clauses, the same the list takes"
+          explode: false
+          in: "query"
+          name: "filter"
+          schema:
+            description: "Comma-separated field:operator:value clauses, the same the list takes"
+            type: "string"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CountResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Count rasters for project"
       tags:
         - "rasters"
   /v2/rasters/for-project/{project_id}/tree:
@@ -2838,12 +6666,110 @@ paths:
       summary: "Get project raster tree"
       tags:
         - "rasters"
-  /v2/rasters/for-tenant/{tenant_id}:
+  /v2/rasters/for-tenant:
     get:
-      description: "Lists the rasters in a tenant."
+      description: "Lists the rasters in the API key's tenant."
       operationId: "get-rasters-for-tenant"
       parameters:
-        - in: "path"
+        - description: "Comma-separated field:operator:value clauses, e.g. status:eq:FAILED"
+          explode: false
+          in: "query"
+          name: "filter"
+          schema:
+            description: "Comma-separated field:operator:value clauses, e.g. status:eq:FAILED"
+            type: "string"
+        - description: "Comma-separated field:asc|desc clauses, e.g. created_at:desc"
+          explode: false
+          in: "query"
+          name: "sort"
+          schema:
+            description: "Comma-separated field:asc|desc clauses, e.g. created_at:desc"
+            type: "string"
+        - explode: false
+          in: "query"
+          name: "offset"
+          schema:
+            default: 0
+            format: "int64"
+            type: "integer"
+        - explode: false
+          in: "query"
+          name: "limit"
+          schema:
+            default: 200
+            format: "int64"
+            type: "integer"
+        - description: "Embed the raster's files in each raster's expanded field, comma-separated"
+          explode: false
+          in: "query"
+          name: "expand"
+          schema:
+            description: "Embed the raster's files in each raster's expanded field, comma-separated"
+            items:
+              enum:
+                - "file"
+                - "processed_file"
+                - "reprojected_file"
+              type: "string"
+            type:
+              - "array"
+              - "null"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/RasterResponse"
+                type:
+                  - "array"
+                  - "null"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "List tenant rasters"
+      tags:
+        - "rasters"
+  /v2/rasters/for-tenant/count:
+    get:
+      description: "Counts what the list would return across every page, with the same filter."
+      operationId: "count-rasters-for-tenant"
+      parameters:
+        - description: "Comma-separated field:operator:value clauses, the same the list takes"
+          explode: false
+          in: "query"
+          name: "filter"
+          schema:
+            description: "Comma-separated field:operator:value clauses, the same the list takes"
+            type: "string"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CountResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Count rasters for tenant"
+      tags:
+        - "rasters"
+  /v2/rasters/for-tenant/{tenant_id}:
+    get:
+      deprecated: true
+      description: "Lists the rasters in the API key's tenant. Deprecated: use `/v2/rasters/for-tenant`, which takes the tenant from the API key."
+      operationId: "get-rasters-for-tenant-by-tenant-id"
+      parameters:
+        - description: "The API key's tenant"
+          in: "path"
           name: "tenant_id"
           required: true
           schema:
@@ -2876,6 +6802,21 @@ paths:
             default: 200
             format: "int64"
             type: "integer"
+        - description: "Embed the raster's files in each raster's expanded field, comma-separated"
+          explode: false
+          in: "query"
+          name: "expand"
+          schema:
+            description: "Embed the raster's files in each raster's expanded field, comma-separated"
+            items:
+              enum:
+                - "file"
+                - "processed_file"
+                - "reprojected_file"
+              type: "string"
+            type:
+              - "array"
+              - "null"
       responses:
         "200":
           content:
@@ -2981,6 +6922,127 @@ paths:
       summary: "Get raster details"
       tags:
         - "rasters"
+    patch:
+      description: "Renames a raster and/or replaces its description. A field left out is left as it is."
+      operationId: "update-raster"
+      parameters:
+        - in: "path"
+          name: "raster_id"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateRasterInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RasterResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Update raster"
+      tags:
+        - "rasters"
+  /v2/rasters/{raster_id}/copy:
+    post:
+      description: "Copies a raster, its files and its vectors into a project of the tenant or a folder, returning the copy. The files are copied in the background. An uploaded raster must have finished processing (409 otherwise)."
+      operationId: "copy-raster"
+      parameters:
+        - in: "path"
+          name: "raster_id"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RasterDestinationBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RasterResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Copy raster"
+      tags:
+        - "rasters"
+  /v2/rasters/{raster_id}/move:
+    patch:
+      description: "Moves a raster, with its vectors, to another project of the tenant or another folder. Needs the right to edit it where it is and to create rasters where it goes."
+      operationId: "move-raster"
+      parameters:
+        - in: "path"
+          name: "raster_id"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RasterDestinationBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RasterResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Move raster"
+      tags:
+        - "rasters"
+  /v2/rasters/{raster_id}/progress:
+    get:
+      description: "Returns how far a raster's processing is, as a percentage, with the error when it failed. Poll it after an upload until the raster is ready."
+      operationId: "get-raster-progress"
+      parameters:
+        - in: "path"
+          name: "raster_id"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TaskProgress"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Get raster processing progress"
+      tags:
+        - "rasters"
   /v2/regions/:
     delete:
       description: "Deletes many regions at once."
@@ -3079,6 +7141,138 @@ paths:
       summary: "Get regions by ids"
       tags:
         - "regions"
+  /v2/regions/inference-behavior:
+    patch:
+      description: "Sets whether many regions are used or ignored by inferences."
+      operationId: "update-regions-inference-behavior"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              items:
+                $ref: "#/components/schemas/RegionInferenceBehaviorInput"
+              type:
+                - "array"
+                - "null"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/RegionResponse"
+                type:
+                  - "array"
+                  - "null"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Update regions inference behavior"
+      tags:
+        - "regions"
+  /v2/regions/metadata:
+    patch:
+      description: "Replaces the metadata (color, name, description) of many regions at once."
+      operationId: "update-regions-metadata"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              items:
+                $ref: "#/components/schemas/RegionMetadataUpdateInput"
+              type:
+                - "array"
+                - "null"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/RegionResponse"
+                type:
+                  - "array"
+                  - "null"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Update regions metadata"
+      tags:
+        - "regions"
+  /v2/regions/training-behavior:
+    patch:
+      description: "Sets which split many regions are used for when training, or ignores them."
+      operationId: "update-regions-training-behavior"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              items:
+                $ref: "#/components/schemas/RegionTrainingBehaviorInput"
+              type:
+                - "array"
+                - "null"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/RegionResponse"
+                type:
+                  - "array"
+                  - "null"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Update regions training behavior"
+      tags:
+        - "regions"
+  /v2/regions/undelete:
+    post:
+      description: "Restores deleted regions, returning them. Needs the right to delete them."
+      operationId: "undelete-regions"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UndeleteRegionsInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/RegionResponse"
+                type:
+                  - "array"
+                  - "null"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Undelete regions"
+      tags:
+        - "regions"
   /v2/regions/{raster_id}:
     post:
       description: "Creates regions on a raster. Region payloads use the same shape as vector features."
@@ -3115,6 +7309,182 @@ paths:
       summary: "Create regions on a raster"
       tags:
         - "regions"
+  /v2/trainings/{training_id}/cancel:
+    post:
+      description: "Stops a running training. The model it was producing is deleted. This cannot be undone."
+      operationId: "cancel-training"
+      parameters:
+        - description: "The training's id: train-model's training.training_id, or the model's training_id"
+          in: "path"
+          name: "training_id"
+          required: true
+          schema:
+            description: "The training's id: train-model's training.training_id, or the model's training_id"
+            type: "string"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EntityDeletionResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Cancel training"
+      tags:
+        - "models"
+  /v2/users/invites:
+    get:
+      description: "Lists the tenant's invites, whatever their status."
+      operationId: "get-invites-for-tenant"
+      parameters:
+        - explode: false
+          in: "query"
+          name: "offset"
+          schema:
+            default: 0
+            format: "int64"
+            minimum: 0
+            type: "integer"
+        - explode: false
+          in: "query"
+          name: "limit"
+          schema:
+            default: 200
+            format: "int64"
+            minimum: 1
+            type: "integer"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/InviteResponse"
+                type:
+                  - "array"
+                  - "null"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "List invites"
+      tags:
+        - "members"
+    post:
+      description: "Invites someone to the tenant by email, with the tenant role they get on accepting. The invitation email is sent for you; it expires after 7 days. Only the tenant's owner may."
+      operationId: "create-invite"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateInviteInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InviteResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Invite to tenant"
+      tags:
+        - "members"
+  /v2/users/invites/{invite_id}/revoke:
+    post:
+      description: "Revokes an invite that was not accepted yet. Only the tenant's owner may."
+      operationId: "revoke-invite"
+      parameters:
+        - in: "path"
+          name: "invite_id"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InviteResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Revoke invite"
+      tags:
+        - "members"
+  /v2/users/members:
+    get:
+      description: "Lists the tenant's members and the roles each holds on the whole tenant."
+      operationId: "get-tenant-members"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/MemberResponse"
+                type:
+                  - "array"
+                  - "null"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "List tenant members"
+      tags:
+        - "members"
+  /v2/users/members/{user_id}/role:
+    put:
+      description: "Replaces a member's tenant role with MEMBER, OPERATOR (annotator), VIEWER or GUEST. Only the tenant's owner may; an owner's own role is not changed through the API (409)."
+      operationId: "set-member-role"
+      parameters:
+        - in: "path"
+          name: "user_id"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SetMemberRoleInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MemberResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Set member role"
+      tags:
+        - "members"
   /v2/users/tenants/for-user/:
     get:
       description: "Lists the tenants the authenticated user has access to."
@@ -3163,6 +7533,41 @@ paths:
                 $ref: "#/components/schemas/ErrorModel"
           description: "Error"
       summary: "Create empty vector layer"
+      tags:
+        - "vectors"
+  /v2/vectors/annotations/get-by-ids:
+    post:
+      description: "Returns the annotations matching the given ids among the caller's tenant's, in one call, whichever vectors they are in, with their class, geometry, confidence, area and properties."
+      operationId: "get-annotations-by-ids"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              items:
+                format: "int64"
+                type: "integer"
+              type:
+                - "array"
+                - "null"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/AnnotationResponse"
+                type:
+                  - "array"
+                  - "null"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Get annotations by IDs"
       tags:
         - "vectors"
   /v2/vectors/annotations/{annotation_id}/preview:
@@ -3343,6 +7748,80 @@ paths:
       summary: "Create project class"
       tags:
         - "vectors"
+  /v2/vectors/{project_id}/class/{class_id}:
+    delete:
+      description: "Deletes a class together with its annotations in every vector of the project. A class models use is refused with 409, listing the models, unless `force` is set; those models then fail in this project until a class with the same name is created again. This cannot be undone."
+      operationId: "delete-class-in-project"
+      parameters:
+        - in: "path"
+          name: "project_id"
+          required: true
+          schema:
+            type: "string"
+        - in: "path"
+          name: "class_id"
+          required: true
+          schema:
+            type: "string"
+        - description: "Delete it even if models use it. Those models then fail in this project until a class with the same name is created again"
+          explode: false
+          in: "query"
+          name: "force"
+          schema:
+            description: "Delete it even if models use it. Those models then fail in this project until a class with the same name is created again"
+            type: "boolean"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EntityDeletionResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Delete class"
+      tags:
+        - "vectors"
+    patch:
+      description: "Renames a class and/or changes its color. A field left out is left as it is."
+      operationId: "update-class-in-project"
+      parameters:
+        - in: "path"
+          name: "project_id"
+          required: true
+          schema:
+            type: "string"
+        - in: "path"
+          name: "class_id"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateClassInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClassResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Update class"
+      tags:
+        - "vectors"
   /v2/vectors/{vector_id}/:
     delete:
       description: "Deletes a vector and its annotations. This cannot be undone."
@@ -3370,6 +7849,37 @@ paths:
       tags:
         - "vectors"
   /v2/vectors/{vector_id}/annotations:
+    delete:
+      description: "Deletes annotations of a vector."
+      operationId: "delete-annotations-in-vector"
+      parameters:
+        - in: "path"
+          name: "vector_id"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DeleteAnnotationsInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnnotationsChangeResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Delete annotations"
+      tags:
+        - "vectors"
     post:
       description: "Creates annotations in a vector from raw geometry payloads. Invalid geometry is rejected with a generic 400, not per-item validation errors."
       operationId: "create-annotations-in-vector"
@@ -3406,6 +7916,176 @@ paths:
       summary: "Create annotations in a vector"
       tags:
         - "vectors"
+  /v2/vectors/{vector_id}/annotations/class:
+    patch:
+      description: "Moves annotations of a vector to another class of the project."
+      operationId: "update-annotations-class"
+      parameters:
+        - in: "path"
+          name: "vector_id"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateAnnotationsClassInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnnotationsChangeResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Change annotations class"
+      tags:
+        - "vectors"
+  /v2/vectors/{vector_id}/annotations/properties:
+    patch:
+      description: "Merges properties into annotations of a vector, each annotation's keys replacing its same keys."
+      operationId: "update-annotations-properties"
+      parameters:
+        - in: "path"
+          name: "vector_id"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateAnnotationsPropertiesInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnnotationsChangeResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Update annotations properties"
+      tags:
+        - "vectors"
+  /v2/vectors/{vector_id}/annotations/undelete:
+    post:
+      description: "Restores deleted annotations of a vector, returning them."
+      operationId: "undelete-annotations"
+      parameters:
+        - in: "path"
+          name: "vector_id"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UndeleteAnnotationsInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/AnnotationResponse"
+                type:
+                  - "array"
+                  - "null"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Undelete annotations"
+      tags:
+        - "vectors"
+  /v2/vectors/{vector_id}/annotations/{annotation_id}/geometry:
+    patch:
+      description: "Replaces an annotation's polygon, keeping its id, class and properties. Its confidence is kept unless one is sent."
+      operationId: "update-annotation-geometry"
+      parameters:
+        - in: "path"
+          name: "vector_id"
+          required: true
+          schema:
+            type: "string"
+        - in: "path"
+          name: "annotation_id"
+          required: true
+          schema:
+            format: "int64"
+            type: "integer"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateAnnotationGeometryInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnnotationResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Edit annotation geometry"
+      tags:
+        - "vectors"
+  /v2/vectors/{vector_id}/copy:
+    post:
+      description: "Copies a vector and its annotations onto another raster, in the same or another project, returning the copy. Classes are matched by name in the destination project."
+      operationId: "copy-vector"
+      parameters:
+        - in: "path"
+          name: "vector_id"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VectorDestinationInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VectorResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Copy vector"
+      tags:
+        - "vectors"
   /v2/vectors/{vector_id}/features:
     get:
       description: "Returns the vector features (annotations) of a vector."
@@ -3430,6 +8110,102 @@ paths:
                 $ref: "#/components/schemas/ErrorModel"
           description: "Error"
       summary: "List vector annotations"
+      tags:
+        - "vectors"
+  /v2/vectors/{vector_id}/merge:
+    post:
+      description: "Moves every annotation of the source vectors into this vector, keeping their ids, and deletes the source vectors. The sources must be in the vector's project. This cannot be undone."
+      operationId: "merge-vectors"
+      parameters:
+        - in: "path"
+          name: "vector_id"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MergeVectorsInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VectorResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Merge vectors"
+      tags:
+        - "vectors"
+  /v2/vectors/{vector_id}/move:
+    patch:
+      description: "Moves a vector and its annotations onto another raster, in the same or another project. Classes are matched by name in the destination project. Needs the right to edit the vector and to create vectors where it goes."
+      operationId: "move-vector"
+      parameters:
+        - in: "path"
+          name: "vector_id"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VectorDestinationInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VectorResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Move vector"
+      tags:
+        - "vectors"
+  /v2/vectors/{vector_id}/rename:
+    patch:
+      description: "Renames a vector layer."
+      operationId: "rename-vector"
+      parameters:
+        - in: "path"
+          name: "vector_id"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RenameVectorInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VectorResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Rename vector"
       tags:
         - "vectors"
   /v2/vectors/{vector_id}/upload-geojson/:
@@ -3558,6 +8334,315 @@ paths:
       summary: "Upload Shapefile annotations"
       tags:
         - "vectors"
+  /v2/workspaces/:
+    post:
+      description: "Creates an empty workspace in a project folder: a saved view made of an ordered list of scenes, each showing rasters. Add scenes with create-scenes-in-workspace."
+      operationId: "create-workspace"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateWorkspaceInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkspaceResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Create workspace"
+      tags:
+        - "workspaces"
+  /v2/workspaces/for-project/{project_id}:
+    get:
+      description: "Lists the workspaces directly in one folder of a project, its root by default."
+      operationId: "get-workspaces-for-project"
+      parameters:
+        - in: "path"
+          name: "project_id"
+          required: true
+          schema:
+            type: "string"
+        - description: "List the workspaces in this folder. Omit for the project's root"
+          explode: false
+          in: "query"
+          name: "folder_id"
+          schema:
+            description: "List the workspaces in this folder. Omit for the project's root"
+            type: "string"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/WorkspaceResponse"
+                type:
+                  - "array"
+                  - "null"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "List workspaces for project"
+      tags:
+        - "workspaces"
+  /v2/workspaces/{workspace_id}:
+    delete:
+      description: "Deletes a workspace. The rasters it shows stay. This cannot be undone."
+      operationId: "delete-workspace"
+      parameters:
+        - in: "path"
+          name: "workspace_id"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EntityDeletionResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Delete workspace"
+      tags:
+        - "workspaces"
+    get:
+      description: "Returns one workspace, with its scene ids in order."
+      operationId: "get-workspace"
+      parameters:
+        - in: "path"
+          name: "workspace_id"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkspaceResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Get workspace"
+      tags:
+        - "workspaces"
+    patch:
+      description: "Renames a workspace and/or replaces its description, tags or thumbnail. A field left out is left as it is; a description, tags or thumbnail cannot be cleared once set."
+      operationId: "update-workspace"
+      parameters:
+        - in: "path"
+          name: "workspace_id"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateWorkspaceInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkspaceResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Update workspace"
+      tags:
+        - "workspaces"
+  /v2/workspaces/{workspace_id}/scenes:
+    get:
+      description: "Lists a workspace's scenes, in order, with the rasters each shows."
+      operationId: "get-scenes-in-workspace"
+      parameters:
+        - in: "path"
+          name: "workspace_id"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/SceneResponse"
+                type:
+                  - "array"
+                  - "null"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "List workspace scenes"
+      tags:
+        - "workspaces"
+    post:
+      description: "Appends scenes to a workspace, in order. Either all of them are created or none is."
+      operationId: "create-scenes-in-workspace"
+      parameters:
+        - in: "path"
+          name: "workspace_id"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateScenesInWorkspaceInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/SceneResponse"
+                type:
+                  - "array"
+                  - "null"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Create scenes"
+      tags:
+        - "workspaces"
+  /v2/workspaces/{workspace_id}/scenes/order:
+    put:
+      description: "Puts a workspace's scenes in a new order. `scene_ids` must list every scene of the workspace exactly once."
+      operationId: "reorder-scenes"
+      parameters:
+        - in: "path"
+          name: "workspace_id"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReorderScenesInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkspaceResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Reorder scenes"
+      tags:
+        - "workspaces"
+  /v2/workspaces/{workspace_id}/scenes/{scene_id}:
+    delete:
+      description: "Deletes a scene of a workspace. This cannot be undone."
+      operationId: "remove-scene-from-workspace"
+      parameters:
+        - in: "path"
+          name: "workspace_id"
+          required: true
+          schema:
+            type: "string"
+        - in: "path"
+          name: "scene_id"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EntityDeletionResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Remove scene"
+      tags:
+        - "workspaces"
+    put:
+      description: "Saves a scene of a workspace, replacing its name, rasters and their display settings, and lock."
+      operationId: "save-scene"
+      parameters:
+        - in: "path"
+          name: "workspace_id"
+          required: true
+          schema:
+            type: "string"
+        - in: "path"
+          name: "scene_id"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SceneBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SceneResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Save scene"
+      tags:
+        - "workspaces"
 servers:
   - url: https://api.flypix.ai
     description: FlyPix production API

@@ -10,22 +10,35 @@ from flypix.types import (
     serialize_with_info,
 )
 from flypix.types.basemodel import current_filtered_dump
-from flypix.utils import FieldMetadata, PathParamMetadata, QueryParamMetadata
+from flypix.utils import FieldMetadata, QueryParamMetadata
+import pydantic
 from pydantic import model_serializer
 from typing import List, Optional, Union
 from typing_extensions import Annotated, NotRequired, TypeAliasType, TypedDict
 
 
 class GetTenantTransactionsRequestTypedDict(TypedDict):
-    tenant_id: str
+    filter_: NotRequired[str]
+    r"""Comma-separated field:operator:value clauses, e.g. type:eq:DEBIT"""
+    sort: NotRequired[str]
+    r"""Comma-separated field:asc|desc clauses, e.g. created_at:desc"""
     offset: NotRequired[int]
     limit: NotRequired[int]
 
 
 class GetTenantTransactionsRequest(BaseModel):
-    tenant_id: Annotated[
-        str, FieldMetadata(path=PathParamMetadata(style="simple", explode=False))
-    ]
+    filter_: Annotated[
+        Optional[str],
+        pydantic.Field(alias="filter"),
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=False)),
+    ] = None
+    r"""Comma-separated field:operator:value clauses, e.g. type:eq:DEBIT"""
+
+    sort: Annotated[
+        Optional[str],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=False)),
+    ] = None
+    r"""Comma-separated field:asc|desc clauses, e.g. created_at:desc"""
 
     offset: Annotated[
         Optional[int],
@@ -42,7 +55,7 @@ class GetTenantTransactionsRequest(BaseModel):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["offset", "limit"])
+        optional_fields = set(["filter", "sort", "offset", "limit"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

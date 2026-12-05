@@ -1,0 +1,10 @@
+# TrainingSettings
+
+
+## Fields
+
+| Field                                                                                                | Type                                                                                                 | Required                                                                                             | Description                                                                                          |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `epochs`                                                                                             | *int*                                                                                                | :heavy_check_mark:                                                                                   | N/A                                                                                                  |
+| `geometry`                                                                                           | [Optional[models.Geometry]](../models/geometry.md)                                                   | :heavy_minus_sign:                                                                                   | Detection boxes axis-aligned or rotated. oriented needs model_type TRANSDET. Defaults to box         |
+| `target_gsd`                                                                                         | *Optional[float]*                                                                                    | :heavy_minus_sign:                                                                                   | Ground sampling distance, in meters per pixel, the dataset is resampled to. Omit to train at its own |
