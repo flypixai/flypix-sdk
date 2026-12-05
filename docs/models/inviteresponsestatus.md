@@ -1,12 +1,12 @@
-# Role
+# InviteResponseStatus
 
 ## Example Usage
 
 ```python
-from flypix.models import Role
+from flypix.models import InviteResponseStatus
 
 # Open enum: unrecognized values are captured as UnrecognizedStr
-value: Role = "user"
+value: InviteResponseStatus = "CREATED"
 ```
 
 
@@ -14,6 +14,8 @@ value: Role = "user"
 
 This is an open enum. Unrecognized values will not fail type checks.
 
-- `"user"`
-- `"assistant"`
-- `"tool"`
+- `"CREATED"`
+- `"SENT"`
+- `"ACCEPTED"`
+- `"DECLINED"`
+- `"REVOKED"`

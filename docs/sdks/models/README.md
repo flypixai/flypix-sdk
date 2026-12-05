@@ -13,11 +13,15 @@
 * [~~get_models_for_tenant_by_tenant_id~~](#get_models_for_tenant_by_tenant_id) - List tenant models :warning: **Deprecated**
 * [get_models_by_ids](#get_models_by_ids) - Get models by ids
 * [get_official_models](#get_official_models) - List official models
+* [train_model](#train_model) - Train model
+* [estimate_model_training](#estimate_model_training) - Estimate model training
 * [delete_model](#delete_model) - Delete model
 * [get_model](#get_model) - Get model
+* [update_model](#update_model) - Update model
 * [apply_model_on_raster](#apply_model_on_raster) - Apply model to raster
 * [estimate_model_application_on_file](#estimate_model_application_on_file) - Estimate model application cost
 * [get_model_classes](#get_model_classes) - Get model classes
+* [cancel_training](#cancel_training) - Cancel training
 
 ## apply_change_detection
 
@@ -417,6 +421,96 @@ with Flypix(
 | ------------------------- | ------------------------- | ------------------------- |
 | errors.FlyPixDefaultError | 4XX, 5XX                  | \*/\*                     |
 
+## train_model
+
+Starts training a model on a frozen dataset (see freeze-dataset), in the dataset's project. The frozen dataset must be exported (409 otherwise). Returns the new model, in status TRAINING, and its training; follow it with get-model, stop it with cancel-training. When the tenant's subscription doesn't grant unlimited credits, it 402s if the estimated cost exceeds the tenant's balance.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="train-model" method="post" path="/v2/models/train" -->
+```python
+from flypix import Flypix, models
+
+
+with Flypix(
+    security=models.Security(
+        api_key="<YOUR_API_KEY_HERE>",
+    ),
+) as f_client:
+
+    res = f_client.models.train_model(dataset_id="<id>", model_type="TRANSSEG", name="<value>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                                       | Type                                                                            | Required                                                                        | Description                                                                     |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `dataset_id`                                                                    | *str*                                                                           | :heavy_check_mark:                                                              | A frozen dataset whose status is exported. Freeze a dataset with freeze-dataset |
+| `model_type`                                                                    | [models.ModelType](../../models/modeltype.md)                                   | :heavy_check_mark:                                                              | TRANSSEG segments areas; TRANSDET detects objects                               |
+| `name`                                                                          | *str*                                                                           | :heavy_check_mark:                                                              | N/A                                                                             |
+| `advanced`                                                                      | [Optional[models.TrainingSettings]](../../models/trainingsettings.md)           | :heavy_minus_sign:                                                              | N/A                                                                             |
+| `description`                                                                   | *Optional[str]*                                                                 | :heavy_minus_sign:                                                              | N/A                                                                             |
+| `retries`                                                                       | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                | :heavy_minus_sign:                                                              | Configuration to override the default retry behavior of the client.             |
+
+### Response
+
+**[models.TrainModelResponse](../../models/trainmodelresponse.md)**
+
+### Errors
+
+| Error Type                | Status Code               | Content Type              |
+| ------------------------- | ------------------------- | ------------------------- |
+| errors.FlyPixDefaultError | 4XX, 5XX                  | \*/\*                     |
+
+## estimate_model_training
+
+Calculates the credit cost of training a model, without starting it. Takes exactly what train-model takes.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="estimate-model-training" method="post" path="/v2/models/train/estimate" -->
+```python
+from flypix import Flypix, models
+
+
+with Flypix(
+    security=models.Security(
+        api_key="<YOUR_API_KEY_HERE>",
+    ),
+) as f_client:
+
+    res = f_client.models.estimate_model_training(dataset_id="<id>", model_type="TRANSSEG", name="<value>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                                       | Type                                                                            | Required                                                                        | Description                                                                     |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `dataset_id`                                                                    | *str*                                                                           | :heavy_check_mark:                                                              | A frozen dataset whose status is exported. Freeze a dataset with freeze-dataset |
+| `model_type`                                                                    | [models.ModelType](../../models/modeltype.md)                                   | :heavy_check_mark:                                                              | TRANSSEG segments areas; TRANSDET detects objects                               |
+| `name`                                                                          | *str*                                                                           | :heavy_check_mark:                                                              | N/A                                                                             |
+| `advanced`                                                                      | [Optional[models.TrainingSettings]](../../models/trainingsettings.md)           | :heavy_minus_sign:                                                              | N/A                                                                             |
+| `description`                                                                   | *Optional[str]*                                                                 | :heavy_minus_sign:                                                              | N/A                                                                             |
+| `retries`                                                                       | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                | :heavy_minus_sign:                                                              | Configuration to override the default retry behavior of the client.             |
+
+### Response
+
+**[models.EstimateModelTrainingResponse](../../models/estimatemodeltrainingresponse.md)**
+
+### Errors
+
+| Error Type                | Status Code               | Content Type              |
+| ------------------------- | ------------------------- | ------------------------- |
+| errors.FlyPixDefaultError | 4XX, 5XX                  | \*/\*                     |
+
 ## delete_model
 
 Deletes an already-trained model. This cannot be undone.
@@ -492,6 +586,49 @@ with Flypix(
 ### Response
 
 **[models.GetModelResponse](../../models/getmodelresponse.md)**
+
+### Errors
+
+| Error Type                | Status Code               | Content Type              |
+| ------------------------- | ------------------------- | ------------------------- |
+| errors.FlyPixDefaultError | 4XX, 5XX                  | \*/\*                     |
+
+## update_model
+
+Renames a model and/or replaces its description; an empty description removes it. A field left out is left as it is.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="update-model" method="patch" path="/v2/models/{model_id}" -->
+```python
+from flypix import Flypix, models
+
+
+with Flypix(
+    security=models.Security(
+        api_key="<YOUR_API_KEY_HERE>",
+    ),
+) as f_client:
+
+    res = f_client.models.update_model(model_id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `model_id`                                                          | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
+| `description`                                                       | *Optional[str]*                                                     | :heavy_minus_sign:                                                  | An empty description removes it                                     |
+| `name`                                                              | *Optional[str]*                                                     | :heavy_minus_sign:                                                  | N/A                                                                 |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.UpdateModelResponse](../../models/updatemodelresponse.md)**
 
 ### Errors
 
@@ -621,6 +758,47 @@ with Flypix(
 ### Response
 
 **[models.GetModelClassesResponse](../../models/getmodelclassesresponse.md)**
+
+### Errors
+
+| Error Type                | Status Code               | Content Type              |
+| ------------------------- | ------------------------- | ------------------------- |
+| errors.FlyPixDefaultError | 4XX, 5XX                  | \*/\*                     |
+
+## cancel_training
+
+Stops a running training. The model it was producing is deleted. This cannot be undone.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="cancel-training" method="post" path="/v2/trainings/{training_id}/cancel" -->
+```python
+from flypix import Flypix, models
+
+
+with Flypix(
+    security=models.Security(
+        api_key="<YOUR_API_KEY_HERE>",
+    ),
+) as f_client:
+
+    res = f_client.models.cancel_training(training_id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                                         | Type                                                                              | Required                                                                          | Description                                                                       |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `training_id`                                                                     | *str*                                                                             | :heavy_check_mark:                                                                | The training's id: train-model's training.training_id, or the model's training_id |
+| `retries`                                                                         | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                  | :heavy_minus_sign:                                                                | Configuration to override the default retry behavior of the client.               |
+
+### Response
+
+**[models.CancelTrainingResponse](../../models/canceltrainingresponse.md)**
 
 ### Errors
 
