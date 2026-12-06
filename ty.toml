@@ -1,0 +1,16 @@
+# Speakeasy regenerates src/ and pyproject.toml, so ty is configured here (a file it never
+# touches) and the generated code is never edited to silence a diagnostic.
+
+[[overrides]]
+include = ["src/flypix/utils/enums.py"]
+
+[overrides.rules]
+# The open-enum fallback deliberately calls EnumMeta with names=None; pyright is told the same.
+invalid-argument-type = "ignore"
+
+[[overrides]]
+include = ["src/flypix/utils/serializers.py"]
+
+[overrides.rules]
+# `body` is a field added at runtime by `create_model`, which ty cannot see.
+pydantic-discarded-extra-argument = "ignore"
