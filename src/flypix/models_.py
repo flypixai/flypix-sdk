@@ -55,12 +55,27 @@ class GetOfficialModelsAcceptEnum(str, Enum):
     APPLICATION_PROBLEM_PLUS_JSON = "application/problem+json"
 
 
+class TrainModelAcceptEnum(str, Enum):
+    APPLICATION_JSON = "application/json"
+    APPLICATION_PROBLEM_PLUS_JSON = "application/problem+json"
+
+
+class EstimateModelTrainingAcceptEnum(str, Enum):
+    APPLICATION_JSON = "application/json"
+    APPLICATION_PROBLEM_PLUS_JSON = "application/problem+json"
+
+
 class DeleteModelAcceptEnum(str, Enum):
     APPLICATION_JSON = "application/json"
     APPLICATION_PROBLEM_PLUS_JSON = "application/problem+json"
 
 
 class GetModelAcceptEnum(str, Enum):
+    APPLICATION_JSON = "application/json"
+    APPLICATION_PROBLEM_PLUS_JSON = "application/problem+json"
+
+
+class UpdateModelAcceptEnum(str, Enum):
     APPLICATION_JSON = "application/json"
     APPLICATION_PROBLEM_PLUS_JSON = "application/problem+json"
 
@@ -76,6 +91,11 @@ class EstimateModelApplicationOnFileAcceptEnum(str, Enum):
 
 
 class GetModelClassesAcceptEnum(str, Enum):
+    APPLICATION_JSON = "application/json"
+    APPLICATION_PROBLEM_PLUS_JSON = "application/problem+json"
+
+
+class CancelTrainingAcceptEnum(str, Enum):
     APPLICATION_JSON = "application/json"
     APPLICATION_PROBLEM_PLUS_JSON = "application/problem+json"
 
@@ -1955,6 +1975,458 @@ class Models(BaseSDK):
 
         raise errors.FlyPixDefaultError("Unexpected response received", http_res)
 
+    def train_model(
+        self,
+        *,
+        dataset_id: str,
+        model_type: models.ModelType,
+        name: str,
+        advanced: Optional[
+            Union[models.TrainingSettings, models.TrainingSettingsTypedDict]
+        ] = None,
+        description: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        accept_header_override: Optional[TrainModelAcceptEnum] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.TrainModelResponse:
+        r"""Train model
+
+        Starts training a model on a frozen dataset (see freeze-dataset), in the dataset's project. The frozen dataset must be exported (409 otherwise). Returns the new model, in status TRAINING, and its training; follow it with get-model, stop it with cancel-training. When the tenant's subscription doesn't grant unlimited credits, it 402s if the estimated cost exceeds the tenant's balance.
+
+        :param dataset_id: A frozen dataset whose status is exported. Freeze a dataset with freeze-dataset
+        :param model_type: TRANSSEG segments areas; TRANSDET detects objects
+        :param name:
+        :param advanced:
+        :param description:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param accept_header_override: Override the default accept header for this method
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.TrainModelBody(
+            advanced=utils.get_pydantic_model(
+                advanced, Optional[models.TrainingSettings]
+            ),
+            dataset_id=dataset_id,
+            description=description,
+            model_type=model_type,
+            name=name,
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/v2/models/train",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value=accept_header_override.value
+            if accept_header_override is not None
+            else "application/json;q=1, application/problem+json;q=0",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request, False, False, "json", models.TrainModelBody
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="train-model",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["models"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.NewModelResponse, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "default", "application/problem+json"):
+            return unmarshal_json_response(models.ErrorModel, http_res)
+
+        raise errors.FlyPixDefaultError("Unexpected response received", http_res)
+
+    async def train_model_async(
+        self,
+        *,
+        dataset_id: str,
+        model_type: models.ModelType,
+        name: str,
+        advanced: Optional[
+            Union[models.TrainingSettings, models.TrainingSettingsTypedDict]
+        ] = None,
+        description: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        accept_header_override: Optional[TrainModelAcceptEnum] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.TrainModelResponse:
+        r"""Train model
+
+        Starts training a model on a frozen dataset (see freeze-dataset), in the dataset's project. The frozen dataset must be exported (409 otherwise). Returns the new model, in status TRAINING, and its training; follow it with get-model, stop it with cancel-training. When the tenant's subscription doesn't grant unlimited credits, it 402s if the estimated cost exceeds the tenant's balance.
+
+        :param dataset_id: A frozen dataset whose status is exported. Freeze a dataset with freeze-dataset
+        :param model_type: TRANSSEG segments areas; TRANSDET detects objects
+        :param name:
+        :param advanced:
+        :param description:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param accept_header_override: Override the default accept header for this method
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.TrainModelBody(
+            advanced=utils.get_pydantic_model(
+                advanced, Optional[models.TrainingSettings]
+            ),
+            dataset_id=dataset_id,
+            description=description,
+            model_type=model_type,
+            name=name,
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/v2/models/train",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value=accept_header_override.value
+            if accept_header_override is not None
+            else "application/json;q=1, application/problem+json;q=0",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request, False, False, "json", models.TrainModelBody
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="train-model",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["models"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.NewModelResponse, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "default", "application/problem+json"):
+            return unmarshal_json_response(models.ErrorModel, http_res)
+
+        raise errors.FlyPixDefaultError("Unexpected response received", http_res)
+
+    def estimate_model_training(
+        self,
+        *,
+        dataset_id: str,
+        model_type: models.ModelType,
+        name: str,
+        advanced: Optional[
+            Union[models.TrainingSettings, models.TrainingSettingsTypedDict]
+        ] = None,
+        description: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        accept_header_override: Optional[EstimateModelTrainingAcceptEnum] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.EstimateModelTrainingResponse:
+        r"""Estimate model training
+
+        Calculates the credit cost of training a model, without starting it. Takes exactly what train-model takes.
+
+        :param dataset_id: A frozen dataset whose status is exported. Freeze a dataset with freeze-dataset
+        :param model_type: TRANSSEG segments areas; TRANSDET detects objects
+        :param name:
+        :param advanced:
+        :param description:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param accept_header_override: Override the default accept header for this method
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.TrainModelBody(
+            advanced=utils.get_pydantic_model(
+                advanced, Optional[models.TrainingSettings]
+            ),
+            dataset_id=dataset_id,
+            description=description,
+            model_type=model_type,
+            name=name,
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/v2/models/train/estimate",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value=accept_header_override.value
+            if accept_header_override is not None
+            else "application/json;q=1, application/problem+json;q=0",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request, False, False, "json", models.TrainModelBody
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="estimate-model-training",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["models"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.EstimateModelResponse, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "default", "application/problem+json"):
+            return unmarshal_json_response(models.ErrorModel, http_res)
+
+        raise errors.FlyPixDefaultError("Unexpected response received", http_res)
+
+    async def estimate_model_training_async(
+        self,
+        *,
+        dataset_id: str,
+        model_type: models.ModelType,
+        name: str,
+        advanced: Optional[
+            Union[models.TrainingSettings, models.TrainingSettingsTypedDict]
+        ] = None,
+        description: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        accept_header_override: Optional[EstimateModelTrainingAcceptEnum] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.EstimateModelTrainingResponse:
+        r"""Estimate model training
+
+        Calculates the credit cost of training a model, without starting it. Takes exactly what train-model takes.
+
+        :param dataset_id: A frozen dataset whose status is exported. Freeze a dataset with freeze-dataset
+        :param model_type: TRANSSEG segments areas; TRANSDET detects objects
+        :param name:
+        :param advanced:
+        :param description:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param accept_header_override: Override the default accept header for this method
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.TrainModelBody(
+            advanced=utils.get_pydantic_model(
+                advanced, Optional[models.TrainingSettings]
+            ),
+            dataset_id=dataset_id,
+            description=description,
+            model_type=model_type,
+            name=name,
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/v2/models/train/estimate",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value=accept_header_override.value
+            if accept_header_override is not None
+            else "application/json;q=1, application/problem+json;q=0",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request, False, False, "json", models.TrainModelBody
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="estimate-model-training",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["models"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.EstimateModelResponse, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "default", "application/problem+json"):
+            return unmarshal_json_response(models.ErrorModel, http_res)
+
+        raise errors.FlyPixDefaultError("Unexpected response received", http_res)
+
     def delete_model(
         self,
         *,
@@ -2304,6 +2776,216 @@ class Models(BaseSDK):
                 config=self.sdk_configuration,
                 base_url=base_url or "",
                 operation_id="get-model",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["models"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.PrivateModelResponse, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "default", "application/problem+json"):
+            return unmarshal_json_response(models.ErrorModel, http_res)
+
+        raise errors.FlyPixDefaultError("Unexpected response received", http_res)
+
+    def update_model(
+        self,
+        *,
+        model_id: str,
+        description: Optional[str] = None,
+        name: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        accept_header_override: Optional[UpdateModelAcceptEnum] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.UpdateModelResponse:
+        r"""Update model
+
+        Renames a model and/or replaces its description; an empty description removes it. A field left out is left as it is.
+
+        :param model_id:
+        :param description: An empty description removes it
+        :param name:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param accept_header_override: Override the default accept header for this method
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.UpdateModelRequest(
+            model_id=model_id,
+            body=models.UpdateModelInputBody(
+                description=description,
+                name=name,
+            ),
+        )
+
+        req = self._build_request(
+            method="PATCH",
+            path="/v2/models/{model_id}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value=accept_header_override.value
+            if accept_header_override is not None
+            else "application/json;q=1, application/problem+json;q=0",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body, False, False, "json", models.UpdateModelInputBody
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="update-model",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["models"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.PrivateModelResponse, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "default", "application/problem+json"):
+            return unmarshal_json_response(models.ErrorModel, http_res)
+
+        raise errors.FlyPixDefaultError("Unexpected response received", http_res)
+
+    async def update_model_async(
+        self,
+        *,
+        model_id: str,
+        description: Optional[str] = None,
+        name: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        accept_header_override: Optional[UpdateModelAcceptEnum] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.UpdateModelResponse:
+        r"""Update model
+
+        Renames a model and/or replaces its description; an empty description removes it. A field left out is left as it is.
+
+        :param model_id:
+        :param description: An empty description removes it
+        :param name:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param accept_header_override: Override the default accept header for this method
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.UpdateModelRequest(
+            model_id=model_id,
+            body=models.UpdateModelInputBody(
+                description=description,
+                name=name,
+            ),
+        )
+
+        req = self._build_request_async(
+            method="PATCH",
+            path="/v2/models/{model_id}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value=accept_header_override.value
+            if accept_header_override is not None
+            else "application/json;q=1, application/problem+json;q=0",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body, False, False, "json", models.UpdateModelInputBody
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="update-model",
                 oauth2_scopes=None,
                 security_source=self.sdk_configuration.security,
                 tags=["models"],
@@ -2956,6 +3638,194 @@ class Models(BaseSDK):
 
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.ModelClassesResponse, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "default", "application/problem+json"):
+            return unmarshal_json_response(models.ErrorModel, http_res)
+
+        raise errors.FlyPixDefaultError("Unexpected response received", http_res)
+
+    def cancel_training(
+        self,
+        *,
+        training_id: str,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        accept_header_override: Optional[CancelTrainingAcceptEnum] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.CancelTrainingResponse:
+        r"""Cancel training
+
+        Stops a running training. The model it was producing is deleted. This cannot be undone.
+
+        :param training_id: The training's id: train-model's training.training_id, or the model's training_id
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param accept_header_override: Override the default accept header for this method
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.CancelTrainingRequest(
+            training_id=training_id,
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/v2/trainings/{training_id}/cancel",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value=accept_header_override.value
+            if accept_header_override is not None
+            else "application/json;q=1, application/problem+json;q=0",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="cancel-training",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["models"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.EntityDeletionResponse, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "default", "application/problem+json"):
+            return unmarshal_json_response(models.ErrorModel, http_res)
+
+        raise errors.FlyPixDefaultError("Unexpected response received", http_res)
+
+    async def cancel_training_async(
+        self,
+        *,
+        training_id: str,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        accept_header_override: Optional[CancelTrainingAcceptEnum] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.CancelTrainingResponse:
+        r"""Cancel training
+
+        Stops a running training. The model it was producing is deleted. This cannot be undone.
+
+        :param training_id: The training's id: train-model's training.training_id, or the model's training_id
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param accept_header_override: Override the default accept header for this method
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.CancelTrainingRequest(
+            training_id=training_id,
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/v2/trainings/{training_id}/cancel",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value=accept_header_override.value
+            if accept_header_override is not None
+            else "application/json;q=1, application/problem+json;q=0",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="cancel-training",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["models"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.EntityDeletionResponse, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.FlyPixDefaultError(

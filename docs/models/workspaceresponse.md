@@ -1,0 +1,15 @@
+# WorkspaceResponse
+
+
+## Fields
+
+| Field                                                      | Type                                                       | Required                                                   | Description                                                | Example                                                    |
+| ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- |
+| `dollar_schema`                                            | *Optional[str]*                                            | :heavy_minus_sign:                                         | A URL to the JSON Schema for this object.                  | https://example.com/schemas/WorkspaceResponse.json         |
+| `folder_id`                                                | *Nullable[str]*                                            | :heavy_check_mark:                                         | N/A                                                        |                                                            |
+| `metadata`                                                 | [models.WorkspaceMetadata](../models/workspacemetadata.md) | :heavy_check_mark:                                         | N/A                                                        |                                                            |
+| `name`                                                     | *Nullable[str]*                                            | :heavy_check_mark:                                         | N/A                                                        |                                                            |
+| `project_id`                                               | *str*                                                      | :heavy_check_mark:                                         | N/A                                                        |                                                            |
+| `scene_ids`                                                | List[*str*]                                                | :heavy_check_mark:                                         | The workspace's scenes, in order                           |                                                            |
+| `tenant_id`                                                | *str*                                                      | :heavy_check_mark:                                         | N/A                                                        |                                                            |
+| `workspace_id`                                             | *str*                                                      | :heavy_check_mark:                                         | N/A                                                        |                                                            |

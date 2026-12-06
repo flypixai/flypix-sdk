@@ -1,0 +1,12 @@
+# TrainModelBody
+
+
+## Fields
+
+| Field                                                                           | Type                                                                            | Required                                                                        | Description                                                                     |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `advanced`                                                                      | [Optional[models.TrainingSettings]](../models/trainingsettings.md)              | :heavy_minus_sign:                                                              | N/A                                                                             |
+| `dataset_id`                                                                    | *str*                                                                           | :heavy_check_mark:                                                              | A frozen dataset whose status is exported. Freeze a dataset with freeze-dataset |
+| `description`                                                                   | *Optional[str]*                                                                 | :heavy_minus_sign:                                                              | N/A                                                                             |
+| `model_type`                                                                    | [models.ModelType](../models/modeltype.md)                                      | :heavy_check_mark:                                                              | TRANSSEG segments areas; TRANSDET detects objects                               |
+| `name`                                                                          | *str*                                                                           | :heavy_check_mark:                                                              | N/A                                                                             |

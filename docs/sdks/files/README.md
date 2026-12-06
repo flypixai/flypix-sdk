@@ -12,7 +12,7 @@
 
 ## upload_v2
 
-Uploads a file directly, streamed from the request body. Rejected if it would push the tenant over its subscription's storage quota.
+Uploads a file directly, streamed from the request body. Rejected if it would push the tenant over its subscription's storage quota. A file already reachable at a URL can be uploaded with upload-file-from-url instead.
 
 ### Example Usage
 
