@@ -1,0 +1,9 @@
+# RegionInferenceBehaviorInput
+
+
+## Fields
+
+| Field                                                                                            | Type                                                                                             | Required                                                                                         | Description                                                                                      |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `behavior`                                                                                       | [models.RegionInferenceBehaviorInputBehavior](../models/regioninferencebehaviorinputbehavior.md) | :heavy_check_mark:                                                                               | N/A                                                                                              |
+| `region_id`                                                                                      | *str*                                                                                            | :heavy_check_mark:                                                                               | N/A                                                                                              |

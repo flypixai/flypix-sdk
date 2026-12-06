@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f0de2ab8-362d-4b96-9ed5-a0455f21f20b
 management:
-  docChecksum: ff08d6af466ce70b9e9f336b68b6513f
-  docVersion: 100.13.0
-  speakeasyVersion: 1.811.0
-  generationVersion: 2.968.1
-  releaseVersion: 5.5.1
-  configChecksum: d4523c4b9b2a09d1f57111a2c984d849
+  docChecksum: a293005dca6fbe4fc3bcf3348629d009
+  docVersion: 100.18.0
+  speakeasyVersion: 1.813.1
+  generationVersion: 2.969.4
+  releaseVersion: 5.6.0
+  configChecksum: b679a13e846ec6f83c2d8801578981b2
   repoURL: https://github.com/flypix-ai/flypix-sdk.git
   installationURL: https://github.com/flypix-ai/flypix-sdk.git
   published: true
 persistentEdits:
-  generation_id: 8eb4e151-b2b4-4a36-850a-cebd47699dce
-  pristine_commit_hash: b8445c1c0a240026bf9cc6d723873b771258675e
-  pristine_tree_hash: 0ba77fcd2bfca8d5f9c28bd54a0d9a64126a6e4e
+  generation_id: 3e913bd3-6046-4506-bb00-afa720b3d271
+  pristine_commit_hash: e2b6f63bcc29058ac602ba40294c7e6e496008fa
+  pristine_tree_hash: 19c7a5d75a06243a9e8034c7090fb4ed5f83de69
 features:
   python:
     acceptHeaders: 3.0.0
@@ -21,6 +21,7 @@ features:
     constsAndDefaults: 1.0.8
     core: 6.1.15
     defaultEnabledRetries: 0.2.0
+    deprecations: 3.0.2
     downloadStreams: 1.0.1
     enumUnions: 0.1.1
     envVarSecurityUsage: 0.3.4
@@ -52,62 +53,190 @@ trackedFiles:
     id: 3aed33ce6e6f
     last_write_checksum: sha1:79544182787767bda020500ffabd5eff5074498c
     pristine_git_object: a59de768330152943d1fc5b6c457863475c3894d
+  docs/models/adddatasetrastersinputbody.md:
+    id: 61cd94435a95
+    last_write_checksum: sha1:a0d561690af95c0ddebdb38a1340200141ffa507
+    pristine_git_object: 15f93dfb7dfa1ab585aba1a1773213a1e30a8574
+  docs/models/adddatasetrastersrequest.md:
+    id: 346444b41736
+    last_write_checksum: sha1:54c185ae80f2d8b1ce79bdde439d15be8a495f8c
+    pristine_git_object: 2637c0fa927338ed76683c95f770c76f9d6e5f65
+  docs/models/adddatasetrastersresponse.md:
+    id: 52092f03ceb6
+    last_write_checksum: sha1:9cc914e962d08ec730bd1b73474a89cfa387106e
+    pristine_git_object: b8edfe706e6d17c3eaee4036505b49a3760ca3c9
+  docs/models/agentfunction.md:
+    id: 94b85745a680
+    last_write_checksum: sha1:8554d6d4a4d51121172fd9357a491d11e9a7a9b8
+    pristine_git_object: ba4ed6db264d634a1cdadae2532e622274813460
+  docs/models/agenttool.md:
+    id: 513b8b7bc0b7
+    last_write_checksum: sha1:acb84cebe5d537d351c5ab40dfc30bc8188231c3
+    pristine_git_object: 376fa883151d132c0cd610044df691f662bba539
   docs/models/annotationpayloadinput.md:
     id: 80358300340e
-    last_write_checksum: sha1:be7936c871e5e2c41c255791f0caf4b708b47167
-    pristine_git_object: bda15fb775f265f43233f89507d6d2239e7d06e8
-  docs/models/applychangedetectioninputbody.md:
-    id: fee218c3f7ae
-    last_write_checksum: sha1:0706d02e879ae7cfafe6cbb7f64c0cb6a432157a
-    pristine_git_object: 0b2db1777e01d5c3ccc95921630653f05b74dd81
+    last_write_checksum: sha1:bcd860f0e88611e0f7a50aaf2422eaa645a5e7c6
+    pristine_git_object: 24d65f50ab28ecbbe4240d6f318690cce5df89ac
+  docs/models/annotationpropertiesupdate.md:
+    id: 74a7de23f2f4
+    last_write_checksum: sha1:b52192a579378ce8a6e5658ffcf332e390571b1a
+    pristine_git_object: f1c646033396dd3106b83dcb003c776c6a138ab2
+  docs/models/annotationresponse.md:
+    id: 69c761ee73ea
+    last_write_checksum: sha1:96bf287ed17ac05acb59c6e395719fc84f29ff70
+    pristine_git_object: 3c517192b3508f2c6f2ec8ca59925024d87ffeb0
+  docs/models/annotationschangeresponse.md:
+    id: b8cdbeaea6d0
+    last_write_checksum: sha1:e0799c41ae2507bddacf60b06c6f66cbca5390b3
+    pristine_git_object: 7bcabd968ef7badcca35159bfb853dcd5499342c
   docs/models/applychangedetectionresponse.md:
     id: e66f8e8bdd6d
     last_write_checksum: sha1:c052f659594158468ec3d62e2599a6aaf765a5a0
     pristine_git_object: 1dda0e3d0061b6c53c0cc01642166c6905a4fd60
-  docs/models/applymodelinputbody.md:
-    id: 25707941d735
-    last_write_checksum: sha1:c968535cc710aaa9feea7435e952c0dd49d39bba
-    pristine_git_object: 516f0b2dba6f6fc6794275a32c7e9f38abf306aa
+  docs/models/applymodelbody.md:
+    id: da2dff56d85f
+    last_write_checksum: sha1:ec1558625bd1c56f99c4419f371e8607cc3a77c1
+    pristine_git_object: c51566ed659d4916a6fa1dba3735f80c850765fa
   docs/models/applymodelonrasterrequest.md:
     id: b963792b7837
-    last_write_checksum: sha1:f6faecddead1375442ce72930078d67737698668
-    pristine_git_object: 4a68d9d2ff880de5bda921234e22dbfa58da44ed
+    last_write_checksum: sha1:4fbea244788d001ee1a721e5bedef015bc6e4c14
+    pristine_git_object: 209898886fac1330f3ccdda702a665a1aa17610a
   docs/models/applymodelonrasterresponse.md:
     id: ab7bd8a5d70b
     last_write_checksum: sha1:c5e6f40c65eaa041e7ffacec94d8ece2d350efd9
     pristine_git_object: b2d915882e83ad6e7d88642dc3a7b71ca90d0aed
   docs/models/applymodelresponse.md:
     id: 6eb348cd60f4
-    last_write_checksum: sha1:06a9238c101363a62569ed2390064862f6e6c00b
-    pristine_git_object: 433130c698b3809d8059a390b56341ecde533ca4
+    last_write_checksum: sha1:85453bd4b6dab61d8c912c42e519ad1d980aa667
+    pristine_git_object: 9fac06992925a1e628d40c74abfc12f0a00175d9
   docs/models/artifactresponse.md:
     id: cd1f0276d7f6
     last_write_checksum: sha1:139d2031d8806314da8bf0d2115976aef7fb9f17
     pristine_git_object: 6fd718a2c7088fb29d047986f1c2f8ce78d427d5
   docs/models/balance.md:
     id: 9de59403580f
-    last_write_checksum: sha1:85df11b0c01a6fd7b0100a09edbd06cc26acefda
-    pristine_git_object: 2c0cdc4a69fcce49a58bea0c931ad2a6c5bbb173
+    last_write_checksum: sha1:1739359dcff396661cafc69a676db8b45adaba9c
+    pristine_git_object: 2d6aa900e02d084a4c94ab30796b2048bd50999e
   docs/models/bandnormalization.md:
     id: 89260f802834
-    last_write_checksum: sha1:993341cc756f3adce276dcad61137c477518a618
-    pristine_git_object: 15d46d14245d6b14a32c305887bc9f1c68194af2
+    last_write_checksum: sha1:10babffa47b1a792adb2438f5b635d50a16e8a98
+    pristine_git_object: ed3daecb0732e940dd25a7b1d27b709176c6aac2
+  docs/models/bandoverrideparams.md:
+    id: 0a01563bc8fa
+    last_write_checksum: sha1:7ae0f1c418cceb5aecb2c1436fe677844db4d5cf
+    pristine_git_object: 685262796c550f5d01d0d8ca6530810992e73ca9
   docs/models/bounds3857.md:
     id: c35a87c65d1a
     last_write_checksum: sha1:85eebc3162d5fbc82981d618fead449c5e7e53da
     pristine_git_object: 8f96b960643db7b2bf9e9bea63a8b7eef74356c2
+  docs/models/cancelinferencerequest.md:
+    id: 24b711aca11f
+    last_write_checksum: sha1:d9c25b3db24508c01961f74239a29997c387e7cb
+    pristine_git_object: d9bcd4c76ea45f56237dc3a60b80d3e803a3ae80
+  docs/models/cancelinferenceresponse.md:
+    id: f553abd3f441
+    last_write_checksum: sha1:cef4e58041299eb0d4b01456d5e1182f92017060
+    pristine_git_object: 2172fd4869caab5b1944de491989f9533b64523b
+  docs/models/changedetectionbody.md:
+    id: 75eab2abd47a
+    last_write_checksum: sha1:996378c855f6b9bd504b20647959f8f4aa88139c
+    pristine_git_object: f50c965b6833af73d7d970e034b06162e1d23371
   docs/models/chatmessageresponse.md:
     id: 9a34e2a5b8df
-    last_write_checksum: sha1:d13c37893fab0d6347523ec7d207695fe99663be
-    pristine_git_object: 8c7162c01678ced5dd02b00e3ebdcedd97777efc
+    last_write_checksum: sha1:8e889101171ffa61568d65c235a1fc7318921538
+    pristine_git_object: 4be099545a260b208cee189372e430d9862ebc31
   docs/models/classresponse.md:
     id: d481d0b62e39
-    last_write_checksum: sha1:2b0e0de94df9249adae2d6e6ad43e747418f2e50
-    pristine_git_object: 59266a7c2811de360505a343c57cb1cdbcdd7892
+    last_write_checksum: sha1:a6b146ee8ff2c8387fe35bdd4b393726219ded23
+    pristine_git_object: 5e5ff34a1f3872618f0269fbf7e6d1ff7158611a
   docs/models/cograstersource.md:
     id: fd9b89021448
     last_write_checksum: sha1:71e09159875edbe4f9af41c911afc16ecec8316c
     pristine_git_object: df87168b92025047e1a8634fe0c228fcef0f2b3c
+  docs/models/countdatasetsforprojectrequest.md:
+    id: be3a4a8105df
+    last_write_checksum: sha1:6082fe184f9363f5eef5feb4cb821f2754a413e4
+    pristine_git_object: 01a5b64da9a8b4429f1b07a10b3fd6582927a664
+  docs/models/countdatasetsforprojectresponse.md:
+    id: 06c0db34ceee
+    last_write_checksum: sha1:31f95e9fa7c5f2887535129d0a230a4b02815c2d
+    pristine_git_object: 11f1e8c00afa7b83830b8b52668a7a062ecca763
+  docs/models/countfrozendatasetsforprojectrequest.md:
+    id: a63748671226
+    last_write_checksum: sha1:8fb115cc01e54ba2f934be6ff83f54661dadb651
+    pristine_git_object: 317baa0a487d64e69a93e6d90f784bf8ccd20a55
+  docs/models/countfrozendatasetsforprojectresponse.md:
+    id: fb73a4094d0b
+    last_write_checksum: sha1:805665839d5d4949ed48e565cea9b3ea5473c245
+    pristine_git_object: adbc05c190a69e1871d67f0be461fb022727a12b
+  docs/models/countinferencesforprojectrequest.md:
+    id: 7082cc339dea
+    last_write_checksum: sha1:a4e51e9eb2d5500fab14ac7bc415247698daed30
+    pristine_git_object: f1d04715b5395118899f2bff069ee6927c3bece7
+  docs/models/countinferencesforprojectresponse.md:
+    id: 0912d4e623f2
+    last_write_checksum: sha1:2bcbbd74a5edf802ccb1b1da3a4999c3490b6658
+    pristine_git_object: d518489222d1e98283cfad349129bc0b29518726
+  docs/models/countinferencesfortenantrequest.md:
+    id: b7d4698324c7
+    last_write_checksum: sha1:7e0753bb254720ce044f4fc9b55e13903e894280
+    pristine_git_object: 21c7670e268eb1ca1b182368910b540eefde51c6
+  docs/models/countinferencesfortenantresponse.md:
+    id: d982f0b16e94
+    last_write_checksum: sha1:881678be44ccf2fa956cefbebfcca9ff6a80183a
+    pristine_git_object: 07c37b3b4fc400abf024a747c44a52b3e881b933
+  docs/models/countmodelsforprojectrequest.md:
+    id: 394e8a5acb1d
+    last_write_checksum: sha1:483a03549a222a9611054a5bf2f8c0c9cc077749
+    pristine_git_object: f272117c36322d5151097cefba04be5614ff0259
+  docs/models/countmodelsforprojectresponse.md:
+    id: 09ca4234d2e5
+    last_write_checksum: sha1:8c38b387db2bce8ed29d5857f74b088e5a63ba1f
+    pristine_git_object: dbcb352188b40eab9a1b81d37e5913ea88d22fe8
+  docs/models/countmodelsfortenantrequest.md:
+    id: 619c80ba63b1
+    last_write_checksum: sha1:8b710421cb7a51475a84b75ac821fc4b63be7fb8
+    pristine_git_object: db3b6eeeb2ce7d33e1b3655f2ee480c3dde3b543
+  docs/models/countmodelsfortenantresponse.md:
+    id: ce47fa328d7d
+    last_write_checksum: sha1:6bf5d5e3cd4d517ea22575472326f028813ba405
+    pristine_git_object: 4d8a15b96de1b91b383c533b2787b9af4ca05b53
+  docs/models/countprojectsfortenantrequest.md:
+    id: cbf4d29d8dae
+    last_write_checksum: sha1:cb8ba79a8bd614145293db4fa82dde2d2b55edef
+    pristine_git_object: 0ad9947cb5ae9b03eab7d16481b5eeedf6356f63
+  docs/models/countprojectsfortenantresponse.md:
+    id: f587821cf998
+    last_write_checksum: sha1:3b25d84a9a86e79908b3bc1ab3307895eb07574b
+    pristine_git_object: 8d3f8198625d17428619e7d70553ddd4bf14a832
+  docs/models/countrastersforprojectrequest.md:
+    id: 7964208e32e7
+    last_write_checksum: sha1:2eb602d48a97510e301514d3f1bffcf956541534
+    pristine_git_object: a548fc449c6823cdfad4467878ffe15c70d8c45d
+  docs/models/countrastersforprojectresponse.md:
+    id: 2da9be2bde02
+    last_write_checksum: sha1:b958e8d402f0d4f9bba6075c83e13c1bce39c32e
+    pristine_git_object: 252ef10f58e64e5eb1445349d0562de86f3c0f10
+  docs/models/countrastersfortenantrequest.md:
+    id: 33d6fa4ed3f0
+    last_write_checksum: sha1:127269baf957aaa1667b78faa0bd682d48cad551
+    pristine_git_object: 3061c2a4a56f858b4814284c27a102e041021e47
+  docs/models/countrastersfortenantresponse.md:
+    id: ffd56e99b8e2
+    last_write_checksum: sha1:3613ca045751ab2c5c824e034f0416ec604ff071
+    pristine_git_object: 56a963371c57de51ea44056c579c9eec99c4261c
+  docs/models/countresponse.md:
+    id: 5e8cb409993d
+    last_write_checksum: sha1:0871ae101f5350a6daf804958b8d6bcd7f9d77ac
+    pristine_git_object: 1a4ef803ce8f3c9c45c0c93dc3f408913d40f84b
+  docs/models/counttenanttransactionsrequest.md:
+    id: bed561a178ab
+    last_write_checksum: sha1:0b39fad09c803c8116699c3f80351a2362a188b8
+    pristine_git_object: b5575f0d686defad758a70728004067a1a92bf20
+  docs/models/counttenanttransactionsresponse.md:
+    id: 112e91e302fc
+    last_write_checksum: sha1:3bfa9b4fc29e8bf317a4465f4702d3624a05073f
+    pristine_git_object: edff4425d8a37cfa9147ba5d328e60094e3eabb3
   docs/models/createannotationsinvectorinputbody.md:
     id: d395ebc578e2
     last_write_checksum: sha1:0a995b511744db8eba7215de50b8344acea619cf
@@ -132,6 +261,14 @@ trackedFiles:
     id: 128cc506c45f
     last_write_checksum: sha1:efdcd3d7966de9e209f1f2ecba8701de3c03374c
     pristine_git_object: 55377c497d4b2a19b9977cf90b5788374b68e7d2
+  docs/models/createdatasetinputbody.md:
+    id: f07b57a094ba
+    last_write_checksum: sha1:80325f511e82d03697b1e066f1652217a01c23c9
+    pristine_git_object: 8b5258db032cecd4701c0f9e7ad8a2bc41255bc6
+  docs/models/createdatasetresponse.md:
+    id: 6135981e3ff9
+    last_write_checksum: sha1:a0d80de9692a95543b1a96734c3d105271a0cda5
+    pristine_git_object: ed683029d59748c74bf24d0ad757cc4b2513f429
   docs/models/createemptyvectorinputbody.md:
     id: f0e5d3133691
     last_write_checksum: sha1:3ee028366c7761b7c8e2fcd534f007d8ec445a6f
@@ -142,16 +279,16 @@ trackedFiles:
     pristine_git_object: 20da74ea9e74d511a1f9ca4deed8dface02b60cb
   docs/models/createfolderinputbody.md:
     id: 8bbaf0fac053
-    last_write_checksum: sha1:a16cda009077b97d31c9f61aa6d62d0fbaa5ac5b
-    pristine_git_object: c3b3d47d4c9fa30fd4b58ffa5c1ec3cc79af292a
+    last_write_checksum: sha1:f6a2a624fbfcd89a886e08d9114d1d723ab75739
+    pristine_git_object: cc47a1fa37b9e8473da5ec43fe0bb73f04646f6a
   docs/models/createfolderresponse.md:
     id: ff0c912b86bb
     last_write_checksum: sha1:f528e5c8544f01fee9c6d7931392bb5efbe7e3d4
     pristine_git_object: b45f7154b9148a99a5a939d652877b449bbb7620
   docs/models/createprojectinputbody.md:
     id: 4812ed2f29d2
-    last_write_checksum: sha1:9128ba823805fad70abb048e4c5195fb68942645
-    pristine_git_object: 6b5acc051719582347d749b791b440db69f11fd6
+    last_write_checksum: sha1:f5e649dd2a6584f34aeffce49ec303d48a73abc4
+    pristine_git_object: ad4d032e51cbce0defb47aaf9f43f112a2f853c0
   docs/models/createprojectresponse.md:
     id: 49ca6484ece2
     last_write_checksum: sha1:5180ac064a152de5b128b498297e95a8efbabead
@@ -212,6 +349,50 @@ trackedFiles:
     id: 905e9076788e
     last_write_checksum: sha1:e9413f7619c2104e9cde4b6a307fd3026d2b4485
     pristine_git_object: bceab4bad4259f087f523dbd387e345f235e71fc
+  docs/models/datasetraster.md:
+    id: b7d3682b1596
+    last_write_checksum: sha1:9afaad8adda1ea6bb96f4a577d887627e028eacf
+    pristine_git_object: 6b0d1d05b5b891cf4fdf1d59263d3dd1f594dd9a
+  docs/models/datasetrasterinput.md:
+    id: 3023bad65b44
+    last_write_checksum: sha1:acdd8ddeab14cf382d670050bcf95e4259b83317
+    pristine_git_object: 0d22a7fe7eab7cdbe88bd381cbdcccf081a1b405
+  docs/models/datasetresponse.md:
+    id: 11c19c590e5d
+    last_write_checksum: sha1:669ed80e17b576754b821c1446049151dbfdfb65
+    pristine_git_object: 35f6a77203264d9d41fad712b16cd646e83d7ea7
+  docs/models/datasetresponsestatus.md:
+    id: 3ea8b0abd65a
+    last_write_checksum: sha1:4e1cda419ca6269419dd0e48229b5b3bc07c6b04
+    pristine_git_object: f8db4f4b4175340da08a7d553ad79884e0c689cc
+  docs/models/deleteannotationsinputbody.md:
+    id: 7729a1f24571
+    last_write_checksum: sha1:d1aa2b1f5997d9d0d00f6f6ce850a97cedc0d88f
+    pristine_git_object: d4482b839121fa61bb9d9e4397a0cfe2c650f34e
+  docs/models/deleteannotationsinvectorrequest.md:
+    id: 1c39770bf365
+    last_write_checksum: sha1:5d50fee1fe92c601691774ff01ca12916d52f81c
+    pristine_git_object: 074168e9ecba4ec2363aabfa4338957a2861b85a
+  docs/models/deleteannotationsinvectorresponse.md:
+    id: c8803afb89e5
+    last_write_checksum: sha1:ff067d0e982774f7bc994b83717286a3d4f639fd
+    pristine_git_object: 6f232bda07d434b4c5a82bc7919ba32381e9a3c9
+  docs/models/deleteclassinprojectrequest.md:
+    id: 258e14239f68
+    last_write_checksum: sha1:0f4fe1dd7861399f592793a0d52bc26bb35bc664
+    pristine_git_object: a33e41ceb621b6efc17e3024a6657a5c6627fc22
+  docs/models/deleteclassinprojectresponse.md:
+    id: 97b125118ed2
+    last_write_checksum: sha1:b537cc5e66e2bf7ab05e7595d3acc2a92ed5c0a4
+    pristine_git_object: dd2ddc0a117f1c90aff5a3ee6d168897df1d5b58
+  docs/models/deletedatasetrequest.md:
+    id: 537d00d20209
+    last_write_checksum: sha1:a302a671a2b8e5402fc83c496e77dd460f39ceff
+    pristine_git_object: d5eaa7b44e8ece11ff0af373396979308ed3a5c6
+  docs/models/deletedatasetresponse.md:
+    id: 37cc9d04eb9b
+    last_write_checksum: sha1:64d3a439a1a16a9274cbc8af92b5ae31e78a1da8
+    pristine_git_object: 4f54462a42fab31d4d186f1a3efd71e275a50efa
   docs/models/deletefolderrequest.md:
     id: f0476c0fef41
     last_write_checksum: sha1:499901377e611ea136912866392d0d58c61f1084
@@ -220,6 +401,14 @@ trackedFiles:
     id: 13c6a90ab2e2
     last_write_checksum: sha1:34e87c18a346d002979dfdf0f38da358677188b1
     pristine_git_object: 59bc384e859635b9516fadc9667950ec69e8dc47
+  docs/models/deletefrozendatasetrequest.md:
+    id: f124b0d8590d
+    last_write_checksum: sha1:c575866ab359a52360f8e33936908bb727b5ec87
+    pristine_git_object: 2e45aa1e688c1c9b8066e900023f07f2665a8e48
+  docs/models/deletefrozendatasetresponse.md:
+    id: 88da62baa2c6
+    last_write_checksum: sha1:5cf9510d2988ed6d1985fdecc672771fecf11015
+    pristine_git_object: 86c4617550631a367526d23f31165f94b7730098
   docs/models/deletemodelrequest.md:
     id: 22c414d48ee4
     last_write_checksum: sha1:a05e96105e4167a64b16356b554f195aa0078631
@@ -272,46 +461,82 @@ trackedFiles:
     id: f8439bf6aba6
     last_write_checksum: sha1:72e8dd77a3388c585f58c2d1b2330da16ebc8558
     pristine_git_object: 3e9d1da725edbdf1a601402cb25e22e9492dcb12
-  docs/models/estimatemodelapplicationinputbody.md:
-    id: 1e556560fde5
-    last_write_checksum: sha1:eab0cfa6ef92cfce5ce1592d17445bd0b492d61e
-    pristine_git_object: 1ba1d3a8fa20da5b7c28808a301de8b2006d4163
+  docs/models/estimatechangedetectionresponse.md:
+    id: c14c8c84c0fc
+    last_write_checksum: sha1:fbb0edbec5a3f019f94e74bdfb0a7c8c6661b48c
+    pristine_git_object: e2df1b96a58cc17d86210c4b9554c96466566967
   docs/models/estimatemodelapplicationonfilerequest.md:
     id: 518bce24a2f3
-    last_write_checksum: sha1:44dcf3e503d4efbcf1df943e43d3d153980235fc
-    pristine_git_object: 9efc4508ecb640b022422930d76f97e638df7e95
+    last_write_checksum: sha1:a2fceaee4ff8abb1456fe2de0727f3e5f64656f7
+    pristine_git_object: 60f3314799e94bd89e78359693bb8c3dbe26b4e2
   docs/models/estimatemodelapplicationonfileresponse.md:
     id: d6a8d345ac82
     last_write_checksum: sha1:eaeb1b84e4f114e0b436d24a18f7fac9769cffb5
     pristine_git_object: 14d5105f1306072c60fd993f6470d8190d8040e6
   docs/models/estimatemodelresponse.md:
     id: 69a903bed829
-    last_write_checksum: sha1:7a1ce6555811f8c9be4bfac4936070a2d83424cf
-    pristine_git_object: 4fa759cab38104494b89fb5be098f92cc5930ad0
+    last_write_checksum: sha1:25ad6116f91c75004c394d93aa11aabbbb2d7eb9
+    pristine_git_object: 37354896798869549bf0fb6784f411eb4bc271b5
+  docs/models/estimatemodifier.md:
+    id: 9f2bacf8989e
+    last_write_checksum: sha1:603151e4a2c24521627effa2c07ad924f951ddc7
+    pristine_git_object: 6849bfc75e16cda614b3400fd13c8eb7ec9c1af8
+  docs/models/estimatemodifiertype.md:
+    id: 801e8f605fa0
+    last_write_checksum: sha1:92f65926e5e4ebd84a81c21008faba87c1a04957
+    pristine_git_object: a1ac48cf700eb83c10edba5fafa172354dd41981
+  docs/models/expandedfiles.md:
+    id: bed331263239
+    last_write_checksum: sha1:817e6f39aae03c02055f1aec73abd13f80bcdd78
+    pristine_git_object: eec5a4a222c047e43fc459ca8c512128711bdcd2
   docs/models/filelinkresponse.md:
     id: 08bac7a9aa57
     last_write_checksum: sha1:0af6d8e1b36255b81bcaad2fd8356c0f10d0ff2e
     pristine_git_object: 1bfedbc4b3f4c19add213acc6298057b677eb038
+  docs/models/fileresponse.md:
+    id: cdae49041631
+    last_write_checksum: sha1:62f51c070e2e967f767b34cd3025a8b77768a058
+    pristine_git_object: 9eee312265dbc49d992973dfb5da9deaf310b375
   docs/models/filesuploadfromurlrequest.md:
     id: 7dbe8e344b4f
-    last_write_checksum: sha1:cf0e0b8e9746c9afea101ad28d1c9f1efdfc683f
-    pristine_git_object: 7033fcdbdf9d1f1c7f496bcb4f24350b72f0844a
+    last_write_checksum: sha1:a9c361f55594bc7fc80c80afa87e7bf77c168883
+    pristine_git_object: 0936838c810f45660c6455d8c4af555ea3cd4aee
   docs/models/filesuploadfromurlresponse.md:
     id: 2da65b3b5451
     last_write_checksum: sha1:ecdd03c6da8a5abb48ae6115757ee18a1ed67ad9
     pristine_git_object: 107903bec5d7f9d7d93ab49a6429d3015900fc9d
   docs/models/filesuploadv2request.md:
     id: 40a05dc03e76
-    last_write_checksum: sha1:c16c75c3f768a77e2046c4a9b35c663a796aeb02
-    pristine_git_object: cd761bdda24a693844ac81a73eedb797f6f243ec
+    last_write_checksum: sha1:a53f0aa6d01fb462be583e10b230e95eba194fd0
+    pristine_git_object: e52e5738cc5bb9fa86fa037afa0a8a6087163034
   docs/models/filesuploadv2response.md:
     id: a536acc55c8a
     last_write_checksum: sha1:bc543e0df86ca822ff63f1ac41f444f3c5caf89e
     pristine_git_object: 3c743106766a8099e2c373781cbc88d19488cf05
   docs/models/folderresponse.md:
     id: aefa703ce5f9
-    last_write_checksum: sha1:687775057304145a19f7f6cdcb6e0a1098fdc4ec
-    pristine_git_object: 05b745efa338637085fd7d916f51a64fc3272bc5
+    last_write_checksum: sha1:b153bcc1acc540b830d7e3fbe194a7bc257d2dd7
+    pristine_git_object: adbf8b23ed827781cfffc23a7dc8f2e974e2f862
+  docs/models/freezedatasetinputbody.md:
+    id: 1eb7b565eff6
+    last_write_checksum: sha1:3d0c2eb7a5859cfc26bbb6b436a1061731c98cff
+    pristine_git_object: 539f6eb61ebf43d330c4144d45d179ab5c161f6e
+  docs/models/freezedatasetrequest.md:
+    id: dc96fa48714b
+    last_write_checksum: sha1:5388d61199f5b84575fd352a03ae3ad03b3067ee
+    pristine_git_object: 136dd5cc84bb6eaa6750db74b850494d1fbb107e
+  docs/models/freezedatasetresponse.md:
+    id: 6e3d512af812
+    last_write_checksum: sha1:6678938556ea8d2cd325bd0a63e4091210e70b62
+    pristine_git_object: 46594982b711d9e7d1368de1fa125a95c7bc4844
+  docs/models/frozendatasetresponse.md:
+    id: 175a08076860
+    last_write_checksum: sha1:1b4d9fc9cb055fe62c32ed5e841f796732e339c9
+    pristine_git_object: 0221debd87a43372a3f8d90b808ee6bc0b0d62e9
+  docs/models/frozendatasetresponsestatus.md:
+    id: d1ed6c1675e5
+    last_write_checksum: sha1:0195e34e39c81f727c7d104a53909b6831a89b73
+    pristine_git_object: eaf7fbd78450a78b45972fe548d6cd3714da1077
   docs/models/getannotationpreviewrequest.md:
     id: 0a364ac60c7f
     last_write_checksum: sha1:1bcca499a4f4f0454aa9c0aa47e71e3bb0593e18
@@ -324,6 +549,10 @@ trackedFiles:
     id: ca56ce8af1e2
     last_write_checksum: sha1:58f376cbedc02fc201b2510c4d0d9d9c4695c00a
     pristine_git_object: a4a867b1fd3a1173b955112e30c79b081f5389fd
+  docs/models/getannotationsbyidsresponse.md:
+    id: 9047d23822e9
+    last_write_checksum: sha1:54dc78703c06c83068f5478e70d65d68acd4b12f
+    pristine_git_object: 4488988f72ef99e7f520b4ef35f7dafd277c7caa
   docs/models/getclassesforprojectrequest.md:
     id: de0559e048cd
     last_write_checksum: sha1:021e17ae753876ab0475a57c8d66e83a832760df
@@ -356,14 +585,38 @@ trackedFiles:
     id: ffa841eba3b9
     last_write_checksum: sha1:56b84e590ad66364f614b0b1504813bbb5e8a024
     pristine_git_object: b3dce3eed49face23c29864071305a29531fe424
+  docs/models/getcustomflowrunsfortenantbytenantidrequest.md:
+    id: 273319bb0385
+    last_write_checksum: sha1:9367ce5affb4da276085cd431484d70de279da2a
+    pristine_git_object: c74f5b572b0db0bfd19e1a4815eb320afaa5b5b0
+  docs/models/getcustomflowrunsfortenantbytenantidresponse.md:
+    id: 6eca5da09821
+    last_write_checksum: sha1:a453413d3524d6c489a825ebdc38d6b466176ad6
+    pristine_git_object: 64ccff321fee49b269fe65310dd445d6291a536c
   docs/models/getcustomflowrunsfortenantrequest.md:
     id: bb60ad3478a1
-    last_write_checksum: sha1:a7e165e55871de7343d0f7f974a325bffff048ec
-    pristine_git_object: 6ee097126e20981f632f9b946dbf65169b63c12c
+    last_write_checksum: sha1:73af7d6227d6cb65fb291c23e7d6dd671ce524ce
+    pristine_git_object: d21a844d59fabd7731d5b67b6c741b7434a124bc
   docs/models/getcustomflowrunsfortenantresponse.md:
     id: 6ef1b1559a5d
     last_write_checksum: sha1:e335b3d115698e9a4a8f2a4ef763260e028a9ec3
     pristine_git_object: ff794a0e43aa6e74c200484c34eef3f4d3cc80ff
+  docs/models/getdatasetrequest.md:
+    id: a05e76bcdffc
+    last_write_checksum: sha1:45bd5b6be9e501b2616456c6b4f20e63df9c2f0a
+    pristine_git_object: bfcb9a2873178d3e4481adabe3395fff1fdbeb16
+  docs/models/getdatasetresponse.md:
+    id: 6c6cdd0f3638
+    last_write_checksum: sha1:cc35e248ec6822a9bb91867f139dddc2a7094ccf
+    pristine_git_object: 84bf851ae55303a8a62f9e99ac598bb6c7ff376a
+  docs/models/getdatasetsforprojectrequest.md:
+    id: ce55158b3e60
+    last_write_checksum: sha1:d0cc5e333daecbcc6272605f90afd63d0712a3f0
+    pristine_git_object: 924efad88eda5189f3c23ce79fce651363205a33
+  docs/models/getdatasetsforprojectresponse.md:
+    id: d1b8b78ddf11
+    last_write_checksum: sha1:6f4fcd1823c55613a10965c9ecb00775fa1bd5dc
+    pristine_git_object: ce541145147ab29152b83fceb9b85e3e1e19b82d
   docs/models/getfiledownloadlinkrequest.md:
     id: 8648c9f06ea8
     last_write_checksum: sha1:62299038bcc6472be3889b0899acefd2e16bc71b
@@ -392,6 +645,38 @@ trackedFiles:
     id: ccc890e51065
     last_write_checksum: sha1:e0410e65edf14de1c96fb6d8d85cc14708468038
     pristine_git_object: 436f8ed78e8f67d343f3f062b3e48db869d91e74
+  docs/models/getfrozendatasetrequest.md:
+    id: 03e184a4de94
+    last_write_checksum: sha1:d4120111895330174c3d7d2236f46323c1c44c16
+    pristine_git_object: a118adc132e78f38db35540fca702152b063e90e
+  docs/models/getfrozendatasetresponse.md:
+    id: 1fc3e6517a2d
+    last_write_checksum: sha1:91f8baa065de87c3f270048b8987b4beb3066e62
+    pristine_git_object: 1c1fe39e64c47f4ec9ad3d5a5c1fb4dddba4d3cf
+  docs/models/getfrozendatasetsforprojectrequest.md:
+    id: 037365e61423
+    last_write_checksum: sha1:d61447720ac9175aa4ad2575976d0e824191c0f6
+    pristine_git_object: 586dd1ca3f7be6eee1924ad2896b00af1f886c40
+  docs/models/getfrozendatasetsforprojectresponse.md:
+    id: 88a5707a6412
+    last_write_checksum: sha1:c1fc8c9c333d4398518fed6ddd72ccc2c392f521
+    pristine_git_object: 3fd8c3b0b8453d3f5ab4257de0d9249bdd0d45e0
+  docs/models/getinferenceprogressrequest.md:
+    id: c4517063915d
+    last_write_checksum: sha1:265c60d73eb3aaba1bc78d4ac016dc6810b9a493
+    pristine_git_object: 3fa57c6645c33811c8b65d5350a4ad07f59fa251
+  docs/models/getinferenceprogressresponse.md:
+    id: ce98731a543a
+    last_write_checksum: sha1:a772098a5a24babc39e85fb5bfb2c598f2143790
+    pristine_git_object: 1f64770cf2bc989a7d7c93cd85ae363f1257fa32
+  docs/models/getinferencerequest.md:
+    id: cf87d4e6f6af
+    last_write_checksum: sha1:f553fe5c311154c0b61a382fee9aad87c3cf940f
+    pristine_git_object: 4b3e005d76fb9fdd44852b227d1a6aa2908f9327
+  docs/models/getinferenceresponse.md:
+    id: 318c079303f2
+    last_write_checksum: sha1:2b88eccf97c235055502ccea56830d161d7e0982
+    pristine_git_object: ef594174ff3e9b9de272d3db4b807ee6f680e238
   docs/models/getinferencesbyidsresponse.md:
     id: 62eab4679dd0
     last_write_checksum: sha1:1c83faf7a6aa8ddd747a668fe597c70ce75959c4
@@ -412,10 +697,18 @@ trackedFiles:
     id: 18c0dc804ba6
     last_write_checksum: sha1:df8611a51115bccb47964b0383dc57be7b2371d5
     pristine_git_object: 7b1490971cb527dfe04ee754e4f0132d1c5e7ecf
+  docs/models/getinferencesfortenantbytenantidrequest.md:
+    id: 44543421b9fd
+    last_write_checksum: sha1:10a5747858f196875735de8959d8c729c688d595
+    pristine_git_object: 2fbe4577ece7f4e21d30aacb9b3585d44bb9f6e6
+  docs/models/getinferencesfortenantbytenantidresponse.md:
+    id: 5f126da4d521
+    last_write_checksum: sha1:06054ba7059ce87873b9aedefe1d6e521197dbe6
+    pristine_git_object: 9f6286adf33b6ba61db47c4be9596ffad647104f
   docs/models/getinferencesfortenantrequest.md:
     id: 12a97c1eb35a
-    last_write_checksum: sha1:1b6cabd6e1cfbef748e3e2362e888625cb93a284
-    pristine_git_object: e91526d5ea8d2c3dbf676488b8dd253ced9adf48
+    last_write_checksum: sha1:2e1b405df3497ecd220d801423dda6958dded813
+    pristine_git_object: 31d09bd9e39598406494617a4f9b3e27cdac53cc
   docs/models/getinferencesfortenantresponse.md:
     id: aba703bd67e6
     last_write_checksum: sha1:d8974ca3ab2b4314bd1fb4595e527caee8cee222
@@ -428,6 +721,22 @@ trackedFiles:
     id: 335b31094755
     last_write_checksum: sha1:616d2ecb94828e48d9928a5ebce0947f7104f38a
     pristine_git_object: 6fba1eda2d26e6bcf4dc1d3474017dbe810936bf
+  docs/models/getmodelclassesrequest.md:
+    id: 2c77fcddbd0b
+    last_write_checksum: sha1:15e154f8abf251d1dcbf249d6157ddc5c22a2e04
+    pristine_git_object: 4b358be2e622365013d49035cd2d7413fd7eac5b
+  docs/models/getmodelclassesresponse.md:
+    id: a4ab002cfa87
+    last_write_checksum: sha1:635ef7ad7e23ffe3157db2789fd79df716120389
+    pristine_git_object: 396eb82425195a4c0676863ea5adb9b61834f6c4
+  docs/models/getmodelrequest.md:
+    id: 0b027bb00023
+    last_write_checksum: sha1:c64bf8b03d55eecf531f285e56f26981d8bf52c7
+    pristine_git_object: ec3c62089157ab519dff6608b29507e40126f28c
+  docs/models/getmodelresponse.md:
+    id: 4da40e58b882
+    last_write_checksum: sha1:11fada28c127ced8cda6c0d195318e95f4f7bcbe
+    pristine_git_object: dd9dc44b569cbe07329b29cfda25a295774733f1
   docs/models/getmodelsbyidsresponse.md:
     id: 24f87229f0d1
     last_write_checksum: sha1:0583c73c67cc8f69e8e79af7a572e6fafef5510a
@@ -440,10 +749,18 @@ trackedFiles:
     id: c5df49c38e7e
     last_write_checksum: sha1:256c494bbfbc7135b6006ab39e60d4e003867eb6
     pristine_git_object: b47c67f8499b1e9114716bfb6165d247089b54a0
+  docs/models/getmodelsfortenantbytenantidrequest.md:
+    id: a4d1212a0acd
+    last_write_checksum: sha1:e92132d9bb7afd6f8b3b74dcda26e36287bcef95
+    pristine_git_object: e937330a51fe879bd96e94b64f3bf7edee6e6f2c
+  docs/models/getmodelsfortenantbytenantidresponse.md:
+    id: 2900e4923f7c
+    last_write_checksum: sha1:00e74ef1c6eed15e60c6e192649484acb6257289
+    pristine_git_object: 92176722a9d79f47e11dbf9e5c2aa1a133cbba5d
   docs/models/getmodelsfortenantrequest.md:
     id: b69df18b0be5
-    last_write_checksum: sha1:0d3ae3270c3871747b13dd5f48e7f6c79e864f64
-    pristine_git_object: 5897d1de9fdaa3dd968a5309bbfbde06eabf51e3
+    last_write_checksum: sha1:0f542975eb8f98abfd50947e815b9ac605dce4ad
+    pristine_git_object: 67e8a519ebf9f3da81254eeff0effd0cd669575a
   docs/models/getmodelsfortenantresponse.md:
     id: 925833c508ab
     last_write_checksum: sha1:b15886513e51e4807852c4d01b01f15a55193b5e
@@ -460,14 +777,30 @@ trackedFiles:
     id: c6910ec7cc05
     last_write_checksum: sha1:da517ecb47f2a007c88207688a1d096bcd2fdf53
     pristine_git_object: 2a0b4b50dec9016bae91a7de085c8b65c7f59f96
+  docs/models/getprojectsfortenantbytenantidrequest.md:
+    id: 9e706d0ba308
+    last_write_checksum: sha1:e3e68d80b9317561965b3fffbccfba9b4394c7ee
+    pristine_git_object: ec61f084947c22a319b7fb25eb47cb84df73bdf1
+  docs/models/getprojectsfortenantbytenantidresponse.md:
+    id: 470df706d31e
+    last_write_checksum: sha1:0c26077f1106a796c880f631a2ec79ca92eea4b8
+    pristine_git_object: 296f48fd3d2b212fb62f44aa79290affa57577ff
   docs/models/getprojectsfortenantrequest.md:
     id: bf6a299b24f6
-    last_write_checksum: sha1:b00637405f0bd80ce2b47050ce30e9e337ee4b4a
-    pristine_git_object: 27565ca32d948b66740917b4b40d76292935e5ee
+    last_write_checksum: sha1:bcfde1cfc6f6253fe9e75b602188431d23b9bb75
+    pristine_git_object: ca750f6b5d33059005556dd316521461fe3a9b0e
   docs/models/getprojectsfortenantresponse.md:
     id: 2858926fd171
     last_write_checksum: sha1:8cd1bf9de96809bc15bafc89160b6dd68e2a2300
     pristine_git_object: 9669b1850759ed782ad844e1471d746f7915139c
+  docs/models/getrasterprogressrequest.md:
+    id: 2fc7904350ac
+    last_write_checksum: sha1:ec41aef3c0008470efa0dcd51d0cd3494413bbd8
+    pristine_git_object: 2fb43d8713db0f8bbbcd6ca7b33c181bdb292681
+  docs/models/getrasterprogressresponse.md:
+    id: 0507fb0abb8a
+    last_write_checksum: sha1:df20fbb3a31bebea3aa95a7534ca499b92c0a5ee
+    pristine_git_object: 12c9729d00a137fe58e5b518bd4e36c0f94442b1
   docs/models/getrasterrequest.md:
     id: fbcbf19c2a04
     last_write_checksum: sha1:1f06000b3c355f1b1db857f3c76878aee563bee8
@@ -480,18 +813,38 @@ trackedFiles:
     id: 29ce0d4c9bbd
     last_write_checksum: sha1:4c07ecacb49d3c56caa42cfb0f2cfdd7d91d1ebd
     pristine_git_object: 1fc35251c446c47c300e054634cfd1340573fc9d
+  docs/models/getrastersforprojectexpand.md:
+    id: 2a3f00ef8bde
+    last_write_checksum: sha1:31eaaac329fbb09d9cdf5f842306db8a6f93440f
+    pristine_git_object: aa27da48098cd0542f74feeb8a53253edd88b849
   docs/models/getrastersforprojectrequest.md:
     id: 3faf801a9753
-    last_write_checksum: sha1:dabf13369aa5e1aeae7ae1c1e6e48d2a080135e7
-    pristine_git_object: ba56a7654b6c7a20b30f8be8d501ff9aed280a39
+    last_write_checksum: sha1:22c12a1e7a7d56c71126c59c6b313021845ca927
+    pristine_git_object: 9d4b0891057155edfb995c7f5f03345d49230875
   docs/models/getrastersforprojectresponse.md:
     id: 3df17705a45d
     last_write_checksum: sha1:c5fff2e5a5d5ac3a91d219e09f70b2a5efab4783
     pristine_git_object: b81a817cf63f295d5739ab0ae5986cdf4cfd1282
+  docs/models/getrastersfortenantbytenantidexpand.md:
+    id: 2297f0512197
+    last_write_checksum: sha1:9f906ce1fc3e1bf276c8874664ee8e9be70c89ea
+    pristine_git_object: 9ef1dd9036a5fa76e88eb6c52478d1c114df0592
+  docs/models/getrastersfortenantbytenantidrequest.md:
+    id: 625f277b2503
+    last_write_checksum: sha1:25ce5a4f242b7173fb2bedd6aa338f3715228168
+    pristine_git_object: 691fcc1b21f3260c27eb5763e6092c47f8125dcd
+  docs/models/getrastersfortenantbytenantidresponse.md:
+    id: dae0a48433cc
+    last_write_checksum: sha1:3ab5bc120b962bf70fde643a26987bef090fcd43
+    pristine_git_object: 4b272172e808c0edd03f828d5026a0507b922fca
+  docs/models/getrastersfortenantexpand.md:
+    id: cf59ae80a0ed
+    last_write_checksum: sha1:7321d3438f311efeeea6e687320e3f4b44ea4937
+    pristine_git_object: 89fdba537ebb3ff36b51728385c3bab12cb8f837
   docs/models/getrastersfortenantrequest.md:
     id: ebd7b0fba1bd
-    last_write_checksum: sha1:7a40fb5c90217e82ae19d974804237b7276edb78
-    pristine_git_object: fc3deea5c03ef85bc7f42bff1500821695225aac
+    last_write_checksum: sha1:88c01c7358b75c6da8d6c764a2a1082e661338d2
+    pristine_git_object: c0ab19ff3f9bccd554597b48695303a4c3bf1439
   docs/models/getrastersfortenantresponse.md:
     id: c12707ede9df
     last_write_checksum: sha1:2c7f5452fcd3a3cf165e2d219a1a2ea357d650b3
@@ -516,22 +869,46 @@ trackedFiles:
     id: 97db8fcb7c1e
     last_write_checksum: sha1:9b74f0cfeb290eb6b445fbae847fcac34f5da100
     pristine_git_object: 5a2491a1ba12192cbb351029078cb1bb8d7024e5
+  docs/models/getsessionrequest.md:
+    id: 1533087690ea
+    last_write_checksum: sha1:47aa3f979848e5063ddaa23ecee54d36a4d2f680
+    pristine_git_object: 4fdc48ce16d9873e43d6d1fb0fb0177868065d7e
+  docs/models/getsessionresponse.md:
+    id: 96dfab0df942
+    last_write_checksum: sha1:bed5f9980d2a693794cc7f2282e29a6b544440c6
+    pristine_git_object: 5a373b20930d582814425038dcc0925878d9372a
+  docs/models/getsessionsforprojectrequest.md:
+    id: f97de76de5f3
+    last_write_checksum: sha1:27638a604bb2eadf3eba7fba665c2ef169543608
+    pristine_git_object: 05aa880540dd52b3270674279e12e21952030208
+  docs/models/getsessionsforprojectresponse.md:
+    id: 6f670568ea6c
+    last_write_checksum: sha1:ee5b4ff2763ffc34450dd89bc2702ff3d23d6899
+    pristine_git_object: fb3069b6748862aa39495127ed5cb8afddcc9a77
+  docs/models/getstorageusagebytenantidrequest.md:
+    id: c5e381174445
+    last_write_checksum: sha1:12f5e62ab3f98b96fa96a39bf9c306b01bffe2c8
+    pristine_git_object: cb8c54a74b9198ada7efeea6e6de510cb45bd5a5
+  docs/models/getstorageusagebytenantidresponse.md:
+    id: 4f7e96e46c0e
+    last_write_checksum: sha1:2bee00301aa1f1cfdd8fef2018e66c8300f96304
+    pristine_git_object: e77ebecd4ee0529109f1bae0a1ebc61f2dd470e5
   docs/models/getstorageusageoutputbody.md:
     id: 444bffda455e
     last_write_checksum: sha1:0069d5fe944f953680232e0f4573a8158ea6a451
     pristine_git_object: 3f3cf73b817bb935ee5e7e2f1e18d47ec3321823
-  docs/models/getstorageusagerequest.md:
-    id: 276b9c9ed6f8
-    last_write_checksum: sha1:c3baea7b6bbddff0470058bca7c5e6b7ad9a3f11
-    pristine_git_object: d61acc57351183187ea5f1f817d49e226846171c
   docs/models/getstorageusageresponse.md:
     id: 24f7fe734b28
     last_write_checksum: sha1:4cb575d9528ac4f92f660e159059e024686ec539
     pristine_git_object: 0a294f603591c987d0979f9129787e7361bafd27
-  docs/models/gettenantbalancerequest.md:
-    id: 0c8393446a58
-    last_write_checksum: sha1:c33d903888c6b4f6f649d4cf8e5ffb514e625c08
-    pristine_git_object: d4f8c9411387d423b1d5c9f00a0fc09aa3349a5e
+  docs/models/gettenantbalancebytenantidrequest.md:
+    id: 33737467dc8b
+    last_write_checksum: sha1:10f33668a06e95be20df1767d7b3157993aa37b5
+    pristine_git_object: 71fcf0a280e4fdfecffe63b15a813655c762c397
+  docs/models/gettenantbalancebytenantidresponse.md:
+    id: 9539b2f364cf
+    last_write_checksum: sha1:eb7e9dcd46c0ad3dcd1b50ea77dd2e219718731e
+    pristine_git_object: 6443eb470e86d44ab50ec322e552d9765f0ca21b
   docs/models/gettenantbalanceresponse.md:
     id: 7233edd5ab90
     last_write_checksum: sha1:bcf05803e4f9d49379a1caf4a11f24415c3c3b77
@@ -540,10 +917,18 @@ trackedFiles:
     id: fed7bca281af
     last_write_checksum: sha1:d2464136107daf0af5dff874f049e1aa1af911f8
     pristine_git_object: 96ddf5dc3679fc2727566c161c9f56893524e25a
+  docs/models/gettenanttransactionsbytenantidrequest.md:
+    id: ddf667e111ce
+    last_write_checksum: sha1:99259a7d7aa268e7dd0f5b5f527d83a7001026ec
+    pristine_git_object: 4ce8970ed7aa335a36f3788b80ee3539189d9319
+  docs/models/gettenanttransactionsbytenantidresponse.md:
+    id: 9820213cbc78
+    last_write_checksum: sha1:7e353785b425de907bcdc6303b8a4f2b0350ef64
+    pristine_git_object: 5a8ae91f353f64b037f36f3f0d3b24e08815906d
   docs/models/gettenanttransactionsrequest.md:
     id: 49474db5d37a
-    last_write_checksum: sha1:27362c26049bcd593a7502b668b36fcbdbde5e2b
-    pristine_git_object: 0caf6a30df5100ef79bbfb9db293fe5bf0cc6d9a
+    last_write_checksum: sha1:37f3323ba1efa8d81686828c1fc67f083e237f12
+    pristine_git_object: 74f5fcf62161af947a5812eab4336aa675e219e9
   docs/models/gettenanttransactionsresponse.md:
     id: 7b841f4be175
     last_write_checksum: sha1:e912f9a725245cbb442d9355833f4432d9d678f0
@@ -580,10 +965,14 @@ trackedFiles:
     id: 0c3b1897858a
     last_write_checksum: sha1:51cd327ded4a99913521c744dbc6d4b6fa5133b6
     pristine_git_object: 22fc9f71931e0e0324a3d3ff705d8a36cc2960e8
+  docs/models/inferenceparams.md:
+    id: 574e992deb41
+    last_write_checksum: sha1:b0af36c88e61fdfb056ab972b617ac733440d7b7
+    pristine_git_object: a330925b7b9f134ff2dbff5435a34f98a6efa044
   docs/models/inferenceresponse.md:
     id: 3af23ddd9bb5
-    last_write_checksum: sha1:dea3494a540ef213d6c291f0214d3301c795851d
-    pristine_git_object: 5f05b17a76261554216f56be79abbdee733d872c
+    last_write_checksum: sha1:99a2d73cb3a75012857c833ea5a606d06a974047
+    pristine_git_object: 264d14f8e685fda794aa3526a10cd45679b707cc
   docs/models/loginresponse.md:
     id: a444dbf74659
     last_write_checksum: sha1:5b67f72444c1c5f24ee643bdeb3ca843a6583e0d
@@ -608,30 +997,62 @@ trackedFiles:
     id: 6e041b277e69
     last_write_checksum: sha1:8be438a91bcba0a5b9215a34a68f98d83be36962
     pristine_git_object: d61c3f4676f2d1dfff41a5ba0a85aa3238baa854
+  docs/models/mode.md:
+    id: 568581cb28bc
+    last_write_checksum: sha1:e7f54f840cefe3016d524a9677128cd1a3d3ce09
+    pristine_git_object: 4e0cc777fd15cec8f709cf163bd94553b37592c5
+  docs/models/modelclassesresponse.md:
+    id: ba5c1ca2abce
+    last_write_checksum: sha1:fdc41f1f57130273ed264d9b18a3751a96af433d
+    pristine_git_object: bfa9762501311750e50d315d42ee4efaacb0d59c
   docs/models/officialmodelresponse.md:
     id: 46c7a4060fab
-    last_write_checksum: sha1:64f270ccd40c9f8c9466bcffe65e91647eb996ed
-    pristine_git_object: 280c38a2fa948940be97addcd99ea23d4f8dc873
+    last_write_checksum: sha1:bf168e840993c85efac3a464c20358d5b674b96b
+    pristine_git_object: 581415076ef5c845181ffa55f6bfe774811d32bf
+  docs/models/officialmodelresponseownership.md:
+    id: 2d2a49959667
+    last_write_checksum: sha1:e64672f9459992e2be4f335065f830abd428e536
+    pristine_git_object: c258b9f9765875c98f1774d5bb993345339ac1b6
+  docs/models/orionparams.md:
+    id: 91a2859f5935
+    last_write_checksum: sha1:439bc2456549edec24ae6262d46606ed360b5be8
+    pristine_git_object: e0057ed9fafd857eca37a893d1c656f546b0e890
   docs/models/osmrastersource.md:
     id: c4868db31a75
     last_write_checksum: sha1:bae56b199732b6d80f02a1a72e9213850712016b
     pristine_git_object: c9697850a46cd509d4e41e071f41bab7b4a88c4c
+  docs/models/pendingapproval.md:
+    id: 60a7a4618bd9
+    last_write_checksum: sha1:f7311b6000c731dc6218b713effde2a646f81359
+    pristine_git_object: 2274c6d640d6f1b178d007d717e523ab78738a0b
   docs/models/privatemodelresponse.md:
     id: db6b168663e2
-    last_write_checksum: sha1:727b9f6db7f15b7a94608bfd1d2891d041a2efcc
-    pristine_git_object: 99aa391e400a54148940f0621e024a214c0a7723
+    last_write_checksum: sha1:ad931c68208653216ba19e5c4d46757fcdcd1c02
+    pristine_git_object: 76c316ad753f5f8e1fce7005e9de3adc440dbb22
+  docs/models/privatemodelresponseownership.md:
+    id: 6f023fca57ff
+    last_write_checksum: sha1:46f981d907b686d1385d8f58e62d9efa2800f12d
+    pristine_git_object: d2d6e3652869054c38573f109bb7339ec67104b4
   docs/models/projectresponse.md:
     id: 3dd2f2bbb429
     last_write_checksum: sha1:aa96f0e7538e984083717cfbe218e95c6627f212
     pristine_git_object: 3c310aadb7d960e2d8e8def0d3b28d46a523ca6c
+  docs/models/rasterestimate.md:
+    id: 7ee2eae2dd08
+    last_write_checksum: sha1:67219b4f41fe2a280da4cc9ef01a6d7982d37395
+    pristine_git_object: 44c96b632dab0a494658480948249938e5dcafba
   docs/models/rasterresponse.md:
     id: a7af8116d092
-    last_write_checksum: sha1:008b1c376084df53834f391916fc81a4ad6d8232
-    pristine_git_object: 93d29d4315bbf26248c62b43e040befa515583d6
+    last_write_checksum: sha1:99145ed6c9105742d15d8eb56e78c1598ed60dab
+    pristine_git_object: 65bb6576cec4face4668e75b285ce4f06daa0230
   docs/models/rastertreenode.md:
     id: dcec9474baa9
     last_write_checksum: sha1:8c6c28c2ca397cf7677b4de18914d500ec26f683
     pristine_git_object: a914e9d62e831186799079e81ebd4920ccc77c65
+  docs/models/refiningmode.md:
+    id: 4e11a0031196
+    last_write_checksum: sha1:d9dfbd287cabaebf7d730549ec7907b450170a8e
+    pristine_git_object: f41dbe8c4b07570dbff42f6e462d597e21381592
   docs/models/refreshtokeninputbody.md:
     id: 3ee753af4341
     last_write_checksum: sha1:bffb4c8fa255324258ae95c56182997921ce2316
@@ -640,6 +1061,18 @@ trackedFiles:
     id: c6b7a6b2b353
     last_write_checksum: sha1:fc0e25f688e7df7b42f0b0c7ed225ff26b03a8d7
     pristine_git_object: 3eaefbcef9ad0f659c194024cf27dea75a9091c6
+  docs/models/regionestimate.md:
+    id: 916561615c79
+    last_write_checksum: sha1:65e73d72ca61f80fb76199e2c52274983185b549
+    pristine_git_object: 9874267118a6317268a95cdba2657b74c905b3d3
+  docs/models/regioninferencebehaviorinput.md:
+    id: 61b2c36c8f96
+    last_write_checksum: sha1:caa195496382bf7f1633b7c0d4939f50c419759e
+    pristine_git_object: 3c46e3825583c896846cf99f05ad51e5e8d2ef6f
+  docs/models/regioninferencebehaviorinputbehavior.md:
+    id: 90068d2f960d
+    last_write_checksum: sha1:1cc486d2c47b4fd9b739380aa2928e4c748b3bc1
+    pristine_git_object: 0bbcf39ad202898ed9ce68319fcfec53912422aa
   docs/models/regionmetadata.md:
     id: fedf09ec652b
     last_write_checksum: sha1:704062cb4bf42c9e0ac8c2eefc4876f95da74c91
@@ -648,6 +1081,10 @@ trackedFiles:
     id: 2924390f9043
     last_write_checksum: sha1:9b2cb15c0f249582e12b3e881c2bb6cf56248d2b
     pristine_git_object: 81cf169dc171d37ac9702a55be41e1165ad32000
+  docs/models/regionmetadataupdateinput.md:
+    id: 183d60ec1b81
+    last_write_checksum: sha1:2cbc411bf842cf8a484705b700fd1e02a21f0f20
+    pristine_git_object: 90290497e81cf8cf778d2a435d74b1720ffa391d
   docs/models/regionpayloadinput.md:
     id: 73a16ad93469
     last_write_checksum: sha1:bd43d8ae867d1019288298b8f177f162904aac9e
@@ -656,6 +1093,74 @@ trackedFiles:
     id: a2c3386745f6
     last_write_checksum: sha1:6c993e2f6ae262053685643c04cd7adabbbb3dee
     pristine_git_object: faab1f47ee970acd2b9f72cc1b99d7ff84e8b64c
+  docs/models/regiontrainingbehaviorinput.md:
+    id: 48dbc6b8bdb6
+    last_write_checksum: sha1:e538d610f814d8c40608ccd19b8b9bf1bee5ce83
+    pristine_git_object: 0ca739f5691fc372bf9d8496821c38da2ada3031
+  docs/models/regiontrainingbehaviorinputbehavior.md:
+    id: 6663600e94d2
+    last_write_checksum: sha1:a94a1ba1a1e45d022c52d26cd88641c151267975
+    pristine_git_object: 4e21a2a30071371255c3ec8de828057c84466308
+  docs/models/removedatasetrasterrequest.md:
+    id: 93fbc12573a6
+    last_write_checksum: sha1:9f1601e7429bcf959dafa1aed2701a8e52895eae
+    pristine_git_object: 37aeca45514d3720460e94901dd780b63499ca99
+  docs/models/removedatasetrasterresponse.md:
+    id: d563cc3af150
+    last_write_checksum: sha1:21417aa10dc3ce044b7129dc41797938ce39d9fd
+    pristine_git_object: 779c539326cdd0e15ec7e96c957a6702cf1cc63f
+  docs/models/renamefolderinputbody.md:
+    id: 836722512ca6
+    last_write_checksum: sha1:9fc0173ee82111add5d782c66c9a4f91d2bcd422
+    pristine_git_object: d0fb4d32d12cac51a8c04ebea8700883b2464532
+  docs/models/renamefolderrequest.md:
+    id: 3b4089213567
+    last_write_checksum: sha1:6cdb2f5ddacdf3920cb0a4bb27fc243e843121a4
+    pristine_git_object: 57cd3672e07820c72f8cefd1dc1654e25a3de574
+  docs/models/renamefolderresponse.md:
+    id: 75e5d4b7fb48
+    last_write_checksum: sha1:2d0a3addfd5df543b0fc5d5f60f103c14e540b08
+    pristine_git_object: 070f982fa7ba2e86d055ad80bb68e74d46f924d3
+  docs/models/renameprojectinputbody.md:
+    id: 82b3bb9d4bb3
+    last_write_checksum: sha1:a93c6ba6325c70040cdbc931c2ee794270230500
+    pristine_git_object: dfd64e58e3502b092c064d8fd603cb9766e5a308
+  docs/models/renameprojectrequest.md:
+    id: df76a2d2ef84
+    last_write_checksum: sha1:f9e63959af612e95f4d78ec53f9289e698bae349
+    pristine_git_object: 722b3cc393fae18eda59e8fb40260edd3f1cbe58
+  docs/models/renameprojectresponse.md:
+    id: d61da73e6a47
+    last_write_checksum: sha1:db378a743df92cd1bc56cd600fec73f5aed30178
+    pristine_git_object: cc3a45684d7ea38231f15ca50a64690c7d5e663c
+  docs/models/renamevectorinputbody.md:
+    id: 924b1bc9fef8
+    last_write_checksum: sha1:d6e14668d2f57ad911a6b4137b7d4b480113048b
+    pristine_git_object: ad4362dfb31fe4895bc0426aae5957e4ed2f3d9e
+  docs/models/renamevectorrequest.md:
+    id: bcca1e2a1910
+    last_write_checksum: sha1:aca0be9ccea048eca31f7cda97f197f7d5ad48a0
+    pristine_git_object: 11b31b6cb3a67a3f3ca86b1490c2b3e914b31970
+  docs/models/renamevectorresponse.md:
+    id: 23f420c7cc3e
+    last_write_checksum: sha1:06a57a3f0967ffa0a85fa75041497983d7dd69df
+    pristine_git_object: 76c9cfae1e3aecc04974c32e74f3922e02db4b29
+  docs/models/resumemessageinputbody.md:
+    id: 4efc6453dd86
+    last_write_checksum: sha1:7d0ba5ff3b34169d3c4de7f775c96db3f8eb16db
+    pristine_git_object: ee01fd1c00f522ab6e1deacc38356baa4fad09c9
+  docs/models/resumemessagerequest.md:
+    id: 08e31f6af805
+    last_write_checksum: sha1:5d8f23e4409a5d9e8e2dedb436b049d18671ff54
+    pristine_git_object: d673429212e02a5e3a167402e78114c161ea9f66
+  docs/models/resumemessageresponse.md:
+    id: 69f1db47eac2
+    last_write_checksum: sha1:8cb57d3e6ca5a4cda4b925c86a5a8658370df28e
+    pristine_git_object: 4ea38949dfbe29bfbd6522d0789b882269fba34d
+  docs/models/role.md:
+    id: b694540a5b1e
+    last_write_checksum: sha1:a4f0eef94d1498fdca939be8e2fcfbfca353cfb7
+    pristine_git_object: ec38178c3d11f75388f8e93370bcf1480536b642
   docs/models/runcustomflowinputbody.md:
     id: 5b8813ed341a
     last_write_checksum: sha1:59f1741696fb1557ee9898944758e2ff6e741250
@@ -674,8 +1179,8 @@ trackedFiles:
     pristine_git_object: c4339fe4ad42336c10cbf863ce3d7eaeb51a38a3
   docs/models/sendmessageinputbody.md:
     id: 5f4a3ae9a037
-    last_write_checksum: sha1:d48a9da95b958b0f68fd7a7b6a007205c4150073
-    pristine_git_object: c6ffff585def3399ee4a9ac22fc5fbd258aa8862
+    last_write_checksum: sha1:66146d8e82b256aff172503c833f76f60b317643
+    pristine_git_object: e41cfbbd0594a6b318803f0683bf3d7228c921f8
   docs/models/sendmessagerequest.md:
     id: eaa5c4d22a19
     last_write_checksum: sha1:c67a94c278dba69ed67a84f31b0378fc479de3b5
@@ -684,10 +1189,34 @@ trackedFiles:
     id: d50c434e7db0
     last_write_checksum: sha1:229e908e85adc879500684d7029bd06aa3550059
     pristine_git_object: 9a109d93fb1b25b3a3433423191e5cb88a6b9e31
+  docs/models/sessioncontext.md:
+    id: 80b158af8735
+    last_write_checksum: sha1:ecb4518ee02f706763521d1d75a924793c9b6603
+    pristine_git_object: a857e30581d9f20d984ce5411a158424e5e58a32
+  docs/models/sessionmessage.md:
+    id: d2cf49455be2
+    last_write_checksum: sha1:4c6f82c299ad142c93890b70dc4df5b8c9c9132b
+    pristine_git_object: bc3b69c49da1ec351f971aec27f260347ddfd3ad
+  docs/models/sessionresponse.md:
+    id: 6ef4cd3d1a91
+    last_write_checksum: sha1:32c98bd0d9cb3b45c66497a433a38c8ffc760941
+    pristine_git_object: 59744e4d0dcaf595a666c2a66eb97ab3c1241973
+  docs/models/sizeprofile.md:
+    id: a0b230daea35
+    last_write_checksum: sha1:5a446d5baf55bccb8ae88e19259316d5d7d76319
+    pristine_git_object: 6d8dddc25be02e04c49f2879bf4131c378f19093
+  docs/models/smartsegparams.md:
+    id: 4e82a6027839
+    last_write_checksum: sha1:06972dfe668b3ea94055f531cfe52bd1452f27d0
+    pristine_git_object: 2d972886ec8e853db19f58e42b500ee02a218543
   docs/models/source.md:
     id: 6541ef7b41e7
     last_write_checksum: sha1:f679b780921a57ff25f407e311956ef39534c435
     pristine_git_object: c81a9dfc76e2090fd247e8c5299a9121e2c5d63d
+  docs/models/taskprogress.md:
+    id: 3db843e007e4
+    last_write_checksum: sha1:ddf6bc7d99476f294f8c356a9efc3103c2fd4a0a
+    pristine_git_object: a8fe77910d3f4df459faa8fd5dfa8aaa5acafe5c
   docs/models/tenantresponse.md:
     id: 407bb092ce02
     last_write_checksum: sha1:c7be1e208778c943affe7f8a4f71da32740271e0
@@ -700,6 +1229,90 @@ trackedFiles:
     id: 24ab0958a449
     last_write_checksum: sha1:1affca2fc3eebd3da35371748e78cb2004c53d67
     pristine_git_object: 8a240f77568bf9b71282db82f539485b79ec2b80
+  docs/models/updateannotationsclassinputbody.md:
+    id: 86d1d59dcb7e
+    last_write_checksum: sha1:8c7961cbb744c4ba746f9a9cef6557334645fbb8
+    pristine_git_object: 37dd75d5ec58f8be5196c12c901d1dc109dc3dfe
+  docs/models/updateannotationsclassrequest.md:
+    id: 222ea594eb57
+    last_write_checksum: sha1:68229be25139fce1ba0969cd5118205dfcd6ba10
+    pristine_git_object: 390451fcb62d1f82b08b25a0eff3d254558fca9f
+  docs/models/updateannotationsclassresponse.md:
+    id: fbdb919307b8
+    last_write_checksum: sha1:139254a8832f1a0ffa37fe764177a370ba87bd04
+    pristine_git_object: 6bca6e5e052a18c57b8bcec45cf8f7d477d31884
+  docs/models/updateannotationspropertiesinputbody.md:
+    id: 24593c88dfbe
+    last_write_checksum: sha1:9bf0979d37dd08c50679a9cbfb6da636a21d1ad0
+    pristine_git_object: d381fc7726fb9bbf16f438454560e7f757d218b8
+  docs/models/updateannotationspropertiesrequest.md:
+    id: 7f831a9081b4
+    last_write_checksum: sha1:7fcd81dd44a506b55f86016db2f5ea87100b9d82
+    pristine_git_object: 402806974e282db0f4346af4832b219db76f8694
+  docs/models/updateannotationspropertiesresponse.md:
+    id: c16fe4237c2b
+    last_write_checksum: sha1:20d87ad3cf883ede2d7daea34631a3228b32fac9
+    pristine_git_object: 473a1f0324ee22096132ae04bcb541ae9b3a5614
+  docs/models/updateclassinprojectrequest.md:
+    id: 8d0fea0256f9
+    last_write_checksum: sha1:9348491f46326ef93c5b251028d785a89abf050b
+    pristine_git_object: 99e83c19256a0884a4e0427293270fa7fe09c84d
+  docs/models/updateclassinprojectresponse.md:
+    id: 31d0740c3958
+    last_write_checksum: sha1:baf8c9d6f7323079427e57495bc743d714e01b84
+    pristine_git_object: 3e13e7d3308876d8d0ae2f4138f7d0c2cc1e2c9a
+  docs/models/updateclassinputbody.md:
+    id: 9bd7a415c360
+    last_write_checksum: sha1:e6f8d0c5e0e2e27ebbed37cad09059a914163658
+    pristine_git_object: 0cf7b1c9d1a4815821c829f787e265c99b56e566
+  docs/models/updatedatasetinputbody.md:
+    id: cfbb191ba412
+    last_write_checksum: sha1:b91fc71659710aaf4d31380c224e2b8def1c274a
+    pristine_git_object: fbe08ff2afa4c464b9c7d058861a27fed84e32df
+  docs/models/updatedatasetrasterinputbody.md:
+    id: fb2d92e5c329
+    last_write_checksum: sha1:846bbaceb3a1bd873b80729423a81d3c0a0f2a2b
+    pristine_git_object: 003dc684f85c55d671f11d4f018bd1a6b84575ea
+  docs/models/updatedatasetrasterrequest.md:
+    id: 21b33882077b
+    last_write_checksum: sha1:47fb9b973825eb625a428822b91a957df5c9d74a
+    pristine_git_object: c76979e7fdc79a4fdba5bb2d3f2d355d48884d7c
+  docs/models/updatedatasetrasterresponse.md:
+    id: 6fb93dfe0fbf
+    last_write_checksum: sha1:10943ae80285f70aa3362db95f40267176694cfe
+    pristine_git_object: 98a9933e9fcadc85eaea135e9c76f295ec2b27c0
+  docs/models/updatedatasetrequest.md:
+    id: c8f941dea81b
+    last_write_checksum: sha1:3eb253d7f47649ad1f1a97d792a6336d323a76bd
+    pristine_git_object: ecbe60db2d953939b9c2da6528dfcdece14e4509
+  docs/models/updatedatasetresponse.md:
+    id: e4eba0e0304c
+    last_write_checksum: sha1:005b67fe7aa401f29a4dbc720a35904658e8e89b
+    pristine_git_object: 493c0fb6815abe1c07fd058e7b0e1cdbb2e690f6
+  docs/models/updaterasterinputbody.md:
+    id: 378adc4abe9d
+    last_write_checksum: sha1:34ecb9b756e879063c168e0ae49ac576e5c6cf28
+    pristine_git_object: bb66714430b632567079fea6e90be0e55695080b
+  docs/models/updaterasterrequest.md:
+    id: 27c65ac523db
+    last_write_checksum: sha1:c42c340c674054410707b668f0f90df0ce6f0271
+    pristine_git_object: f5a68fd5b827d1457f3824625385df0ac5fbe4da
+  docs/models/updaterasterresponse.md:
+    id: 24e023b4bf94
+    last_write_checksum: sha1:2727ee75c7c00550ffd4b73e5e60c025912ea3ff
+    pristine_git_object: d6a8bee83a12ab5d7d4550b7080f779494244f5c
+  docs/models/updateregionsinferencebehaviorresponse.md:
+    id: 91681346a4c4
+    last_write_checksum: sha1:cd55188f75ceb212733eb4cf827ca40aaed03495
+    pristine_git_object: a4397c468664854a397e20635abe53afde24a02f
+  docs/models/updateregionsmetadataresponse.md:
+    id: c4eeed193950
+    last_write_checksum: sha1:e860c68b1945948628a21fc72133b1c3ff2f5747
+    pristine_git_object: c3c873e6842413d933e46f6123a56be8ba648f24
+  docs/models/updateregionstrainingbehaviorresponse.md:
+    id: b50a18df65ce
+    last_write_checksum: sha1:e1a1d1e8a05d81ed2302565a40d8d8477cde0772
+    pristine_git_object: e099edab381f94d35585db8ebed547d20934a5f3
   docs/models/uploadannotationsoutputbody.md:
     id: 0320afae2a9d
     last_write_checksum: sha1:bdc465bb127f987b67719169d1fecb52178705ca
@@ -770,16 +1383,16 @@ trackedFiles:
     pristine_git_object: 8b85e35fa30ba49b9733e229554ea3b7a9cdf36b
   docs/models/vectorfeaturesdata.md:
     id: b046d9093487
-    last_write_checksum: sha1:65634509e5ed2146e7cb453c9d515d82cc2a2ebe
-    pristine_git_object: c563e443624642b16639cd7eae8e18fcd4077320
+    last_write_checksum: sha1:6f81d04a8e17cb600a7b80190a1e459e000cab9b
+    pristine_git_object: 8e158ffdf8ad44e95c3e7be689f1c4629f2c8168
   docs/models/vectormetadata.md:
     id: 87332ca0fa53
     last_write_checksum: sha1:35b312b37dc836aea6a38b9f30e78d8241c07c5d
     pristine_git_object: 0eb3e0c450c1ee85d031bc61f1671f30074273cb
   docs/models/vectorresponse.md:
     id: 7ec9949bff44
-    last_write_checksum: sha1:4deb315cc14cbdfe2b662497f2cd27155af0e845
-    pristine_git_object: 48884793602f08be823dac0622973856c3d95d61
+    last_write_checksum: sha1:1753ef88d2250e86ff4fbfdd08650e57d08fa9ec
+    pristine_git_object: 3b07fa5067341ba74e85b48f2fb122b6453b5824
   docs/models/wmtsrastersource.md:
     id: 52e81a240a5a
     last_write_checksum: sha1:d30fe32f8b1c657ec7fed0c68db794f04db34cf0
@@ -790,44 +1403,52 @@ trackedFiles:
     pristine_git_object: 49a832d6c8410cbee1a796880dc1568a267c2e46
   docs/sdks/customflows/README.md:
     id: 14d8a2fba1fb
-    last_write_checksum: sha1:ef1a380805ca6a121276a2a880b5696e6c5097e2
-    pristine_git_object: 08f9a89d27d94432d75a2a72f5020129ec8ab7b4
+    last_write_checksum: sha1:ee29b3aadd35f36c8f7bd3f5e9ff7a363c36edb8
+    pristine_git_object: bf76d1099d95939c48a459998ab15d2b03d10385
+  docs/sdks/datasets/README.md:
+    id: deb5d90f4faf
+    last_write_checksum: sha1:966b39a3cd16243ea3dba8e88336725f6aad5da8
+    pristine_git_object: 954c3c2525cf5aa798277013b1951df9059fbc9e
   docs/sdks/files/README.md:
     id: e576d7a117f0
-    last_write_checksum: sha1:983721b221915375cd74507abd022df72d324aac
-    pristine_git_object: 9b2cb1eb02cdb14ab539f2f13d84d69bfc8b1f46
+    last_write_checksum: sha1:aa89b256d5e357f473fca26fa372960fa676976f
+    pristine_git_object: a76c23ed91c830197e861e23be07e2634f21b140
   docs/sdks/folders/README.md:
     id: ffb38e069dec
-    last_write_checksum: sha1:151ef5647828a226b98c5e164eb607c55413178e
-    pristine_git_object: 970187a4670f435f757cd3a017c748c1341d6b30
+    last_write_checksum: sha1:d864ae0dea8c9d0c238c3263b3824e99b3bb3032
+    pristine_git_object: e7efa09cf05eba6c9305cd3292f7e0824c99a519
+  docs/sdks/frozendatasets/README.md:
+    id: e43ddb4c6b35
+    last_write_checksum: sha1:343c47f41cdd4c95551f288b541cf75a3ae6b969
+    pristine_git_object: 1216de3e0685659790bb52e207afa8cbc5f72f7d
   docs/sdks/geosense/README.md:
     id: a7a116550e26
-    last_write_checksum: sha1:06e9d25e57bc6a04e05da72c31e1d9de79984381
-    pristine_git_object: 49f7b88a24d4bfb04d59e97e6da336c4656eda84
+    last_write_checksum: sha1:4bfd741130d89a22501f919a31e298809310b69c
+    pristine_git_object: 55863112243e21dad52924fd12dccf7f1effc902
   docs/sdks/inferences/README.md:
     id: 379277ac7398
-    last_write_checksum: sha1:294245a76e3234defeaaa6c6f6051f859fc08ff0
-    pristine_git_object: 83f9d7bb62ddd879addb7ede8735cc12e3a677a4
+    last_write_checksum: sha1:48ccc55b50ef4eef5d2467e4956c1c58da6cd9b2
+    pristine_git_object: 9afc9aed89435f816dd8cd808b947485083aa9cf
   docs/sdks/models/README.md:
     id: b35bdf4bc7ed
-    last_write_checksum: sha1:5bb1ab234f5135f72cc3628be8e4ce5be291733d
-    pristine_git_object: 11ff9048702086998fe865fb19e7ddd28f87ada4
+    last_write_checksum: sha1:d207baecde58486df327cc75f292bf96bcb8844b
+    pristine_git_object: 7eb45cc201a95aa5fe98fd75cc366443e66ba804
   docs/sdks/payments/README.md:
     id: 0ddb15ec8c20
-    last_write_checksum: sha1:9a952fc75b3266c9296613f24ba4fab98272dc7f
-    pristine_git_object: c1925a38921993ad9348db466fede3aefb713551
+    last_write_checksum: sha1:b77f6366d0a6896cc6611ef76235e32eecf5f154
+    pristine_git_object: 8e6ee81066c15d2326db34c5710915e37f609319
   docs/sdks/projects/README.md:
     id: 1c5f71754e17
-    last_write_checksum: sha1:2bbf22266d75e8f9ddff862685a9d5a67b230a0a
-    pristine_git_object: 77e17a9b65df1cad52032ab07efca054460fa799
+    last_write_checksum: sha1:28e2ef5dc0b577c3ea71f75a3fee375ddf5cbd7f
+    pristine_git_object: ed986ef1b3972e20bc2d86cb8f4bb893b78dc25d
   docs/sdks/rasters/README.md:
     id: b881b56972f4
-    last_write_checksum: sha1:e8c3bbe770f70eefb408766c38505fb320f9182d
-    pristine_git_object: 03d7a42457ea76072d00ea08fbb8e4a4e4a29af0
+    last_write_checksum: sha1:39852372b825199c697b388d997f9763ee98f47f
+    pristine_git_object: 0bd304bcbf4675402be8f7418e00e22b504cca31
   docs/sdks/regions/README.md:
     id: bad944ca9ff1
-    last_write_checksum: sha1:43f57dc7324efb83ada996d4e507ab2d9035f6a3
-    pristine_git_object: fc4cc73e264fadc797bb0d04423ad19307d10c7b
+    last_write_checksum: sha1:e2c2cf0ead820929a8a39f7cf294d8a64134c91d
+    pristine_git_object: 48c64f980e30af83e923dee0e77f6a8672178b72
   docs/sdks/system/README.md:
     id: 91103586b308
     last_write_checksum: sha1:becfc96c6968b809d82230c59b65699f93a18b2d
@@ -838,8 +1459,8 @@ trackedFiles:
     pristine_git_object: 6e5731c8ae5fb6a5b5fdd4bab30cc37bb1ca86fd
   docs/sdks/vectors/README.md:
     id: 45f7eb916656
-    last_write_checksum: sha1:9f70dc82febf44857b20b3c3f3c664c37a85b092
-    pristine_git_object: f4dc96e503ef61f46f34549943ad937f37669eb9
+    last_write_checksum: sha1:0cf20b4b4afbbaa518249427ad76f4e29571290b
+    pristine_git_object: 75b6460b47cf1c16d182a28e91a4c51b96f878d8
   py.typed:
     id: 258c3ed47ae4
     last_write_checksum: sha1:8efc425ffe830805ffcc0f3055871bdcdc542c60
@@ -850,8 +1471,8 @@ trackedFiles:
     pristine_git_object: c00200cfd072e9febac5d6be783da1925d11dac0
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:a365af44d770c2d4c5e93a92bb3399a571d4a0ed
-    pristine_git_object: fd874a4429185c9b7c7ad4d5ef22a88d77212f04
+    last_write_checksum: sha1:30ab7902907f2eca9d8217614afa80cba85a8b0e
+    pristine_git_object: 121d4ca5abf11c936a87a246d30dbb1e62f0cbb5
   scripts/prepare_readme.py:
     id: e0c5957a6035
     last_write_checksum: sha1:3e99a9b024e1c623ed0ed84301f52588583b4e1d
@@ -878,8 +1499,8 @@ trackedFiles:
     pristine_git_object: 3d627212c3889f5a9a6c4ad3cbde86fa248d64e0
   src/flypix/_version.py:
     id: 24e71c221e38
-    last_write_checksum: sha1:a806203cd1eb3c0e757b519c27e567ae43f9539b
-    pristine_git_object: 49c762b8f8ba06bc431f57f4d893509aebf93e5a
+    last_write_checksum: sha1:0d094ca121443eccd95f28ce7eca6db2d7c81eed
+    pristine_git_object: 52a25455bf36fdefb3f45baaa68742fb60191627
   src/flypix/auth.py:
     id: 0bae9ac76e8a
     last_write_checksum: sha1:f41b1e61e293a0f19d3e782d2feff8235ef25d7a
@@ -890,8 +1511,12 @@ trackedFiles:
     pristine_git_object: 2586a35f4f6010d92c5755279a589ee9242b5dc3
   src/flypix/custom_flows.py:
     id: 085d3dcf6b42
-    last_write_checksum: sha1:db2885873adc035768e20b1d60705e5de0c5a386
-    pristine_git_object: 7612edb28518f0cbb48679c215e9765f4fee196b
+    last_write_checksum: sha1:5a5d027112f6d68568ceea5da35ede525cbe4b9a
+    pristine_git_object: 4711a68b777003cb7f7fd9eec77c98c893b5e5fc
+  src/flypix/datasets.py:
+    id: cd3cee88cc21
+    last_write_checksum: sha1:b501da79c618128697bc89f0c583188bdfe72576
+    pristine_git_object: ad5e83bc58426fc83786a1bf7967133463f10fa2
   src/flypix/errors/__init__.py:
     id: b16af737fce5
     last_write_checksum: sha1:b76f9870f91721388188f87851f3183756279227
@@ -914,80 +1539,164 @@ trackedFiles:
     pristine_git_object: cfbac849734998113ed4037382799949112de6f9
   src/flypix/files.py:
     id: be0a70ba65ea
-    last_write_checksum: sha1:1af78494d9d9bb2cbb7f42c224c35d16ea1e8593
-    pristine_git_object: 9d1ed59182842e035f1214185e168035c2aa9aad
+    last_write_checksum: sha1:8385d3d4a2b2c80ecb9b1fceaec54b1f8ca5c8ee
+    pristine_git_object: 35e7dc3fbbb73cc790fd0169c4cd9946e01488ea
   src/flypix/folders.py:
     id: 81cf7afafc30
-    last_write_checksum: sha1:7b89a55855331a6f35b40830117c2f4babfb54d7
-    pristine_git_object: a536a40626d4c2d7baca11bca543ba043cdaebe2
+    last_write_checksum: sha1:cbea281a84083fdfac8e4c7a6e216999c590047b
+    pristine_git_object: 5a46bbf9c8769753219fed924f6d38d08e6f4fa2
+  src/flypix/frozen_datasets.py:
+    id: f813a92ec939
+    last_write_checksum: sha1:f1f750c34caa738fe159148d09dc5ceafe71bfad
+    pristine_git_object: c60e85df980d11521d35a86c159cd915ac332370
   src/flypix/geosense.py:
     id: 17b54172771e
-    last_write_checksum: sha1:0cc39f8981df99a04d6fc89c918c2ab69922907a
-    pristine_git_object: 981ac95294be7e6f8f940674b68167574e83b2ec
+    last_write_checksum: sha1:a82faa6d99912553e0a22dcd36d98cf4b153b97f
+    pristine_git_object: 8d5d2a4285beba2f4bcbad52563b7335335a0c66
   src/flypix/httpclient.py:
     id: ebc8f5f4a883
     last_write_checksum: sha1:5e55338d6ee9f01ab648cad4380201a8a3da7dd7
     pristine_git_object: 89560b566073785535643e694c112bedbd3db13d
   src/flypix/inferences.py:
     id: e3f8ec7721ea
-    last_write_checksum: sha1:d6429925879925af1939f4208d3ffd3d6f9d388f
-    pristine_git_object: efd23d8c29750a91b37349f13eac9860c7d65770
+    last_write_checksum: sha1:57a7efcacb0d7e8a31c1748aba468be26bd8cdad
+    pristine_git_object: 955b4c79d75b63cd0d9f65b39c7c993f7a9c1ebc
   src/flypix/models/__init__.py:
     id: 1dbc43aed4a3
-    last_write_checksum: sha1:8c40195a63747a55ca7ef57745050d0dee60e4f7
-    pristine_git_object: a17201caeee44d192e296787f2412aabb4bb2a47
+    last_write_checksum: sha1:fab166d49ecf53b9849ea31d0dea0bc979ef6b95
+    pristine_git_object: f69f841f5ad9f129ea88c6de99c0d26be3c13704
+  src/flypix/models/add_dataset_rastersop.py:
+    id: ef3575e4247c
+    last_write_checksum: sha1:ee6eb739650814cd239145a369ee6a6151598d94
+    pristine_git_object: eaf42b4287b0c8b83a1ffdb790fa8f6d85befc2a
+  src/flypix/models/adddatasetrastersinputbody.py:
+    id: d5123abf8589
+    last_write_checksum: sha1:9e70394e9260c6d5144a616e16313ab081e22240
+    pristine_git_object: 8f9b1ade914da9b4f9b913cbf42ed1563fb1ba2c
+  src/flypix/models/agentfunction.py:
+    id: cf893379753e
+    last_write_checksum: sha1:625fa9c9c587385195b34bf4734ebab6f41032f8
+    pristine_git_object: a0abf5e76ba46209e2ae7eb01b064921e394bd2b
+  src/flypix/models/agenttool.py:
+    id: 6c2273e8dbbf
+    last_write_checksum: sha1:36782ec226a7a0c70d7b0971c33d73a3908d0639
+    pristine_git_object: e59095764afa82f0b78346d575e9110fb39b0b09
   src/flypix/models/annotationpayloadinput.py:
     id: 3e6ca4f0a037
-    last_write_checksum: sha1:a7c9e1d048d34e519d1b2e94da0eb7d4ab9f212d
-    pristine_git_object: 0b7fc9df17946dcb427e889bfb5c3767cceaba6a
+    last_write_checksum: sha1:c0b67bbbeaf1a830fd02d1cde485a7b9b670b6b2
+    pristine_git_object: 5fe2a5880e73a6719114cb2372e3bd519749c0ac
+  src/flypix/models/annotationpropertiesupdate.py:
+    id: f36ccb9a8717
+    last_write_checksum: sha1:fbaa542387a5a25682dadf37a8103f96562d36b4
+    pristine_git_object: 76d740888b5b7e0fa471b164810b5fed1aa3f36e
+  src/flypix/models/annotationresponse.py:
+    id: fbb30a6efad8
+    last_write_checksum: sha1:1a79692d516961cb1c661cd76de4a60f6ee75a5f
+    pristine_git_object: 436dc64518119044082c9bc472563b0d34955c3c
+  src/flypix/models/annotationschangeresponse.py:
+    id: 2b3bdf9582d1
+    last_write_checksum: sha1:1d9faeb43defbcd7877f7b90c1b32471534d4796
+    pristine_git_object: 25c0f3878770f3f1e0637c098eab02659029a62c
   src/flypix/models/apply_change_detectionop.py:
     id: fb72c29729ab
-    last_write_checksum: sha1:81f5a3d115834487752f6a69ba53f04adabfd0e4
-    pristine_git_object: ef774f5357a6af4b656b375debb2dfaeb21ed319
+    last_write_checksum: sha1:465f99c4b73442a08636f0b73c511bbc30c7f6db
+    pristine_git_object: dd2bb1129cd405b9ceccdd34bab74b5fdf9e18ba
   src/flypix/models/apply_model_on_rasterop.py:
     id: 562aa34240a0
-    last_write_checksum: sha1:75969136ddb137726027c72698b9048803572cd0
-    pristine_git_object: 2c64f18cd4ba20db4739820fa034555c8ef505cf
-  src/flypix/models/applychangedetectioninputbody.py:
-    id: fa313c6eca17
-    last_write_checksum: sha1:1a3a17b0f05836b6f9d971d0931407b2df1ad121
-    pristine_git_object: 40dee5f8b3c12bcd9963d26ce80ef1390d80dc13
-  src/flypix/models/applymodelinputbody.py:
-    id: 845aa610b007
-    last_write_checksum: sha1:7b438aa2f6b0c2782f2bf96ab0964f61fc2d901a
-    pristine_git_object: 252382b7c835eb9fe829ac8ed1e0faa36a4d56ac
+    last_write_checksum: sha1:ab3536698627a65eb2107a67b4ec6030003e4935
+    pristine_git_object: 4a0beff74a2fab2475fa815283db7e68c2707347
+  src/flypix/models/applymodelbody.py:
+    id: 20fec64501a6
+    last_write_checksum: sha1:dce7158e12c00d2b6abc42e7cc01e9ec8f635f70
+    pristine_git_object: 14cc06f84341329a6b0d852fa46a5fd7ba04e1de
   src/flypix/models/applymodelresponse.py:
     id: ab464982c905
-    last_write_checksum: sha1:4e372d53763749405f09b93abb2807d1f28dd27f
-    pristine_git_object: 9b56b8699553207686a79bc1bc558fe4dd4bf6e2
+    last_write_checksum: sha1:6f6a97f99922a6a24cc108a14346c3ba6cee9043
+    pristine_git_object: a7008c35478b6e9a1eeca940a990124a8d81eaa2
   src/flypix/models/artifactresponse.py:
     id: a645b603173f
     last_write_checksum: sha1:fab544bf583893dcf7468b9bd8e25fc0e0dbc1f7
     pristine_git_object: b4cc1af4b705189e42ac9ae5c6071fd984529551
   src/flypix/models/balance.py:
     id: 95e267a967da
-    last_write_checksum: sha1:0981e2c19003569cc43ed2c3a2128274a1c51c11
-    pristine_git_object: 57447f417d36a62c2748f5354f108eb9d8558790
+    last_write_checksum: sha1:ae4f795458ce988439f3591ef1744a2e1a472934
+    pristine_git_object: 1cb88a859080d9f2c4c713490606953db5b6c521
   src/flypix/models/bandnormalization.py:
     id: 8155b7abc218
-    last_write_checksum: sha1:66e2e55bf9301d5f5ce1d9593d346a5dfe1fedea
-    pristine_git_object: 906d7b0e175b10e26bd90b53cfee7a380a39f902
+    last_write_checksum: sha1:85899f2c043edfbcfb6452c034acc4294d030424
+    pristine_git_object: 468169378e6bd6904e49f52e1cff73168e829ff4
+  src/flypix/models/bandoverrideparams.py:
+    id: 243330a6ba84
+    last_write_checksum: sha1:94f085594266a18cf7863ef77410b3ec785dc54a
+    pristine_git_object: d9e4cd00f9cc19c02a0cc7a966dcc358c6012483
   src/flypix/models/bounds3857.py:
     id: c39e39bad1ec
     last_write_checksum: sha1:abb28d2c173487b2b850118e70e5a54469c0cd9c
     pristine_git_object: 719761caf5b9b497808270e1b370f8c4c0db3f6c
+  src/flypix/models/cancel_inferenceop.py:
+    id: 1c842656d325
+    last_write_checksum: sha1:1f88927535284ccb8eca6cb0f4f86d4e875a7218
+    pristine_git_object: b3fe181e94d3e204028c1deae1a9d6ec1eda5ff5
+  src/flypix/models/changedetectionbody.py:
+    id: 9308f23fe7f5
+    last_write_checksum: sha1:26a8a52759fadbb58a7486cca105b93877c4d785
+    pristine_git_object: dc7759f0ca448d8b64b47fac16d82041e488ec23
   src/flypix/models/chatmessageresponse.py:
     id: 05aaf0a4027f
-    last_write_checksum: sha1:d2011aca892ea5b908762724ae1e2cbf0ea02e0e
-    pristine_git_object: 764d6828198c4d713764a2381b95a4e85de667ba
+    last_write_checksum: sha1:7796d90a62e9158a8876363ec0f9d3dce927d3e6
+    pristine_git_object: 9e3a4f3f521a2e5dcbefa6207e529e775e71ec88
   src/flypix/models/classresponse.py:
     id: 576babc0a724
-    last_write_checksum: sha1:a7a52c0ec45d1233423f050b5b010ca6eaa1e453
-    pristine_git_object: 4fd191b953d88aedc7774a6d8ed9d840d3dd0600
+    last_write_checksum: sha1:6276d6de84ff8c762887bd1bc4fc98f7f2dda460
+    pristine_git_object: b82a86bb4b683b1c05a975da2dc2373435170964
   src/flypix/models/cograstersource.py:
     id: 84a9c169f253
     last_write_checksum: sha1:67ac211fa683686b766ee56714ae1c45ea432f59
     pristine_git_object: d4bf8dd8d250b4dc8f7d7c78b6fab1e69a21ef20
+  src/flypix/models/count_datasets_for_projectop.py:
+    id: b8aa18ab3f2d
+    last_write_checksum: sha1:5144c680a4eaa6165fbdb79f08a7ebb4c908e80d
+    pristine_git_object: ad6786d86373fb9745cb7816cad1c25a0035b1b1
+  src/flypix/models/count_frozen_datasets_for_projectop.py:
+    id: c5074f6f58f2
+    last_write_checksum: sha1:185b7f40944ab3a0be951aad11520a025a0daf89
+    pristine_git_object: eadfa14a18f4f0e64a91ac345fab6eb94dccb4ea
+  src/flypix/models/count_inferences_for_projectop.py:
+    id: c53606db8d35
+    last_write_checksum: sha1:f31cb18d1ef7db132fbef89116237945edc997d1
+    pristine_git_object: c309693b137087b3b745f1a3bc01da78ec217fcb
+  src/flypix/models/count_inferences_for_tenantop.py:
+    id: 3d10c1fe01e1
+    last_write_checksum: sha1:493d6b4c980437f470ec2efba849e84eaba8f365
+    pristine_git_object: d68e058f039e995e72be9b40ab24d4110ef67580
+  src/flypix/models/count_models_for_projectop.py:
+    id: 51e0c0deb73a
+    last_write_checksum: sha1:89e5fa5bbc92ed663cbc349bda3305fff88bb4a7
+    pristine_git_object: 639c65251ba396594a58fdb756b8b80ff2eb4506
+  src/flypix/models/count_models_for_tenantop.py:
+    id: 1543cb7ed5e3
+    last_write_checksum: sha1:e19a517b0273ad169e3d5c930510f829acfd03a8
+    pristine_git_object: 6ed51912a9861016349a2053fcae7a7bb4eba9cf
+  src/flypix/models/count_projects_for_tenantop.py:
+    id: dea483771d9f
+    last_write_checksum: sha1:2549617dc87928fbefef6ea2e25596677c0a396d
+    pristine_git_object: 75d35676459352169f13601826c4e0e957a84a4e
+  src/flypix/models/count_rasters_for_projectop.py:
+    id: 63e34ce49bae
+    last_write_checksum: sha1:241040d565e7fe3c6f5a0371d8e49e2df713ca6e
+    pristine_git_object: 2bb0134d623bc935d73d6bb37691ce4f7a073b67
+  src/flypix/models/count_rasters_for_tenantop.py:
+    id: 1c7ec878ef2d
+    last_write_checksum: sha1:63a6efc8db8c4fee2138b7031d765c63bdfb5d43
+    pristine_git_object: c81ad64aff29ba9f311f72af6f2d4f561a829c5a
+  src/flypix/models/count_tenant_transactionsop.py:
+    id: b8d6141da957
+    last_write_checksum: sha1:1c9e85beb9cf175c5c69f66801aa96d3fe89b7e3
+    pristine_git_object: 5e5ed8f0c83a268bf03d0b9087b66bac15e2ed75
+  src/flypix/models/countresponse.py:
+    id: 37adb3c32bc9
+    last_write_checksum: sha1:ae38febdb07036caedc9990c57dcde76a1a51b2d
+    pristine_git_object: 68ebbe19652712b6729417a3d2c6a41b497a30d0
   src/flypix/models/create_annotations_in_vectorop.py:
     id: a63070b71283
     last_write_checksum: sha1:01ceb280eb2f0695620fb890575b8d023535b45d
@@ -996,6 +1705,10 @@ trackedFiles:
     id: 4d117b92b00b
     last_write_checksum: sha1:7749afa82017a13c7b773425fb230139fc350035
     pristine_git_object: 9c0a7917c6a629f43354e7662ac0a28bb32118da
+  src/flypix/models/create_datasetop.py:
+    id: fc8aea4aff6b
+    last_write_checksum: sha1:2b1af88c23775f5328805c4e81fd1a3ff5b39212
+    pristine_git_object: 38c3d5f6fc03e364cc5f7a6eb942996c6289e97e
   src/flypix/models/create_empty_vectorop.py:
     id: ce6d8a7787ca
     last_write_checksum: sha1:883abc43994bf1b0522da6fa9e3a16034783a31e
@@ -1028,18 +1741,22 @@ trackedFiles:
     id: 214182a7c6eb
     last_write_checksum: sha1:7dec90842625a2a1e1b0b72d33d69c16967cec7f
     pristine_git_object: 2d94bc236786f831bb8b267af0e255e4f908e6bc
+  src/flypix/models/createdatasetinputbody.py:
+    id: a657584e638b
+    last_write_checksum: sha1:cd6e1a3ee7b1bab761094363742aff26f30eca48
+    pristine_git_object: f5a469471dba89d952979ec95a6c90a6558dd168
   src/flypix/models/createemptyvectorinputbody.py:
     id: c5de58bad47d
     last_write_checksum: sha1:0524002ef1a73031cf7c801deedf1cc1dc1b4204
     pristine_git_object: 21c41b5d143891efab684f266fbbc592fbdd0e30
   src/flypix/models/createfolderinputbody.py:
     id: 430e031d2235
-    last_write_checksum: sha1:fe60e7243b175d43056410d8aae97b285b6c984a
-    pristine_git_object: 912f4cda4022db62802073c546bee943dce3a04e
+    last_write_checksum: sha1:dd9d4dcc0a29cdce1d005e980425cac45f52ff79
+    pristine_git_object: 49273640ed0fbcc7d797fc554b52d1df8f0dd328
   src/flypix/models/createprojectinputbody.py:
     id: f48e543dcd08
-    last_write_checksum: sha1:80fd16fb2c42e285eb792ba6a5ca33904b83213b
-    pristine_git_object: 99a789d8fb69502ec4353d78584470101532d888
+    last_write_checksum: sha1:f3ac232181d6c494b7a1d1960035314ebfce432d
+    pristine_git_object: 14e7cecf395923a28098a585c470eaab609f50ee
   src/flypix/models/createregionsinrasterinputbody.py:
     id: 2a81b019f5e2
     last_write_checksum: sha1:f14a3e3381a1c46349c87e4dec1b8566735a3ff2
@@ -1068,10 +1785,38 @@ trackedFiles:
     id: eaaf62fd0de1
     last_write_checksum: sha1:e255cb7aaff440f9226030b44c99ccea822f6559
     pristine_git_object: ba77073538582cb0f275254b89145d38be44152a
+  src/flypix/models/datasetraster.py:
+    id: 2a31230cc9e4
+    last_write_checksum: sha1:ffd2a5d86fe19ffe8d8e13680594ae13c6bdbb92
+    pristine_git_object: 5c5a7c5a637b0cfefa774428ed118472fc88d6f4
+  src/flypix/models/datasetrasterinput.py:
+    id: 228914855f57
+    last_write_checksum: sha1:1bd79a53b6e456af24606642204be88378be198f
+    pristine_git_object: 52e065f0029dd459a3947f96866b27b45dde3187
+  src/flypix/models/datasetresponse.py:
+    id: 3d41cb1b93f8
+    last_write_checksum: sha1:649e73a6cf96634ab79c58af86d4575d6ef7b30f
+    pristine_git_object: 983abc8ab7c97b974b66a6a728a24f53ec7b42ed
+  src/flypix/models/delete_annotations_in_vectorop.py:
+    id: 1a73876476ec
+    last_write_checksum: sha1:493c0c950566e8ed919abc708fa9cf1b4b221a63
+    pristine_git_object: 4c093208199631e3f196f53a0cfa1eafb94a01dd
+  src/flypix/models/delete_class_in_projectop.py:
+    id: 810899b8faa5
+    last_write_checksum: sha1:d3e437fdfcc2510cb8ab22e94bbfbc2bfa0a0347
+    pristine_git_object: 6e493edd44e3a6d01fa0f4015aa1665150c245de
+  src/flypix/models/delete_datasetop.py:
+    id: cdec00c01c9a
+    last_write_checksum: sha1:23f122fddedabd50f16f159b737daed5bfb75c6d
+    pristine_git_object: 99f72f0e8a6fe13921f7246de88850735128b840
   src/flypix/models/delete_folderop.py:
     id: 45654becdc43
     last_write_checksum: sha1:0cdd3a8e42774802c025389eda93b71f09fa97c5
     pristine_git_object: 342476cfb66e18571cbf5d94b718fb5a4684d31f
+  src/flypix/models/delete_frozen_datasetop.py:
+    id: f9484f3d3bdb
+    last_write_checksum: sha1:bec6edfae0019339934b77cfe9ab291483e8d932
+    pristine_git_object: da0525fa091c1edb0514e52ce38b83b5fec3b2c0
   src/flypix/models/delete_modelop.py:
     id: 409bc2917b9d
     last_write_checksum: sha1:ba5dd1825f88d207c12c8d3cce9203a879adc7e1
@@ -1092,6 +1837,10 @@ trackedFiles:
     id: d76f38b48b5c
     last_write_checksum: sha1:94a5c25547585f04d37b6fa30547adf295b4b3e6
     pristine_git_object: 17f887152ea016484c473cf5e745914e5734fcfe
+  src/flypix/models/deleteannotationsinputbody.py:
+    id: f6646bb45b7a
+    last_write_checksum: sha1:57a2207f29cf92d82e0c49a0af95ce0caa0cd2c9
+    pristine_git_object: 6abd5e1704a9e0136c0f0f686d21d2db46fcc0f0
   src/flypix/models/entitydeletionresponse.py:
     id: ef8842223306
     last_write_checksum: sha1:42b9422e5da3b0531488507c3ce955ecda0db3f1
@@ -1108,38 +1857,66 @@ trackedFiles:
     id: 433368d635e2
     last_write_checksum: sha1:d4e659706c5f34ddcb0bccb7bf853d65cfe73658
     pristine_git_object: 0ec7bb35cf7508c7ebc9810666eeba026d6d173d
+  src/flypix/models/estimate_change_detectionop.py:
+    id: 03e575757343
+    last_write_checksum: sha1:bbc5a342cc6c0f2a05de4326771b3fa02f9db4bc
+    pristine_git_object: a513b29857e4262c0f2b8667c624026a82cec426
   src/flypix/models/estimate_model_application_on_fileop.py:
     id: 9be8cafb8c35
-    last_write_checksum: sha1:cfd974c5d84aed1608196722e015ea2eb6aa8b10
-    pristine_git_object: 441697b6f0172f398cefecd9c260bd8867a8cc8c
-  src/flypix/models/estimatemodelapplicationinputbody.py:
-    id: 5548ff2d2a00
-    last_write_checksum: sha1:340ac7d970fbb3189e784effca7444b73fe46939
-    pristine_git_object: 5bab387405fbcf3ef18055dfc9376b03fe6296f7
+    last_write_checksum: sha1:3a50e4dc534e6fbcfcde4dd4edf250b8297de4cf
+    pristine_git_object: c9ff8137b80de32db2b4db136305f536decfdce8
   src/flypix/models/estimatemodelresponse.py:
     id: 2ace508d8cb3
-    last_write_checksum: sha1:4a2924e3e8bbe3d3f6bfafe75e5167113ed1c83f
-    pristine_git_object: 1862ab3270d0c9f0637a5fc20a8a239904e75742
+    last_write_checksum: sha1:8e8b22da3f742b46d32feb3bcc4b2f2e98135dc9
+    pristine_git_object: a7897790c29b8e0306e8d96bf3485330a57473d1
+  src/flypix/models/estimatemodifier.py:
+    id: 0da97492233b
+    last_write_checksum: sha1:a9d20f109e870f3c9977c9c0ad72fdb55645840e
+    pristine_git_object: 21f82140d22ad36d49e4bf8e40bbae9c751330eb
+  src/flypix/models/expandedfiles.py:
+    id: 44a370d28f8d
+    last_write_checksum: sha1:ba59bf64a9825e15c5b7d0b58ae53ff21ccd213d
+    pristine_git_object: 55e59cb846cfc5bec3fd95a27f9d6a120c8a3822
   src/flypix/models/filelinkresponse.py:
     id: b93a0ded4c59
     last_write_checksum: sha1:ce0a85fa6a8612fa97d19c09f731ed11d7396937
     pristine_git_object: 67e7b4cec12d4261b5a39ed4dd9b96d98d15dea3
+  src/flypix/models/fileresponse.py:
+    id: 6ea3a3ecfb09
+    last_write_checksum: sha1:2f7f1bb9b9f8c4af3a88613b2d60fb69193d6dd6
+    pristine_git_object: d128578ce3cc60abcd5f9d02ac3db114c5460e51
   src/flypix/models/files_upload_from_urlop.py:
     id: 84a9979b023b
-    last_write_checksum: sha1:753acab5083ea991ce7f9339d549230234876d70
-    pristine_git_object: 61473a67aca01551f54dfa588c4ab0fb8830a807
+    last_write_checksum: sha1:ee852a9b3cdc84c798ac4657a2b6ac871f8a34a1
+    pristine_git_object: 5ef77c88f180bd649eafa2b6a4c56dcd378a4994
   src/flypix/models/files_upload_v2op.py:
     id: a652488eff02
-    last_write_checksum: sha1:0db2e5a48f41f459b1ef4a38dcc7ffe9b529cbc2
-    pristine_git_object: 129a5f0d52e28adfa21bc876ef3a68208a8744dd
+    last_write_checksum: sha1:66b2ad879e2fb1e9ce5e12e1f9b5e53e0aa1c771
+    pristine_git_object: be35ded54def2b04286990571c8f31138a7bca09
   src/flypix/models/folderresponse.py:
     id: 2426eba205f3
-    last_write_checksum: sha1:2095c8f287669d4d0d3ac487943b2c25d67dfd51
-    pristine_git_object: d8d61492dd239bf8f0fc56b2adc97d50fa63593f
+    last_write_checksum: sha1:69aae7cf03e9aefd437dc0132015bef5490316e9
+    pristine_git_object: 556523a47b977c6de9ee94e264ccf44b4c7546fa
+  src/flypix/models/freeze_datasetop.py:
+    id: d4784df655fc
+    last_write_checksum: sha1:2c8fb9f928e5cbf3c0d0f89faab9d097f58c6e32
+    pristine_git_object: 08d72c3472ec59d97fbc81eedcddc11f1b9f65dd
+  src/flypix/models/freezedatasetinputbody.py:
+    id: 84f2d517b7b5
+    last_write_checksum: sha1:812df78b99e0feda1da6d66d9c8a7cf5661d9171
+    pristine_git_object: 2743a9226abadf546d1118759818762bef49a20a
+  src/flypix/models/frozendatasetresponse.py:
+    id: a917e7370840
+    last_write_checksum: sha1:59e900505f19028b9c0dd94e051980e08742e620
+    pristine_git_object: 0f29c22d489d3bea2bbbbc4f53c28dcc9974c66a
   src/flypix/models/get_annotation_previewop.py:
     id: a0f0a94dd850
     last_write_checksum: sha1:778213a48fe718410e061f34eddc3f92bd2117a8
     pristine_git_object: 75c18761f5f0216da1de15692de06e0c8a341646
+  src/flypix/models/get_annotations_by_idsop.py:
+    id: 9d0bac7b28fd
+    last_write_checksum: sha1:f0034442823b8d0b65747d0b79358f6f2404f660
+    pristine_git_object: bbb545d431fbdfd138773e5a6375941cc9d23331
   src/flypix/models/get_classes_for_projectop.py:
     id: 7d8ed1365288
     last_write_checksum: sha1:c5f6cdddcbace1edc315a8e279bea0e0ed70a470
@@ -1156,10 +1933,22 @@ trackedFiles:
     id: a1eb266aa188
     last_write_checksum: sha1:ddf83e75138d92a4c599ba1ff925b28d129fe040
     pristine_git_object: 6864e35ffd7cd36d94ee8a55397623477a767128
+  src/flypix/models/get_custom_flow_runs_for_tenant_by_tenant_idop.py:
+    id: f8b88aac615b
+    last_write_checksum: sha1:7ac78c6cbeccccdd666141638bdaa215c4d9f49b
+    pristine_git_object: e69e00d7bd5ad24ddf13e62969b41a5f383bef54
   src/flypix/models/get_custom_flow_runs_for_tenantop.py:
     id: 0bacca46dbb2
-    last_write_checksum: sha1:c606062936df46b66dc6a5ea45895a8b95283d54
-    pristine_git_object: 1b960e31a82fc8f805f48024dc6c18b15212f849
+    last_write_checksum: sha1:57afef19e0d7999cfd7ddeceaed6200e40c550d7
+    pristine_git_object: 65cb3f00ec55c38d975a92facaeff1346648999e
+  src/flypix/models/get_datasetop.py:
+    id: 6b3f552b04b6
+    last_write_checksum: sha1:525cfabf2731ed07cdd2613962d092ac533418c1
+    pristine_git_object: d550a605dcfe5cbd79464dd80184e5d53aa042dd
+  src/flypix/models/get_datasets_for_projectop.py:
+    id: cdb6ca647a76
+    last_write_checksum: sha1:95c9e466b46b0f098da020e4248aab4777c18430
+    pristine_git_object: c2d3cc401db8fb8ae6d158b0f1df5574ac31795d
   src/flypix/models/get_file_download_linkop.py:
     id: a2afa3a2273b
     last_write_checksum: sha1:5452e8ac3f1d8fb588557b6ad8981b515cd0589f
@@ -1176,10 +1965,26 @@ trackedFiles:
     id: 660b79238f40
     last_write_checksum: sha1:de3a902b16a1ac9373104332e438b235ea2ee303
     pristine_git_object: 8b20c0cd10d14ddd9cefd6a973c6dea500d0c442
+  src/flypix/models/get_frozen_datasetop.py:
+    id: 3beaf5080a43
+    last_write_checksum: sha1:4bd369a6dc5a2006523dbb33f8f3e187b622634c
+    pristine_git_object: a8dcec23ff3b359fc7c8cde8ae1b410d3d26217f
+  src/flypix/models/get_frozen_datasets_for_projectop.py:
+    id: 60adabb36611
+    last_write_checksum: sha1:2d4593561fc48a3b2f9727bb6f4dc9a49e801013
+    pristine_git_object: 89beef815110804d3cd2bf913e80c32691fce423
+  src/flypix/models/get_inference_progressop.py:
+    id: a8c3a98a3063
+    last_write_checksum: sha1:5ede4a2e5e4b351382098355785b439e210802b3
+    pristine_git_object: aa732933090dc0f54263861bffec3139e03c48f9
   src/flypix/models/get_inference_statusop.py:
     id: bed36f5be319
-    last_write_checksum: sha1:9e07f9e0141c64866fe0eaeaba9034c6b40ddf04
-    pristine_git_object: eed8bde579a7de871ae3ad678e9bfcb35d830fce
+    last_write_checksum: sha1:e6e627a505045aa197c30faa19d12f76a3e43b54
+    pristine_git_object: b0dd2b7ca20a4f718c0c0f25c28db4b0d1966cb7
+  src/flypix/models/get_inferenceop.py:
+    id: d80acbf3564d
+    last_write_checksum: sha1:6fb30358d4b44ce6f383308e892724e5abbdc044
+    pristine_git_object: e77cdd74be7b7062ce6102b68ef2f7516c0a4699
   src/flypix/models/get_inferences_by_idsop.py:
     id: ae3a989905e1
     last_write_checksum: sha1:11ac9e8dd80da9a5047ec6bbd74d001a2dc4e22c
@@ -1192,10 +1997,22 @@ trackedFiles:
     id: 6792fd119059
     last_write_checksum: sha1:9a0cffa824019ae1ffcd6faea9339b8392f5ee11
     pristine_git_object: 627d88919a81f3155e061cf1641099f207ccb1fc
+  src/flypix/models/get_inferences_for_tenant_by_tenant_idop.py:
+    id: 11e2513aee35
+    last_write_checksum: sha1:d2dda1c0cd6de8b0c5d70c9fbe8e9e443a2db148
+    pristine_git_object: 5ed1cbdc59fc10df383288fbb763fb4a3ee3c64e
   src/flypix/models/get_inferences_for_tenantop.py:
     id: 336d832a3f4f
-    last_write_checksum: sha1:6714e8ae390ec213aeeaf5ddc43460c4f59fe732
-    pristine_git_object: 756cee8e51e7a3347105cbfd8a32c7f1e4474529
+    last_write_checksum: sha1:18133863d519deff96f525872314b8de5cd13e6e
+    pristine_git_object: 50956fff1e77a05b2e80f442ffe0b8b911c32b73
+  src/flypix/models/get_model_classesop.py:
+    id: 77b7f46b43e7
+    last_write_checksum: sha1:f884e3efb3bdca652fab7123e52b04e84a80f90d
+    pristine_git_object: 227b35cc977042a276c7976f37ad73b680b978ee
+  src/flypix/models/get_modelop.py:
+    id: 9759fd2ede01
+    last_write_checksum: sha1:02a22d39c4bd9b997b2561c1f9ef07c685c311db
+    pristine_git_object: 5de31a6369172dd96a028162776d73cd6c82c66f
   src/flypix/models/get_models_by_idsop.py:
     id: 7db54fc98156
     last_write_checksum: sha1:e42a9d828bc762b95992bb03a41e7801c9489b53
@@ -1204,10 +2021,14 @@ trackedFiles:
     id: bfbba9d8da58
     last_write_checksum: sha1:6ff7100d762101c84755cb471324f6b88ccbb2f2
     pristine_git_object: b8da7dbd94d79f4f6b33558d45c7db24e45edc35
+  src/flypix/models/get_models_for_tenant_by_tenant_idop.py:
+    id: 4deb70575113
+    last_write_checksum: sha1:432614006ba09faba4bc5faf74b345c37b2f0859
+    pristine_git_object: 2ae971d6b66bda76aae454ef49bceb2c645ed3cd
   src/flypix/models/get_models_for_tenantop.py:
     id: 875bb549b263
-    last_write_checksum: sha1:19ceab612692c14a2f4de298857ed434c9372492
-    pristine_git_object: b71f051578974186e238e194516b5afd0b438594
+    last_write_checksum: sha1:9174a0a1a063d7c8f7545bda30c840943e0a178e
+    pristine_git_object: 83fb41820355ae50d1b580526f36bca634c46f1c
   src/flypix/models/get_official_modelsop.py:
     id: a595d0a62c45
     last_write_checksum: sha1:b8c9be28b32add0fcb1f8ba1b970f802d493a88b
@@ -1216,10 +2037,18 @@ trackedFiles:
     id: 6527bb9a8782
     last_write_checksum: sha1:2c3338778f6d8f349c0e1e01141872fbdabbb657
     pristine_git_object: 430c2897359dbbe4753025166e30de2afe2db4a9
+  src/flypix/models/get_projects_for_tenant_by_tenant_idop.py:
+    id: 209274c2ffde
+    last_write_checksum: sha1:c89d534e90fe1436395794815518bb414b91944c
+    pristine_git_object: e6a3b8972b264e0556d91196b25974147856d985
   src/flypix/models/get_projects_for_tenantop.py:
     id: 02051b079b07
-    last_write_checksum: sha1:518c013910830fa85869bfc0b73be1e79143fed0
-    pristine_git_object: 4ecd6371a8267379ecc0e5ff9b41fd56d751e95c
+    last_write_checksum: sha1:47cd6c184dd8ef0616b4e3d8a6b80da6ced77756
+    pristine_git_object: 5ac11f42a75294dc3fe88c0b9354182984e451ea
+  src/flypix/models/get_raster_progressop.py:
+    id: faae89e838b9
+    last_write_checksum: sha1:76ad53bf611f7c9c87b80bbc02e1a90e3a6bb6a0
+    pristine_git_object: 1beefecbb81143e91f11695c2ece26d1f584f512
   src/flypix/models/get_rasterop.py:
     id: 6eab685cff87
     last_write_checksum: sha1:5bd4690cce919932de5d2f76a91ee23cf78651af
@@ -1230,12 +2059,16 @@ trackedFiles:
     pristine_git_object: 6d9c35f255920f5195c463ed42b7f7f4743dc840
   src/flypix/models/get_rasters_for_projectop.py:
     id: e1ec6f30182e
-    last_write_checksum: sha1:341abfbf53e87e24f6390e49a18f152989f66bf0
-    pristine_git_object: 624b12461c8d18fb4707a475fc25ca159d4cc14e
+    last_write_checksum: sha1:5872b22ae693a01f69ad82535c6e466aa280d901
+    pristine_git_object: c21517028ce0b0035693c452a79ed8f851309bee
+  src/flypix/models/get_rasters_for_tenant_by_tenant_idop.py:
+    id: 29980d5a5d7f
+    last_write_checksum: sha1:f40b53cd77a542ea1802cf986fb86c22f78b4c41
+    pristine_git_object: f01ed2f63f6946223fe343667310d03ed8ed8e5d
   src/flypix/models/get_rasters_for_tenantop.py:
     id: 72fbf324c75b
-    last_write_checksum: sha1:b29e591e7cff19a3c67b5dde0cf5cbb5192d0883
-    pristine_git_object: 629a0bd6d10fded758b2e9cb6de3feef816c0736
+    last_write_checksum: sha1:d4b6021c249eb09fad41d3f7f1d264b413eb04ee
+    pristine_git_object: d70d908879a3dfb1b8bd41e63e05f8b0892cb53f
   src/flypix/models/get_regions_by_idsop.py:
     id: 5f115ad890ad
     last_write_checksum: sha1:0a756d5dd7916a8921aa9753d35bab332af0e1c3
@@ -1248,18 +2081,38 @@ trackedFiles:
     id: fc2d0f3fa8fe
     last_write_checksum: sha1:0afbf36c6f00b6ba0806dfcd57d08e23e283893a
     pristine_git_object: 50c25d2ca90414a70168cce5bfad9558d108485e
+  src/flypix/models/get_sessionop.py:
+    id: 7545b30e9ba7
+    last_write_checksum: sha1:463e0727a0775739e20c0c7a15620643b040d2d7
+    pristine_git_object: 6956155942f81e57d5d7ee0f1f71f993bdc82510
+  src/flypix/models/get_sessions_for_projectop.py:
+    id: debaad2e64ce
+    last_write_checksum: sha1:e1da8154d0d048fa63bf3ccc8950d85320aa0082
+    pristine_git_object: 2a16feefe222a4624f4d50eb61843d17a2cdcdc5
+  src/flypix/models/get_storage_usage_by_tenant_idop.py:
+    id: 08c3e7328cf6
+    last_write_checksum: sha1:36bc3ccc7173194924232c39e8e42661aa621a2e
+    pristine_git_object: 4c2d4e8e9bd9502cc94e4db0d60e1f7b88c44ae5
   src/flypix/models/get_storage_usageop.py:
     id: 40303c35f801
-    last_write_checksum: sha1:00be006238b0dd96f507bcbfad497af10cc4a8f9
-    pristine_git_object: 719003ebef8f81196c801ea8c8b2d526145c5ff0
+    last_write_checksum: sha1:24556af5e1d0b8f765ff214b004e9e8fa43f0ba8
+    pristine_git_object: 50edb185461358c7b35ecb3b5e256f6d0f0dd339
+  src/flypix/models/get_tenant_balance_by_tenant_idop.py:
+    id: 7f481feb8200
+    last_write_checksum: sha1:3331556a28172ed5c4f19c32ccb1690a80bb2cd5
+    pristine_git_object: 8c883550d66b57d45fb8de6b257b2cd5065acf86
   src/flypix/models/get_tenant_balanceop.py:
     id: 169f898da347
-    last_write_checksum: sha1:e6cc80b4f5ea340e8e58bf1087a076f832809476
-    pristine_git_object: f98d3ea205cc5b76cc3e88d2ddc4f019e7ebdab7
+    last_write_checksum: sha1:4b78ea77f68b9d1762aef7c41e0fbe59b2947248
+    pristine_git_object: 2ea352ab177d43aa05dc213740e846c10ed0fc8e
+  src/flypix/models/get_tenant_transactions_by_tenant_idop.py:
+    id: 98f87f5c335d
+    last_write_checksum: sha1:94ad6de92f81f5e78a0d129d5659983c4373f3bd
+    pristine_git_object: 3e845d432b8d46e2f7f3a2efad19c9b221d2dca8
   src/flypix/models/get_tenant_transactionsop.py:
     id: 7d60f16973d4
-    last_write_checksum: sha1:86c3e6951f8b142866f303b54672d731b2b31965
-    pristine_git_object: 08e8eed0427414d759489b5f595d9c1d8f10d377
+    last_write_checksum: sha1:1aacbc6473d1102d76a144cc52e4783151302962
+    pristine_git_object: e97a11d35e1bf71b822a0910cda853f439eb6167
   src/flypix/models/get_tenants_for_userop.py:
     id: 78684256c3dc
     last_write_checksum: sha1:1f90522e52aca74de212f2124aae2aba252c61c0
@@ -1288,10 +2141,14 @@ trackedFiles:
     id: b64f4c63b51f
     last_write_checksum: sha1:90652a49f868b89e3f283f5893ced7bebac1fc80
     pristine_git_object: 82fad33ae6144c8209b872d45b9a55234d5d8132
+  src/flypix/models/inferenceparams.py:
+    id: 221bbe3bd0c2
+    last_write_checksum: sha1:953ed94950f8f673fe14ed90a52d9b2268dab1ab
+    pristine_git_object: 61267b86531a6219a1eb470453f8339c62f80a89
   src/flypix/models/inferenceresponse.py:
     id: 430c09d1dca6
-    last_write_checksum: sha1:fcd46b925ed8b5fdbcb7baf6b4a9fab7d8079953
-    pristine_git_object: bc2fdefe99cd37cbc5849f0d467029a786f8af1e
+    last_write_checksum: sha1:f4a8a1d0ac130158f575f7267fb8b9571942f115
+    pristine_git_object: 556b4ec0a4745cc606ebf312a67566dd70850385
   src/flypix/models/login_with_passwordop.py:
     id: 31b111bce78c
     last_write_checksum: sha1:3cedb3e763d9cdbd76b0940582820d0444cbb0f1
@@ -1312,26 +2169,42 @@ trackedFiles:
     id: c559da93f316
     last_write_checksum: sha1:a2eddc48957ddfa0b538965ab8cf5aa003201752
     pristine_git_object: f4af9360bc9ec8446675f14f7e76dfd458301e3a
+  src/flypix/models/modelclassesresponse.py:
+    id: 5a8081c18943
+    last_write_checksum: sha1:892a7e8e2d3c29e081ac20b89a1ebcd671aef542
+    pristine_git_object: 6d4f6cf1bb038c269a0bd98956bd252e0446b369
   src/flypix/models/officialmodelresponse.py:
     id: d44a73d7b704
-    last_write_checksum: sha1:481cd378684c78d8044e3607b633b945470ee3ca
-    pristine_git_object: 5fe75f98fddea98c6f11a5afab94201bda9857b8
+    last_write_checksum: sha1:bc61796387c458b772d5dfadcde9554303757817
+    pristine_git_object: fd102aea5198d85313b5d180b7912e6063b82060
+  src/flypix/models/orionparams.py:
+    id: 993be49a6f27
+    last_write_checksum: sha1:e79e2d2af26bcdff7e41be70c8ce216e50d83c05
+    pristine_git_object: c27e8c711e02cc5a5b2b6bd62449e8baf1a46495
   src/flypix/models/osmrastersource.py:
     id: cb68ea492955
     last_write_checksum: sha1:5f9811f12e325e5a7d9831ebb32ae7b92433cdad
     pristine_git_object: c3e6a0a88ad8eecbbaa104ea3acf56f5823e00dd
+  src/flypix/models/pendingapproval.py:
+    id: 28543bcaf907
+    last_write_checksum: sha1:3cd6dfc5544db3cea83d8b1e3a799085668d5871
+    pristine_git_object: 63f56540a49165f72230a10263dd56c8dba73689
   src/flypix/models/privatemodelresponse.py:
     id: 804fb164c074
-    last_write_checksum: sha1:ec164a56f13dba3606abd6d8f3ff9c739bdfe823
-    pristine_git_object: 142d61d1ec593f145ee0fbdb4a129504ff9649fa
+    last_write_checksum: sha1:a2c3a96dd8e45b82389c428820e5ccd67e4ffb18
+    pristine_git_object: 74b28b5bbae8d348314591d85424d74b603ed3f5
   src/flypix/models/projectresponse.py:
     id: 49cdc7bafc54
     last_write_checksum: sha1:b1105d6bb8e62ad79c29575b9e3c3b7198bd0f01
     pristine_git_object: edfb0211df0a8351d5ba51a298d8eddd6c0841cc
+  src/flypix/models/rasterestimate.py:
+    id: c2d848f2500d
+    last_write_checksum: sha1:fdd5c3f9532ad4ffcbc3f69a427e0612feb2de17
+    pristine_git_object: 77762ae20baf0852925ac9f8ac309fd417b8ca63
   src/flypix/models/rasterresponse.py:
     id: ed1ae19fca13
-    last_write_checksum: sha1:a2353ce8337cc5c461d6997c4524670bd1f71429
-    pristine_git_object: 04ccc83f70ba5fb062e3cc3cd4654f505a0c07e0
+    last_write_checksum: sha1:804ba89ab8d6bd976796a4a82c4ba4415979209f
+    pristine_git_object: 0c19d3aac20e9f7f2f80d6c34f8fdbbbfe7fe038
   src/flypix/models/rastertreenode.py:
     id: 55f4283a3e6a
     last_write_checksum: sha1:5482613131c217f4d18580b0af8b04aa4406cb29
@@ -1344,6 +2217,14 @@ trackedFiles:
     id: 04b85a619daa
     last_write_checksum: sha1:176f0cbf90f7bcd6813a50158675ca2153ec3f1e
     pristine_git_object: 93efb4a88d206ae9f4e35942e3372a1c5f37f49c
+  src/flypix/models/regionestimate.py:
+    id: 26bb1846da36
+    last_write_checksum: sha1:9a217fdd83a248ee1ac1de8c68724999c2b5e73b
+    pristine_git_object: c2414c8f4459c74c17a5eb380e774e41e9761be2
+  src/flypix/models/regioninferencebehaviorinput.py:
+    id: 80b99d0c4bfd
+    last_write_checksum: sha1:194d4595be809b07c162669c4accbe8865303fe6
+    pristine_git_object: a733e1051f9cbf8e8bc9bc6f8b13bd2991637e3e
   src/flypix/models/regionmetadata.py:
     id: 963e46db2637
     last_write_checksum: sha1:ee372deaea169956f79ce48922356cbf731ff956
@@ -1352,6 +2233,10 @@ trackedFiles:
     id: 3c7462ab1389
     last_write_checksum: sha1:e91bce171dcaa6adf2e253c79d6884cda7a3aa32
     pristine_git_object: 029bb6192510b23d5ffc229984c94e8778b360cc
+  src/flypix/models/regionmetadataupdateinput.py:
+    id: b1b420f1da59
+    last_write_checksum: sha1:95d76ef78dc53f5276f882251a8e47b77a4464b5
+    pristine_git_object: 97e881e2bff6ebaece50ea72fac53728f3cd4f7c
   src/flypix/models/regionpayloadinput.py:
     id: ec6c3cb0962a
     last_write_checksum: sha1:f5a07f8b62e1781bf529e301c8ea528bfcd42aa4
@@ -1360,6 +2245,46 @@ trackedFiles:
     id: 04ba98a7b9d3
     last_write_checksum: sha1:636e4c290bcb6d4664d05f533cf4e3fea0cc236e
     pristine_git_object: e3af13bd92932590bb45d61c62c1bf73044e2be7
+  src/flypix/models/regiontrainingbehaviorinput.py:
+    id: f99d3decbf45
+    last_write_checksum: sha1:150b1ad3d6cb2950bf3e0b0348d3c6334f1ee236
+    pristine_git_object: f4f3882580ecdfb23ed3aa11b4a241ecebb1336f
+  src/flypix/models/remove_dataset_rasterop.py:
+    id: 5d1468995111
+    last_write_checksum: sha1:192f85b9ac12fe8d905cafea33f52ecf693d9105
+    pristine_git_object: 2cd03b62ad7e376f464517619399236022f08b84
+  src/flypix/models/rename_folderop.py:
+    id: 666bad5937cb
+    last_write_checksum: sha1:e714b68b755ae0b2300cdb50a45bed2f92b4791d
+    pristine_git_object: f7744caef80b96e802abde33dc026debf9f45749
+  src/flypix/models/rename_projectop.py:
+    id: 5800b53e2164
+    last_write_checksum: sha1:9acdc248d9bda6009374aaaa986ae8a4c02daf59
+    pristine_git_object: 65f545efc455733dbe1053509966af36e17864e2
+  src/flypix/models/rename_vectorop.py:
+    id: 1e194d5fcbbe
+    last_write_checksum: sha1:dfa859a92ac53fd83667bd267d2708fc6a97ca5f
+    pristine_git_object: 5e78c72852a2bddca9ab2fdce9afbdddd7779d79
+  src/flypix/models/renamefolderinputbody.py:
+    id: c044fc48415d
+    last_write_checksum: sha1:21b000e411160f3c596390f7a33d96942b275768
+    pristine_git_object: 5a5fdcc6ea29dcc4252d7a99c35f5d1b6345e889
+  src/flypix/models/renameprojectinputbody.py:
+    id: 7e973d0d4a80
+    last_write_checksum: sha1:6c56a9de765f64a431897295ee06ed1bf14bbc21
+    pristine_git_object: 1aea7a18a5acbba0e14f5df71c2a4f6bf0ee0c87
+  src/flypix/models/renamevectorinputbody.py:
+    id: 74f00e917c2e
+    last_write_checksum: sha1:5691adf10fce7f4969915ab41a925a8b5e52b0f5
+    pristine_git_object: 94cbfcc5b1cef2032d52ede435de58a01ffa335d
+  src/flypix/models/resume_messageop.py:
+    id: 4768beb7799d
+    last_write_checksum: sha1:32db3670746f7722da75ddf1ffdd262e29ab703f
+    pristine_git_object: e68beb9acee1ab9eac780aa4de4d2325b54f479a
+  src/flypix/models/resumemessageinputbody.py:
+    id: "433329198603"
+    last_write_checksum: sha1:5482beaddec25a0679138e61aa41913071d966f8
+    pristine_git_object: c3ce849c16a77672233386a98f9d5c9425129b1e
   src/flypix/models/run_custom_flowop.py:
     id: 4ec173213a03
     last_write_checksum: sha1:8eb129e34f1c0dcdcf4cc30fac7065d6fd8aed4b
@@ -1378,8 +2303,28 @@ trackedFiles:
     pristine_git_object: e04a64c41bd9627de26f184b8e14e2422201e29c
   src/flypix/models/sendmessageinputbody.py:
     id: 3576c3b153a8
-    last_write_checksum: sha1:b0c77752757a5d78a40bfecfc597a5a7c18fd63e
-    pristine_git_object: 656987aae8087889657f1975539f49662e6882c1
+    last_write_checksum: sha1:d22bf68ed011d2fb0d88390dad75f06ac6a3c3f3
+    pristine_git_object: ea61ab83d63f14da90c79b00ad29d6a62fefe5b4
+  src/flypix/models/sessioncontext.py:
+    id: 1474a7024582
+    last_write_checksum: sha1:fae114e4aa58665cecbc82aac1ef72b69c3b5cdb
+    pristine_git_object: 3877a46ca072fc3998cc9a5d7168c06b1d966d14
+  src/flypix/models/sessionmessage.py:
+    id: 1da881d0c573
+    last_write_checksum: sha1:74d8ee52c870a0edba4b89252cc313030bee5e68
+    pristine_git_object: 379c0faad2b72391b458e9c161b5e7f6eb6ca120
+  src/flypix/models/sessionresponse.py:
+    id: 34cd460edbbc
+    last_write_checksum: sha1:9de12043d6134e64fca0fd98de0ece097aba27d6
+    pristine_git_object: ec5db73c67d91a48e259f0c8a30b101db5426ec8
+  src/flypix/models/smartsegparams.py:
+    id: c3db785e1f54
+    last_write_checksum: sha1:dfe4ef96a6b23cf5a0749e5ed2b0d9d68061e981
+    pristine_git_object: b75878e668aead4eeef55228c6e0d8e4f8e268c6
+  src/flypix/models/taskprogress.py:
+    id: 8a246c4ea638
+    last_write_checksum: sha1:38a2ad4daae7958bd3365c9afbc3707d9de8330a
+    pristine_git_object: 8aa0cf78aaadc08ef332641b553528e19163e425
   src/flypix/models/tenantresponse.py:
     id: 96f6502c3e99
     last_write_checksum: sha1:7ae2f516c3371db0947d949ca69a99e50f41c76f
@@ -1388,6 +2333,66 @@ trackedFiles:
     id: fc79fe925caa
     last_write_checksum: sha1:de81f1e2f18f4f2dcf247ef9498294ec36cf9b8e
     pristine_git_object: c89448a5d75fcb33185915a5c9842fc095d86ce2
+  src/flypix/models/update_annotations_classop.py:
+    id: 69a3a3497bd2
+    last_write_checksum: sha1:06f0cfc7a5218bc7277eb6dd4f108a6ee3da7b6f
+    pristine_git_object: dbcc43b7144f3e18b3ae7ba10751ecfd5cb33e49
+  src/flypix/models/update_annotations_propertiesop.py:
+    id: 6f3e3459b79f
+    last_write_checksum: sha1:82387ab875c59debbd29cb8eb74aeeeab430b178
+    pristine_git_object: db5fc5000da921b59915713f70667ab88a6bb48f
+  src/flypix/models/update_class_in_projectop.py:
+    id: 512eea85fa7f
+    last_write_checksum: sha1:e36168304fce09f562d6a05df32f72193219b9d5
+    pristine_git_object: bddd3cf8ecadfe0966a3bfbdb4994101ac177c77
+  src/flypix/models/update_dataset_rasterop.py:
+    id: 9e2730dad46a
+    last_write_checksum: sha1:52e4d893461dd816d93d6acf872d55386a76a928
+    pristine_git_object: 159baea23da94cb51070bcc8d9d669db3438728c
+  src/flypix/models/update_datasetop.py:
+    id: 1f4e3c96246a
+    last_write_checksum: sha1:1c1dc3911c7d652caf01ffc2ea52f58aef6b5b64
+    pristine_git_object: f81ca1b9a234e706a557f11c2a373126f3234002
+  src/flypix/models/update_rasterop.py:
+    id: c038dba733d1
+    last_write_checksum: sha1:a504af9219b4945921fe09029d93134f1f318d57
+    pristine_git_object: 085a9064855895b98333983a48baa27b5e375394
+  src/flypix/models/update_regions_inference_behaviorop.py:
+    id: 4b4a4ae4c1da
+    last_write_checksum: sha1:019c89ea1e3d45cd9b4c760312bca4d67f2c435d
+    pristine_git_object: 29b02910b875bbd67e24379b1e35e82f6f180a30
+  src/flypix/models/update_regions_metadataop.py:
+    id: 9c982b118b54
+    last_write_checksum: sha1:2ec53182ea5780ffa4b543dd37d0e66ade8132ea
+    pristine_git_object: b6bea83346f38a60bc9f9d9d4dd9261bee888157
+  src/flypix/models/update_regions_training_behaviorop.py:
+    id: b51e64593b3e
+    last_write_checksum: sha1:d44e2c039e2565b7973f042de1e4e8a585a9f662
+    pristine_git_object: d1604e182eb044f0e523c30da76c746fb6bdb4f4
+  src/flypix/models/updateannotationsclassinputbody.py:
+    id: 2bdc7dc3422b
+    last_write_checksum: sha1:72d3fba7ceac0caa2c5e5087cea83ce32de74ae3
+    pristine_git_object: 13139fb29ba16f58dbbf9f8bfdf0e5185a785fc1
+  src/flypix/models/updateannotationspropertiesinputbody.py:
+    id: 4aab42c2ed8f
+    last_write_checksum: sha1:4dc9154369cce2ded052a52e80b6d3196cac9112
+    pristine_git_object: 8bc318c483392ba1ee6ef0cd3c5c8e9dd9b40de1
+  src/flypix/models/updateclassinputbody.py:
+    id: d0b3dbffb1e2
+    last_write_checksum: sha1:fb2df455e9841c0e48002210d681ef175c3b2414
+    pristine_git_object: 5967dbdd1eb0841c19a99baa4c3fe5cd7e61c04d
+  src/flypix/models/updatedatasetinputbody.py:
+    id: cd6a63371380
+    last_write_checksum: sha1:97cdf8991ab99dc7788722269bc67ff23e6d3712
+    pristine_git_object: b24097642bd9aa192c5e499136bc823bc90ba520
+  src/flypix/models/updatedatasetrasterinputbody.py:
+    id: f5c2a9972768
+    last_write_checksum: sha1:81237bd940d167b4fe23b92d04732e75ae237665
+    pristine_git_object: ed7f1c697239d4db0f6e05724fff0825d802fed5
+  src/flypix/models/updaterasterinputbody.py:
+    id: 7fc113ecbc96
+    last_write_checksum: sha1:c9e113769dc41105949db36c45867c8c1f446983
+    pristine_git_object: 4ff488c2e3255877aa7d27856279994a59d7e3fc
   src/flypix/models/upload_geojsonop.py:
     id: d901d884c80a
     last_write_checksum: sha1:30fbd372246c15e602ad98c339137854615d8fbc
@@ -1418,48 +2423,48 @@ trackedFiles:
     pristine_git_object: f01b775cd85e6ac84ce5b53f780627ef16dc24f8
   src/flypix/models/vectorfeaturesdata.py:
     id: f5583ffb1336
-    last_write_checksum: sha1:447bc42f4904b951945d5a1ab478c99c2fb51488
-    pristine_git_object: 25f11ff0e4fefc86edd131361aa44ce4e3e5d95c
+    last_write_checksum: sha1:e04123a3a627dbf33daa0463e243b7f22ff06bcc
+    pristine_git_object: df050b5c9c50129f2fafcbff10a52d85a22c1cd5
   src/flypix/models/vectormetadata.py:
     id: 61cb4bfb3ea8
     last_write_checksum: sha1:08820a068f750dc30bc3e4d375c1aab9966fd1b7
     pristine_git_object: 0d9e9ffbfc48abce0265f7567d7a68e406175a06
   src/flypix/models/vectorresponse.py:
     id: aeb213ead790
-    last_write_checksum: sha1:f84e01b10cc59632b4a164a1b3e7f0a9a00486db
-    pristine_git_object: bbc808a53ccd37e4d364f797af259c0f20df9bb2
+    last_write_checksum: sha1:9bc875ab3d3687e262ce7c442b504a59d78d7588
+    pristine_git_object: 1f4f46f61059ab98732617c37212c469bf293807
   src/flypix/models/wmtsrastersource.py:
     id: 730c1d95f59f
     last_write_checksum: sha1:13931c642935c53d2db3c92e976b4150deece76b
     pristine_git_object: c07dea9b72001dfdafb5ba42a7a9b91a87767aff
   src/flypix/models_.py:
     id: a76b54991cbc
-    last_write_checksum: sha1:c441f382f9947e32bb81dc259afc4ebac0b71122
-    pristine_git_object: 891f76d4857e863b412ec8181aaaa7ae2e69f1ce
+    last_write_checksum: sha1:cc043fb28d30cd5114e368b789d0faf7ddf2a679
+    pristine_git_object: c19f8964e53b6313daa2da92f162bc4214b522a5
   src/flypix/payments.py:
     id: 65ab143640d5
-    last_write_checksum: sha1:f7438931c721c56f536e70ecd30af997895263cb
-    pristine_git_object: 067ebef8d698229f59216abb399f7687fe158694
+    last_write_checksum: sha1:3eede2365c8426a0c1c8772fa5f46bfa6a3ffc38
+    pristine_git_object: 3632c7e47e1ae7bc8e3b59c984d3523f82fe1678
   src/flypix/projects.py:
     id: 0b29ef60c165
-    last_write_checksum: sha1:1863c1cb0606e0a3d394b7cc18af62aea9fa8d89
-    pristine_git_object: 3295e45d8511eecfb7a21687f81844f09ffcc214
+    last_write_checksum: sha1:312fc5fdb5fe41e497cb3484a5762d0b2cbb23f6
+    pristine_git_object: d171286fa04e6dcf9d704d470db76635ed9dd932
   src/flypix/py.typed:
     id: 644ee28e6d22
     last_write_checksum: sha1:8efc425ffe830805ffcc0f3055871bdcdc542c60
     pristine_git_object: 3e38f1a929f7d6b1d6de74604aa87e3d8f010544
   src/flypix/rasters.py:
     id: 62b3729eb19f
-    last_write_checksum: sha1:d96b825d2b568f330ebff40a3690ec41e912b13a
-    pristine_git_object: ef910a059e6ff7f87a3abe7e32bf7dcbc2cf0f82
+    last_write_checksum: sha1:cfb210f15be7fc24962ab4b873436c0d4b680895
+    pristine_git_object: ab0af0b5a6d7611544822ebb55ff2ccfbf2515cd
   src/flypix/regions.py:
     id: 704a70fbe766
-    last_write_checksum: sha1:1b89033ffceb8af466cb01f580504f14dd6cfa30
-    pristine_git_object: c365b073a83fdd1522d57a969ef962fee91142d9
+    last_write_checksum: sha1:326aeede9003861a12d5f2b4a459039ee80e9f08
+    pristine_git_object: b4726f51dbcccf020c64124438494a4b04c99fdd
   src/flypix/sdk.py:
     id: 38af35d27679
-    last_write_checksum: sha1:719f34ca2edea78c17497542b8fb9d51d3aa8718
-    pristine_git_object: 98660a07f1b8c2ed7782a8aeeb930246e6a202de
+    last_write_checksum: sha1:2520fe6c494a586bdedef2a14016dacae557f9f7
+    pristine_git_object: d1d43db3d2bab8cee3d29f5b370ee536ee3e74df
   src/flypix/sdkconfiguration.py:
     id: 53dd81dcbf7d
     last_write_checksum: sha1:457048a19a26388a35507820409752a9f157f2a2
@@ -1562,8 +2567,8 @@ trackedFiles:
     pristine_git_object: 094755b73f7f9382d8df997602080c82a55896fd
   src/flypix/vectors.py:
     id: 5a19663776a6
-    last_write_checksum: sha1:bbca7bd09e4b68620a3d85425f364d74b4d38fa3
-    pristine_git_object: 343a7f189addbe08be4b6d8a698a3ee60f2c9729
+    last_write_checksum: sha1:ce9cd7e8e96061a1ab8a202b0b43e578d1d5f06e
+    pristine_git_object: 0bb16de90de86eecc478109d7ec0aeb84871191f
 examples:
   auth_login_with_password:
     speakeasy-default-auth-login-with-password:
@@ -2052,10 +3057,10 @@ examples:
   create-folder:
     speakeasy-default-create-folder:
       requestBody:
-        application/json: {"name": "<value>", "project_id": "<id>", "tenant_id": "<id>"}
+        application/json: {"name": "<value>", "project_id": "<id>"}
       responses:
         "200":
-          application/json: {"$schema": "https://example.com/schemas/FolderResponse.json", "folder_id": "<id>", "name": "<value>", "parent_id": "<id>"}
+          application/json: {"$schema": "https://example.com/schemas/FolderResponse.json", "folder_id": "<id>", "name": "<value>", "parent_id": "<id>", "project_id": "<id>"}
         default:
           application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
   get-folders-for-folder:
@@ -2068,7 +3073,7 @@ examples:
           limit: 200
       responses:
         "200":
-          application/json: [{"$schema": "https://example.com/schemas/FolderResponse.json", "folder_id": "<id>", "name": "<value>", "parent_id": "<id>"}]
+          application/json: [{"$schema": "https://example.com/schemas/FolderResponse.json", "folder_id": "<id>", "name": "<value>", "parent_id": "<id>", "project_id": "<id>"}]
         default:
           application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
   get-folders-in-project-root:
@@ -2090,7 +3095,7 @@ examples:
         application/json: []
       responses:
         "200":
-          application/json: [{"$schema": "https://example.com/schemas/FolderResponse.json", "folder_id": "<id>", "name": "<value>", "parent_id": "<id>"}]
+          application/json: [{"$schema": "https://example.com/schemas/FolderResponse.json", "folder_id": "<id>", "name": "<value>", "parent_id": "<id>", "project_id": "<id>"}]
         default:
           application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
   delete-folder:
@@ -2142,10 +3147,10 @@ examples:
         path:
           session_id: "<id>"
       requestBody:
-        application/json: {"user_message": "<value>", "vector_ids": ["<value 1>"]}
+        application/json: {"user_message": "<value>"}
       responses:
         "200":
-          application/json: {"$schema": "https://example.com/schemas/ChatMessageResponse.json", "created_at": "2024-01-25T23:35:08.478Z", "response": "<value>", "session_id": "<id>"}
+          application/json: {"$schema": "https://example.com/schemas/ChatMessageResponse.json", "created_at": "2024-01-25T23:35:08.478Z", "message_id": "<id>", "pending_approval": {"tool": {"function": {"arguments": {"key": "<value>", "key1": "<value>"}, "name": "<value>"}, "type": "<value>"}, "tool_description": "<value>"}, "response": "<value>", "session_id": "<id>"}
         default:
           application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
   get-inferences-for-project:
@@ -2158,7 +3163,7 @@ examples:
           limit: 200
       responses:
         "200":
-          application/json: [{"created_at": "2024-11-05T01:11:42.975Z", "inference_id": "<id>", "model_id": "<id>", "project_id": "<id>", "status": "<value>", "tenant_id": "<id>"}]
+          application/json: [{"created_at": "2024-11-05T01:11:42.975Z", "inference_id": "<id>", "model_id": "<id>", "output_file_id": "<id>", "params": {"key": "<value>"}, "pixels": 85719, "project_id": "<id>", "raster_id": "<id>", "region_ids": ["<value 1>", "<value 2>", "<value 3>"], "status": "<value>", "tenant_id": "<id>"}]
         default:
           application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
   get-inferences-for-raster:
@@ -2168,7 +3173,7 @@ examples:
           raster_id: "<id>"
       responses:
         "200":
-          application/json: [{"created_at": "2024-03-20T03:17:52.123Z", "inference_id": "<id>", "model_id": "<id>", "project_id": "<id>", "status": "<value>", "tenant_id": "<id>"}]
+          application/json: [{"created_at": "2024-03-20T03:17:52.123Z", "inference_id": "<id>", "model_id": "<id>", "output_file_id": "<id>", "params": {}, "pixels": 886580, "project_id": "<id>", "raster_id": "<id>", "region_ids": ["<value 1>", "<value 2>"], "status": "<value>", "tenant_id": "<id>"}]
         default:
           application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
   get-inferences-for-tenant:
@@ -2181,7 +3186,7 @@ examples:
           limit: 200
       responses:
         "200":
-          application/json: [{"created_at": "2024-08-19T06:51:59.011Z", "inference_id": "<id>", "model_id": "<id>", "project_id": "<id>", "status": "<value>", "tenant_id": "<id>"}]
+          application/json: [{"created_at": "2024-08-19T06:51:59.011Z", "inference_id": "<id>", "model_id": "<id>", "output_file_id": "<id>", "params": {}, "pixels": 448464, "project_id": "<id>", "raster_id": "<id>", "region_ids": ["<value 1>"], "status": "<value>", "tenant_id": "<id>"}]
         default:
           application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
   get-inferences-by-ids:
@@ -2190,7 +3195,7 @@ examples:
         application/json: ["<value 1>", "<value 2>", "<value 3>"]
       responses:
         "200":
-          application/json: [{"created_at": "2024-03-02T09:06:01.509Z", "inference_id": "<id>", "model_id": null, "project_id": "<id>", "status": "<value>", "tenant_id": "<id>"}]
+          application/json: [{"created_at": "2024-03-02T09:06:01.509Z", "inference_id": "<id>", "model_id": null, "output_file_id": "<id>", "params": {"key": "<value>", "key1": "<value>", "key2": "<value>"}, "pixels": 56002, "project_id": "<id>", "raster_id": "<id>", "region_ids": null, "status": "<value>", "tenant_id": "<id>"}]
         default:
           application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
   apply-change-detection:
@@ -2199,7 +3204,7 @@ examples:
         application/json: {"raster_id_a": "<value>", "raster_id_b": "<value>"}
       responses:
         "200":
-          application/json: {"$schema": "https://example.com/schemas/ApplyModelResponse.json", "inference_id": "<id>", "status": "<value>"}
+          application/json: {"$schema": "https://example.com/schemas/ApplyModelResponse.json", "created_at": "2024-03-31T10:47:14.177Z", "inference_id": "<id>", "model_id": "<id>", "output_file_id": "<id>", "params": {}, "pixels": 965250, "project_id": "<id>", "raster_id": "<id>", "region_ids": ["<value 1>"], "status": "<value>", "tenant_id": "<id>"}
         default:
           application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
   get-models-for-project:
@@ -2212,7 +3217,7 @@ examples:
           limit: 200
       responses:
         "200":
-          application/json: [{"created_at": "2025-09-21T19:45:53.532Z", "metadata": {"key": "<value>", "key1": "<value>"}, "model_id": "<id>", "name": "<value>", "project_id": "<id>", "status": "<value>", "tenant_id": "<id>", "training_id": null}]
+          application/json: [{"created_at": "2025-09-21T19:45:53.532Z", "description": "quarrelsomely fortunately aha before indeed gah athletic", "metadata": {"key": "<value>", "key1": "<value>"}, "model_id": "<id>", "name": "<value>", "ownership": "PRIVATE", "project_id": "<id>", "status": "<value>", "tenant_id": "<id>", "training_id": null}]
         default:
           application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
   get-models-for-tenant:
@@ -2225,7 +3230,7 @@ examples:
           limit: 200
       responses:
         "200":
-          application/json: [{"created_at": "2026-08-17T14:37:59.802Z", "metadata": {}, "model_id": "<id>", "name": "<value>", "project_id": "<id>", "status": "<value>", "tenant_id": "<id>", "training_id": null}]
+          application/json: [{"created_at": "2026-08-17T14:37:59.802Z", "description": "midst besides realistic nimble whereas machine pressure supposing lest till", "metadata": {}, "model_id": "<id>", "name": "<value>", "ownership": "COMMUNITY", "project_id": "<id>", "status": "<value>", "tenant_id": "<id>", "training_id": null}]
         default:
           application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
   get-models-by-ids:
@@ -2234,7 +3239,7 @@ examples:
         application/json: ["<value 1>", "<value 2>", "<value 3>"]
       responses:
         "200":
-          application/json: [{"created_at": "2026-02-09T16:17:49.536Z", "metadata": {"key": "<value>", "key1": "<value>", "key2": "<value>"}, "model_id": "<id>", "name": "<value>", "project_id": "<id>", "status": "<value>", "tenant_id": "<id>", "training_id": "<id>"}]
+          application/json: [{"created_at": "2026-02-09T16:17:49.536Z", "description": "alienated bony convince eek developing whoever general cannon not at", "metadata": {"key": "<value>", "key1": "<value>", "key2": "<value>"}, "model_id": "<id>", "name": "<value>", "ownership": "COMMUNITY", "project_id": "<id>", "status": "<value>", "tenant_id": "<id>", "training_id": "<id>"}]
         default:
           application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
   get-inference-status:
@@ -2244,14 +3249,14 @@ examples:
           inference_id: "<id>"
       responses:
         "200":
-          application/json: {"$schema": "https://example.com/schemas/ApplyModelResponse.json", "inference_id": "<id>", "status": "<value>"}
+          application/json: {"$schema": "https://example.com/schemas/ApplyModelResponse.json", "created_at": "2026-12-24T21:37:18.559Z", "inference_id": "<id>", "model_id": "<id>", "output_file_id": "<id>", "params": {"key": "<value>", "key1": "<value>", "key2": "<value>"}, "pixels": 353903, "project_id": "<id>", "raster_id": "<id>", "region_ids": [], "status": "<value>", "tenant_id": "<id>"}
         default:
           application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
   get-official-models:
     speakeasy-default-get-official-models:
       responses:
         "200":
-          application/json: [{"created_at": "2024-03-24T13:46:44.550Z", "metadata": {}, "model_id": "<id>", "name": "<value>", "status": "<value>"}]
+          application/json: [{"created_at": "2024-03-24T13:46:44.550Z", "description": "doorpost if instead", "metadata": {}, "model_id": "<id>", "name": "<value>", "ownership": "OFFICIAL", "status": "<value>"}]
         default:
           application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
   delete-model:
@@ -2273,7 +3278,7 @@ examples:
         application/json: {"raster_id": "<id>"}
       responses:
         "200":
-          application/json: {"$schema": "https://example.com/schemas/ApplyModelResponse.json", "inference_id": "<id>", "status": "<value>"}
+          application/json: {"$schema": "https://example.com/schemas/ApplyModelResponse.json", "created_at": "2026-04-24T10:51:10.377Z", "inference_id": "<id>", "model_id": null, "output_file_id": "<id>", "params": {}, "pixels": 772373, "project_id": "<id>", "raster_id": "<id>", "region_ids": ["<value 1>"], "status": "<value>", "tenant_id": "<id>"}
         default:
           application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
   estimate-model-application-on-file:
@@ -2285,7 +3290,7 @@ examples:
         application/json: {"raster_id": "<id>"}
       responses:
         "200":
-          application/json: {"$schema": "https://example.com/schemas/EstimateModelResponse.json", "total_cost": 640123, "total_pixels": 686823}
+          application/json: {"$schema": "https://example.com/schemas/EstimateModelResponse.json", "modifiers": [{"reason": "<value>", "type": "add", "value": 4458.25}], "raster": {"cost": 1472.9, "pixels": 86084, "raster_id": "<id>"}, "regions": [], "total_cost": 640123, "total_pixels": 686823}
         default:
           application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
   get-tenant-balance:
@@ -2295,7 +3300,7 @@ examples:
           tenant_id: "<id>"
       responses:
         "200":
-          application/json: {"$schema": "https://example.com/schemas/Balance.json", "credits": 2954.64, "withheld": 3977.86}
+          application/json: {"$schema": "https://example.com/schemas/Balance.json", "credits": 2954.64, "spendable": 2954.64, "unlimited": true, "withheld": 3977.86}
         default:
           application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
   get-tenant-transactions:
@@ -2314,7 +3319,7 @@ examples:
   create-project:
     speakeasy-default-create-project:
       requestBody:
-        application/json: {"name": "<value>", "tenant_id": "<id>"}
+        application/json: {"name": "<value>"}
       responses:
         "200":
           application/json: {"$schema": "https://example.com/schemas/ProjectResponse.json", "created_at": "2024-04-09T09:33:34.765Z", "name": "<value>", "project_id": "<id>", "tenant_id": "<id>"}
@@ -2325,6 +3330,9 @@ examples:
       parameters:
         path:
           tenant_id: "<id>"
+        query:
+          offset: 0
+          limit: 200
       responses:
         "200":
           application/json: [{"$schema": "https://example.com/schemas/ProjectResponse.json", "created_at": "2025-07-02T14:12:28.039Z", "name": "<value>", "project_id": "<id>", "tenant_id": "<id>"}]
@@ -2350,7 +3358,7 @@ examples:
           limit: 200
       responses:
         "200":
-          application/json: [{"$schema": "https://example.com/schemas/RasterResponse.json", "created_at": "2026-07-20T05:02:17.045Z", "folder_id": "<id>", "name": "<value>", "project_id": "<id>", "raster_id": "<id>", "source": {"processed_file_id": "<id>", "reprojected_file_id": null, "type": "UPLOAD", "uploaded_file_id": "<id>"}, "status": "<value>", "tenant_id": "<id>"}]
+          application/json: [{"$schema": "https://example.com/schemas/RasterResponse.json", "created_at": "2026-07-20T05:02:17.045Z", "description": "wildly sniveling celebrate gently nervously who cinch snuggle yowza", "folder_id": "<id>", "name": "<value>", "project_id": "<id>", "raster_id": "<id>", "source": {"processed_file_id": "<id>", "reprojected_file_id": null, "type": "UPLOAD", "uploaded_file_id": "<id>"}, "status": "<value>", "tenant_id": "<id>"}]
         default:
           application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
   get-project-raster-tree:
@@ -2373,7 +3381,7 @@ examples:
           limit: 200
       responses:
         "200":
-          application/json: [{"$schema": "https://example.com/schemas/RasterResponse.json", "created_at": "2025-01-20T10:50:38.548Z", "folder_id": "<id>", "name": "<value>", "project_id": "<id>", "raster_id": "<id>", "source": {"processed_file_id": "<id>", "reprojected_file_id": "<id>", "type": "UPLOAD", "uploaded_file_id": "<id>"}, "status": "<value>", "tenant_id": "<id>"}]
+          application/json: [{"$schema": "https://example.com/schemas/RasterResponse.json", "created_at": "2025-01-20T10:50:38.548Z", "description": "of heavy from hm well-off judgementally deploy cruelly blushing mmm", "folder_id": "<id>", "name": "<value>", "project_id": "<id>", "raster_id": "<id>", "source": {"processed_file_id": "<id>", "reprojected_file_id": "<id>", "type": "UPLOAD", "uploaded_file_id": "<id>"}, "status": "<value>", "tenant_id": "<id>"}]
         default:
           application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
   get-rasters-by-ids:
@@ -2382,7 +3390,7 @@ examples:
         application/json: ["<value 1>"]
       responses:
         "200":
-          application/json: [{"$schema": "https://example.com/schemas/RasterResponse.json", "created_at": "2025-01-11T10:18:21.089Z", "folder_id": "<id>", "name": "<value>", "project_id": "<id>", "raster_id": "<id>", "source": {"processed_file_id": "<id>", "reprojected_file_id": "<id>", "type": "UPLOAD", "uploaded_file_id": "<id>"}, "status": "<value>", "tenant_id": "<id>"}]
+          application/json: [{"$schema": "https://example.com/schemas/RasterResponse.json", "created_at": "2025-01-11T10:18:21.089Z", "description": "that victorious soup reflate contractor", "folder_id": "<id>", "name": "<value>", "project_id": "<id>", "raster_id": "<id>", "source": {"processed_file_id": "<id>", "reprojected_file_id": "<id>", "type": "UPLOAD", "uploaded_file_id": "<id>"}, "status": "<value>", "tenant_id": "<id>"}]
         default:
           application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
   delete-raster:
@@ -2402,7 +3410,7 @@ examples:
           raster_id: "<id>"
       responses:
         "200":
-          application/json: {"$schema": "https://example.com/schemas/RasterResponse.json", "created_at": "2025-07-28T04:11:04.424Z", "folder_id": "<id>", "name": "<value>", "project_id": "<id>", "raster_id": "<id>", "source": {"layer": "<value>", "type": "WMTS", "url": "https://free-vision.info/"}, "status": "<value>", "tenant_id": "<id>"}
+          application/json: {"$schema": "https://example.com/schemas/RasterResponse.json", "created_at": "2025-07-28T04:11:04.424Z", "description": "following pleasant brr loosely that onto scent", "folder_id": "<id>", "name": "<value>", "project_id": "<id>", "raster_id": "<id>", "source": {"layer": "<value>", "type": "WMTS", "url": "https://free-vision.info/"}, "status": "<value>", "tenant_id": "<id>"}
         default:
           application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
   delete-regions:
@@ -2458,7 +3466,7 @@ examples:
         application/json: {"raster_id": "<id>"}
       responses:
         "200":
-          application/json: {"$schema": "https://example.com/schemas/VectorResponse.json", "metadata": {"source": "<value>"}, "name": "<value>", "project_id": "<id>", "tenant_id": "<id>", "vector_id": "<id>"}
+          application/json: {"$schema": "https://example.com/schemas/VectorResponse.json", "metadata": {"source": "<value>"}, "name": "<value>", "project_id": "<id>", "raster_id": "<id>", "tenant_id": "<id>", "vector_id": "<id>"}
         default:
           application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
   get-classes-for-project:
@@ -2468,7 +3476,7 @@ examples:
           project_id: "<id>"
       responses:
         "200":
-          application/json: [{"$schema": "https://example.com/schemas/ClassResponse.json", "class_id": "<id>", "color": "pink", "name": "<value>"}]
+          application/json: [{"$schema": "https://example.com/schemas/ClassResponse.json", "class_id": "<id>", "color": "pink", "name": "<value>", "project_id": "<id>", "tenant_id": "<id>"}]
         default:
           application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
   get-vectors-for-raster:
@@ -2478,7 +3486,7 @@ examples:
           raster_id: "<id>"
       responses:
         "200":
-          application/json: [{"$schema": "https://example.com/schemas/VectorResponse.json", "metadata": {"source": "<value>"}, "name": "<value>", "project_id": "<id>", "tenant_id": "<id>", "vector_id": "<id>"}]
+          application/json: [{"$schema": "https://example.com/schemas/VectorResponse.json", "metadata": {"source": "<value>"}, "name": "<value>", "project_id": "<id>", "raster_id": "<id>", "tenant_id": "<id>", "vector_id": "<id>"}]
         default:
           application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
   get-vectors-by-ids:
@@ -2487,7 +3495,7 @@ examples:
         application/json: ["<value 1>", "<value 2>", "<value 3>"]
       responses:
         "200":
-          application/json: [{"$schema": "https://example.com/schemas/VectorResponse.json", "metadata": {"source": "<value>"}, "name": "<value>", "project_id": "<id>", "tenant_id": "<id>", "vector_id": "<id>"}]
+          application/json: [{"$schema": "https://example.com/schemas/VectorResponse.json", "metadata": {"source": "<value>"}, "name": "<value>", "project_id": "<id>", "raster_id": "<id>", "tenant_id": "<id>", "vector_id": "<id>"}]
         default:
           application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
   create-class-in-project:
@@ -2499,7 +3507,7 @@ examples:
         application/json: {"name": "<value>"}
       responses:
         "200":
-          application/json: {"$schema": "https://example.com/schemas/ClassResponse.json", "class_id": "<id>", "color": "grey", "name": "<value>"}
+          application/json: {"$schema": "https://example.com/schemas/ClassResponse.json", "class_id": "<id>", "color": "grey", "name": "<value>", "project_id": "<id>", "tenant_id": "<id>"}
         default:
           application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
   delete-vector:
@@ -2531,7 +3539,7 @@ examples:
           vector_id: "<id>"
       responses:
         "200":
-          application/json: {"$schema": "https://example.com/schemas/VectorFeatures.json", "classes": {"key": "<value>", "key1": "<value>"}, "data": {"areas": null, "class_ids": [112147], "confidences": [], "ids": [862481], "polygons": null}}
+          application/json: {"$schema": "https://example.com/schemas/VectorFeatures.json", "classes": {"key": "<value>", "key1": "<value>"}, "data": {"areas": null, "class_ids": [112147], "confidences": [], "ids": [862481], "polygons": null, "properties": []}}
         default:
           application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
   upload-geojson:
@@ -2632,6 +3640,569 @@ examples:
           application/json: {"$schema": "https://example.com/schemas/CustomFlowRunDetailsResponse.json", "info": {"elapsed_seconds": 7701.96, "end_time": "2025-06-11T00:01:30.147Z", "start_time": "2026-06-26T07:43:43.101Z", "state": "Maryland", "state_message": "<value>", "state_name": "<value>"}, "run": {"created_at": "2026-06-27T11:38:19.214Z", "custom_flow_run_id": "<id>", "flow_name": "<value>", "input": {"key": "<value>", "key1": "<value>", "key2": "<value>"}, "project_id": "<id>", "tenant_id": "<id>"}}
         default:
           application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  get-custom-flow-runs-for-tenant-by-tenant-id:
+    speakeasy-default-get-custom-flow-runs-for-tenant-by-tenant-id:
+      parameters:
+        path:
+          tenant_id: "<id>"
+        query:
+          offset: 0
+          limit: 200
+      responses:
+        "200":
+          application/json: [{"$schema": "https://example.com/schemas/CustomFlowRunDetailsResponse.json", "info": {"elapsed_seconds": 7054.71, "end_time": "2024-04-14T15:07:26.689Z", "start_time": "2024-07-24T14:31:54.970Z", "state": "Arkansas", "state_message": "<value>", "state_name": "<value>"}, "run": {"created_at": "2024-10-26T15:49:00.210Z", "custom_flow_run_id": "<id>", "flow_name": "<value>", "input": {"key": "<value>", "key1": "<value>"}, "project_id": "<id>", "tenant_id": "<id>"}}]
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  create-dataset:
+    speakeasy-default-create-dataset:
+      requestBody:
+        application/json: {"class_ids": [], "name": "<value>", "project_id": "<id>", "raster_ids": ["<value 1>"]}
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/DatasetResponse.json", "alpha_band": null, "classes": ["<value 1>"], "created_at": "2024-12-27T09:06:05.336Z", "dataset_id": "<id>", "description": "foolhardy mid amidst happily upward psst", "name": "<value>", "normalization": [], "project_id": "<id>", "raster_bands": [619530], "rasters": [{"raster_id": "<id>"}], "region_statuses": {"key": "<value>"}, "status": "created", "tenant_id": "<id>"}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  get-datasets-for-project:
+    speakeasy-default-get-datasets-for-project:
+      parameters:
+        path:
+          project_id: "<id>"
+        query:
+          offset: 0
+          limit: 200
+      responses:
+        "200":
+          application/json: [{"$schema": "https://example.com/schemas/DatasetResponse.json", "alpha_band": 866418, "classes": ["<value 1>", "<value 2>"], "created_at": "2024-10-21T12:17:02.085Z", "dataset_id": "<id>", "description": "as until meanwhile tomorrow blissfully", "name": "<value>", "normalization": [], "project_id": "<id>", "raster_bands": [428502], "rasters": [{"raster_id": "<id>"}], "region_statuses": {"key": "<value>", "key1": "<value>", "key2": "<value>"}, "status": "removed", "tenant_id": "<id>"}]
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  count-datasets-for-project:
+    speakeasy-default-count-datasets-for-project:
+      parameters:
+        path:
+          project_id: "<id>"
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/CountResponse.json", "count": 857575}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  delete-dataset:
+    speakeasy-default-delete-dataset:
+      parameters:
+        path:
+          dataset_id: "<id>"
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/EntityDeletionResponse.json", "id": "<id>", "status": "<value>"}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  get-dataset:
+    speakeasy-default-get-dataset:
+      parameters:
+        path:
+          dataset_id: "<id>"
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/DatasetResponse.json", "alpha_band": 697795, "classes": [], "created_at": "2024-04-26T00:04:37.157Z", "dataset_id": "<id>", "description": null, "name": "<value>", "normalization": [], "project_id": "<id>", "raster_bands": [610451], "rasters": [{"raster_id": "<id>"}], "region_statuses": {"key": "<value>", "key1": "<value>", "key2": "<value>"}, "status": "frozen", "tenant_id": "<id>"}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  update-dataset:
+    speakeasy-default-update-dataset:
+      parameters:
+        path:
+          dataset_id: "<id>"
+      requestBody:
+        application/json: {}
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/DatasetResponse.json", "alpha_band": 758069, "classes": ["<value 1>", "<value 2>", "<value 3>"], "created_at": "2025-04-03T22:33:42.251Z", "dataset_id": "<id>", "description": "mismatch hence weary depart typewriter as um", "name": "<value>", "normalization": [{"band": 815971}], "project_id": "<id>", "raster_bands": [490951], "rasters": [{"raster_id": "<id>"}], "region_statuses": {"key": "<value>", "key1": "<value>"}, "status": "created", "tenant_id": "<id>"}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  add-dataset-rasters:
+    speakeasy-default-add-dataset-rasters:
+      parameters:
+        path:
+          dataset_id: "<id>"
+      requestBody:
+        application/json: {"rasters": []}
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/DatasetResponse.json", "alpha_band": 497315, "classes": ["<value 1>", "<value 2>", "<value 3>"], "created_at": "2024-07-06T22:38:01.048Z", "dataset_id": "<id>", "description": "second inveigle supposing", "name": "<value>", "normalization": [], "project_id": "<id>", "raster_bands": [173391, 658538], "rasters": null, "region_statuses": {}, "status": "exported", "tenant_id": "<id>"}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  remove-dataset-raster:
+    speakeasy-default-remove-dataset-raster:
+      parameters:
+        path:
+          dataset_id: "<id>"
+          raster_id: "<id>"
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/DatasetResponse.json", "alpha_band": 578625, "classes": ["<value 1>"], "created_at": "2026-03-20T10:50:31.733Z", "dataset_id": "<id>", "description": "arrogantly garrote reassemble confide sympathetically until possible duh bah", "name": "<value>", "normalization": [{"band": 134579}], "project_id": "<id>", "raster_bands": [], "rasters": [], "region_statuses": {"key": "<value>", "key1": "<value>"}, "status": "removed", "tenant_id": "<id>"}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  update-dataset-raster:
+    speakeasy-default-update-dataset-raster:
+      parameters:
+        path:
+          dataset_id: "<id>"
+          raster_id: "<id>"
+      requestBody:
+        application/json: {}
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/DatasetResponse.json", "alpha_band": 629273, "classes": ["<value 1>", "<value 2>"], "created_at": "2024-03-29T02:36:02.329Z", "dataset_id": "<id>", "description": "blah violin who why", "name": "<value>", "normalization": null, "project_id": "<id>", "raster_bands": null, "rasters": null, "region_statuses": {}, "status": "exported", "tenant_id": "<id>"}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  get-frozen-datasets-for-project:
+    speakeasy-default-get-frozen-datasets-for-project:
+      parameters:
+        path:
+          project_id: "<id>"
+        query:
+          offset: 0
+          limit: 200
+      responses:
+        "200":
+          application/json: [{"$schema": "https://example.com/schemas/FrozenDatasetResponse.json", "alpha_band": 560955, "classes": null, "created_at": "2025-06-12T19:38:18.387Z", "dataset_id": "<id>", "description": "beneath opposite while rewarding whose that quiet lest searchingly circulate", "export_file_id": "<id>", "metrics": {"key": "<value>", "key1": "<value>", "key2": "<value>"}, "name": "<value>", "normalization": [{"band": 792850}], "parent_dataset_id": "<id>", "pixels": 378020, "project_id": "<id>", "raster_bands": [], "resolution": [4474.15, 7646.76], "status": "removed", "tenant_id": "<id>"}]
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  count-frozen-datasets-for-project:
+    speakeasy-default-count-frozen-datasets-for-project:
+      parameters:
+        path:
+          project_id: "<id>"
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/CountResponse.json", "count": 670469}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  delete-frozen-dataset:
+    speakeasy-default-delete-frozen-dataset:
+      parameters:
+        path:
+          dataset_id: "<id>"
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/EntityDeletionResponse.json", "id": "<id>", "status": "<value>"}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  get-frozen-dataset:
+    speakeasy-default-get-frozen-dataset:
+      parameters:
+        path:
+          dataset_id: "<id>"
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/FrozenDatasetResponse.json", "alpha_band": null, "classes": ["<value 1>"], "created_at": "2025-08-02T20:06:00.359Z", "dataset_id": "<id>", "description": "thorough tribe pop up trusting anti instantly leading", "export_file_id": null, "metrics": {"key": "<value>", "key1": "<value>"}, "name": "<value>", "normalization": [], "parent_dataset_id": "<id>", "pixels": 956082, "project_id": "<id>", "raster_bands": [706066, 600678], "resolution": [1849.24, 8981.69], "status": "frozen", "tenant_id": "<id>"}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  freeze-dataset:
+    speakeasy-default-freeze-dataset:
+      parameters:
+        path:
+          dataset_id: "<id>"
+      requestBody:
+        application/json: {}
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/FrozenDatasetResponse.json", "alpha_band": 266375, "classes": ["<value 1>"], "created_at": "2026-08-07T19:57:29.674Z", "dataset_id": "<id>", "description": "heighten sizzling pale so geez", "export_file_id": "<id>", "metrics": {"key": "<value>", "key1": "<value>"}, "name": "<value>", "normalization": [], "parent_dataset_id": "<id>", "pixels": 86306, "project_id": "<id>", "raster_bands": [70803, 109075], "resolution": [], "status": "frozen", "tenant_id": "<id>"}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  get-storage-usage-by-tenant-id:
+    speakeasy-default-get-storage-usage-by-tenant-id:
+      parameters:
+        path:
+          tenant_id: "<id>"
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/GetStorageUsageOutputBody.json", "bytes": 254100, "storage_quota": 536223, "tenant_id": "<id>"}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  rename-folder:
+    speakeasy-default-rename-folder:
+      parameters:
+        path:
+          folder_id: "<id>"
+      requestBody:
+        application/json: {"name": "<value>"}
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/FolderResponse.json", "folder_id": "<id>", "name": "<value>", "parent_id": "<id>", "project_id": "<id>"}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  get-sessions-for-project:
+    speakeasy-default-get-sessions-for-project:
+      parameters:
+        path:
+          project_id: "<id>"
+      responses:
+        "200":
+          application/json: [{"$schema": "https://example.com/schemas/SessionResponse.json", "created_at": "2025-05-19T09:04:45.529Z", "pending_approval": {"tool": {"function": {"arguments": {"key": "<value>", "key1": "<value>", "key2": "<value>"}, "name": "<value>"}, "type": "<value>"}, "tool_description": "<value>"}, "project_id": "<id>", "session_context": {"entity_id": "<id>", "entity_type": "<value>"}, "session_id": "<id>", "tenant_id": "<id>", "title": "<value>"}]
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  get-session:
+    speakeasy-default-get-session:
+      parameters:
+        path:
+          session_id: "<id>"
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/SessionResponse.json", "created_at": "2026-10-24T19:38:13.941Z", "pending_approval": {"tool": {"function": {"arguments": {"key": "<value>"}, "name": "<value>"}, "type": "<value>"}, "tool_description": "<value>"}, "project_id": "<id>", "session_context": {"entity_id": "<id>", "entity_type": "<value>"}, "session_id": "<id>", "tenant_id": "<id>", "title": "<value>"}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  resume-message:
+    speakeasy-default-resume-message:
+      parameters:
+        path:
+          session_id: "<id>"
+      requestBody:
+        application/json: {"approved": false}
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/ChatMessageResponse.json", "created_at": "2025-08-05T08:08:41.938Z", "message_id": "<id>", "pending_approval": {"tool": {"function": {"arguments": {"key": "<value>"}, "name": "<value>"}, "type": "<value>"}, "tool_description": "<value>"}, "response": "<value>", "session_id": "<id>"}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  count-inferences-for-project:
+    speakeasy-default-count-inferences-for-project:
+      parameters:
+        path:
+          project_id: "<id>"
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/CountResponse.json", "count": 673761}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  count-inferences-for-tenant:
+    speakeasy-default-count-inferences-for-tenant:
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/CountResponse.json", "count": 887154}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  get-inferences-for-tenant-by-tenant-id:
+    speakeasy-default-get-inferences-for-tenant-by-tenant-id:
+      parameters:
+        path:
+          tenant_id: "<id>"
+        query:
+          offset: 0
+          limit: 200
+      responses:
+        "200":
+          application/json: [{"created_at": "2025-05-22T03:21:50.676Z", "inference_id": "<id>", "model_id": null, "output_file_id": "<id>", "params": {}, "pixels": 868830, "project_id": "<id>", "raster_id": "<id>", "region_ids": null, "status": "<value>", "tenant_id": "<id>"}]
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  get-inference:
+    speakeasy-default-get-inference:
+      parameters:
+        path:
+          inference_id: "<id>"
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/ApplyModelResponse.json", "created_at": "2025-09-10T08:36:43.939Z", "inference_id": "<id>", "model_id": "<id>", "output_file_id": "<id>", "params": {"key": "<value>", "key1": "<value>"}, "pixels": 987510, "project_id": "<id>", "raster_id": "<id>", "region_ids": ["<value 1>", "<value 2>", "<value 3>"], "status": "<value>", "tenant_id": "<id>"}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  cancel-inference:
+    speakeasy-default-cancel-inference:
+      parameters:
+        path:
+          inference_id: "<id>"
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/EntityDeletionResponse.json", "id": "<id>", "status": "<value>"}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  get-inference-progress:
+    speakeasy-default-get-inference-progress:
+      parameters:
+        path:
+          inference_id: "<id>"
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/TaskProgress.json", "error_message": null, "error_type": "<value>", "finished_at": "2024-07-30T01:24:18.594Z", "metadata": {"key": "<value>", "key1": "<value>", "key2": "<value>"}, "progress": 165632, "started_at": "2024-07-31T13:26:00.260Z"}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  estimate-change-detection:
+    speakeasy-default-estimate-change-detection:
+      requestBody:
+        application/json: {"raster_id_a": "<value>", "raster_id_b": "<value>"}
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/EstimateModelResponse.json", "modifiers": [{"reason": "<value>", "type": "add", "value": 2655.02}], "raster": {"cost": 1964.83, "pixels": 618651, "raster_id": "<id>"}, "regions": [], "total_cost": 3524.99, "total_pixels": 685021}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  count-models-for-project:
+    speakeasy-default-count-models-for-project:
+      parameters:
+        path:
+          project_id: "<id>"
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/CountResponse.json", "count": 852611}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  count-models-for-tenant:
+    speakeasy-default-count-models-for-tenant:
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/CountResponse.json", "count": 368703}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  get-models-for-tenant-by-tenant-id:
+    speakeasy-default-get-models-for-tenant-by-tenant-id:
+      parameters:
+        path:
+          tenant_id: "<id>"
+        query:
+          offset: 0
+          limit: 200
+      responses:
+        "200":
+          application/json: [{"$schema": "https://example.com/schemas/PrivateModelResponse.json", "created_at": "2025-01-22T20:43:03.721Z", "description": "times an until icy slather bootleg deeply netsuke wrongly viciously", "metadata": {"key": "<value>"}, "model_id": "<id>", "name": "<value>", "ownership": "PRIVATE", "project_id": "<id>", "status": "<value>", "tenant_id": "<id>", "training_id": "<id>"}]
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  get-model:
+    speakeasy-default-get-model:
+      parameters:
+        path:
+          model_id: "<id>"
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/PrivateModelResponse.json", "created_at": "2025-08-27T20:37:51.793Z", "description": "valuable drat destock well-off defiantly unaccountably instead likewise strict fairly", "metadata": {"key": "<value>", "key1": "<value>"}, "model_id": "<id>", "name": "<value>", "ownership": "COMMUNITY", "project_id": "<id>", "status": "<value>", "tenant_id": "<id>", "training_id": "<id>"}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  get-model-classes:
+    speakeasy-default-get-model-classes:
+      parameters:
+        path:
+          model_id: "<id>"
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/ModelClassesResponse.json", "class_ids": ["<value 1>", "<value 2>"], "model_id": "<id>", "project_id": "<id>", "tenant_id": "<id>"}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  count-tenant-transactions:
+    speakeasy-default-count-tenant-transactions:
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/CountResponse.json", "count": 74856}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  get-tenant-balance-by-tenant-id:
+    speakeasy-default-get-tenant-balance-by-tenant-id:
+      parameters:
+        path:
+          tenant_id: "<id>"
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/Balance.json", "credits": 2626.6, "spendable": 7040.94, "unlimited": true, "withheld": 9054.03}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  get-tenant-transactions-by-tenant-id:
+    speakeasy-default-get-tenant-transactions-by-tenant-id:
+      parameters:
+        path:
+          tenant_id: "<id>"
+        query:
+          offset: 0
+          limit: 200
+      responses:
+        "200":
+          application/json: [{"created_at": "2026-07-02T13:18:44.659Z", "credits": 6333.89, "multiplier": 76976, "project_id": "<id>", "reason": "<value>", "reference_id": "<id>", "tenant_id": "<id>", "transaction_id": "<id>", "type": "<value>"}]
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  count-projects-for-tenant:
+    speakeasy-default-count-projects-for-tenant:
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/CountResponse.json", "count": 345032}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  get-projects-for-tenant-by-tenant-id:
+    speakeasy-default-get-projects-for-tenant-by-tenant-id:
+      parameters:
+        path:
+          tenant_id: "<id>"
+        query:
+          offset: 0
+          limit: 200
+      responses:
+        "200":
+          application/json: [{"$schema": "https://example.com/schemas/ProjectResponse.json", "created_at": "2025-02-26T01:57:34.904Z", "name": "<value>", "project_id": "<id>", "tenant_id": "<id>"}]
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  rename-project:
+    speakeasy-default-rename-project:
+      parameters:
+        path:
+          project_id: "<id>"
+      requestBody:
+        application/json: {"name": "<value>"}
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/ProjectResponse.json", "created_at": "2025-05-15T23:11:48.173Z", "name": "<value>", "project_id": "<id>", "tenant_id": "<id>"}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  count-rasters-for-project:
+    speakeasy-default-count-rasters-for-project:
+      parameters:
+        path:
+          project_id: "<id>"
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/CountResponse.json", "count": 913309}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  count-rasters-for-tenant:
+    speakeasy-default-count-rasters-for-tenant:
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/CountResponse.json", "count": 623820}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  get-rasters-for-tenant-by-tenant-id:
+    speakeasy-default-get-rasters-for-tenant-by-tenant-id:
+      parameters:
+        path:
+          tenant_id: "<id>"
+        query:
+          offset: 0
+          limit: 200
+      responses:
+        "200":
+          application/json: [{"$schema": "https://example.com/schemas/RasterResponse.json", "created_at": "2026-04-02T15:23:28.606Z", "description": "because behind nor imaginative dulcimer till", "folder_id": "<id>", "name": "<value>", "project_id": "<id>", "raster_id": "<id>", "source": {"processed_file_id": "<id>", "reprojected_file_id": null, "type": "UPLOAD", "uploaded_file_id": "<id>"}, "status": "<value>", "tenant_id": "<id>"}]
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  update-raster:
+    speakeasy-default-update-raster:
+      parameters:
+        path:
+          raster_id: "<id>"
+      requestBody:
+        application/json: {}
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/RasterResponse.json", "created_at": "2026-06-06T05:12:21.064Z", "description": "bind slope unethically geez pfft provision with", "folder_id": "<id>", "name": "<value>", "project_id": "<id>", "raster_id": "<id>", "source": {"processed_file_id": "<id>", "reprojected_file_id": "<id>", "type": "UPLOAD", "uploaded_file_id": "<id>"}, "status": "<value>", "tenant_id": "<id>"}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  get-raster-progress:
+    speakeasy-default-get-raster-progress:
+      parameters:
+        path:
+          raster_id: "<id>"
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/TaskProgress.json", "error_message": null, "error_type": "<value>", "finished_at": "2026-10-17T06:24:42.816Z", "metadata": {}, "progress": 477712, "started_at": "2025-11-28T13:09:43.477Z"}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  update-regions-inference-behavior:
+    speakeasy-default-update-regions-inference-behavior:
+      requestBody:
+        application/json: [{"behavior": "IGNORE", "region_id": "<id>"}]
+      responses:
+        "200":
+          application/json: [{"inference_behavior": "<value>", "metadata": {"color": "purple", "description": "as whoa coaxingly spiteful sign collaboration instructive respray save boohoo", "name": "<value>"}, "polygon": "<value>", "project_id": "<id>", "raster_id": "<id>", "region_id": "<id>", "tenant_id": "<id>", "training_behavior": "<value>"}]
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  update-regions-metadata:
+    speakeasy-default-update-regions-metadata:
+      requestBody:
+        application/json: [{"metadata": {"color": "tan"}, "region_id": "<id>"}]
+      responses:
+        "200":
+          application/json: [{"inference_behavior": "<value>", "metadata": {"color": "yellow", "description": "how quaff object hose scholarship psst instructor under till leap", "name": "<value>"}, "polygon": "<value>", "project_id": "<id>", "raster_id": "<id>", "region_id": "<id>", "tenant_id": "<id>", "training_behavior": "<value>"}]
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  update-regions-training-behavior:
+    speakeasy-default-update-regions-training-behavior:
+      requestBody:
+        application/json: []
+      responses:
+        "200":
+          application/json: [{"inference_behavior": "<value>", "metadata": {"color": "lime", "description": "invite deflect weakly mortally", "name": "<value>"}, "polygon": "<value>", "project_id": "<id>", "raster_id": "<id>", "region_id": "<id>", "tenant_id": "<id>", "training_behavior": "<value>"}]
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  get-annotations-by-ids:
+    speakeasy-default-get-annotations-by-ids:
+      requestBody:
+        application/json: [405729]
+      responses:
+        "200":
+          application/json: [{"annotation_id": 600945, "area": 6054.61, "class_id": "<id>", "confidence": 7547.07, "polygon": "<value>", "properties": {"key": "<value>", "key1": "<value>"}, "vector_id": "<id>"}]
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  delete-class-in-project:
+    speakeasy-default-delete-class-in-project:
+      parameters:
+        path:
+          project_id: "<id>"
+          class_id: "<id>"
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/EntityDeletionResponse.json", "id": "<id>", "status": "<value>"}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  update-class-in-project:
+    speakeasy-default-update-class-in-project:
+      parameters:
+        path:
+          project_id: "<id>"
+          class_id: "<id>"
+      requestBody:
+        application/json: {}
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/ClassResponse.json", "class_id": "<id>", "color": "red", "name": "<value>", "project_id": "<id>", "tenant_id": "<id>"}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  delete-annotations-in-vector:
+    speakeasy-default-delete-annotations-in-vector:
+      parameters:
+        path:
+          vector_id: "<id>"
+      requestBody:
+        application/json: {"annotation_ids": [408193, 283478, 537254]}
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/AnnotationsChangeResponse.json", "annotation_ids": [831764, 904535, 848949], "vector_id": "<id>"}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  update-annotations-class:
+    speakeasy-default-update-annotations-class:
+      parameters:
+        path:
+          vector_id: "<id>"
+      requestBody:
+        application/json: {"annotation_ids": null, "class_id": "<id>"}
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/AnnotationsChangeResponse.json", "annotation_ids": [225781, 90089], "vector_id": "<id>"}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  update-annotations-properties:
+    speakeasy-default-update-annotations-properties:
+      parameters:
+        path:
+          vector_id: "<id>"
+      requestBody:
+        application/json: {"annotations": null}
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/AnnotationsChangeResponse.json", "annotation_ids": [], "vector_id": "<id>"}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  rename-vector:
+    speakeasy-default-rename-vector:
+      parameters:
+        path:
+          vector_id: "<id>"
+      requestBody:
+        application/json: {"name": "<value>"}
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/VectorResponse.json", "metadata": {"source": "<value>"}, "name": "<value>", "project_id": "<id>", "raster_id": "<id>", "tenant_id": "<id>", "vector_id": "<id>"}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
 examplesVersion: 1.0.2
 generatedTests:
   auth_login_with_password: "2026-07-10T15:04:15+02:00"
@@ -2686,3 +4257,4 @@ generatedTests:
   geosense_create_artifact: "2026-07-10T15:04:15+02:00"
   geosense_get_artifact: "2026-07-10T15:04:15+02:00"
   geosense_send_message: "2026-07-10T15:04:15+02:00"
+releaseNotes: "## Python SDK Changes:\n* `flypix.custom_flows.get_custom_flow_runs_for_tenant()`:  `request.tenant_id` **Removed** (Breaking ⚠️)\n* `flypix.rasters.get_rasters_for_tenant()`: \n  *  `request` **Changed** (Breaking ⚠️)\n  *  `response.[]` **Changed**\n* `flypix.projects.get_projects_for_tenant()`:  `request` **Changed** (Breaking ⚠️)\n* `flypix.payments.get_tenant_transactions()`:  `request` **Changed** (Breaking ⚠️)\n* `flypix.payments.get_tenant_balance()`: \n  *  `request.tenant_id` **Removed** (Breaking ⚠️)\n  *  `response` **Changed**\n* `flypix.models.estimate_model_application_on_file()`: \n  *  `request` **Changed**\n  *  `response` **Changed** (Breaking ⚠️)\n* `flypix.models.get_models_for_tenant()`: \n  *  `request.tenant_id` **Removed** (Breaking ⚠️)\n  *  `response.[]` **Changed**\n* `flypix.inferences.get_inferences_for_tenant()`: \n  *  `request.tenant_id` **Removed** (Breaking ⚠️)\n  *  `response.[]` **Changed**\n* `flypix.files.get_storage_usage()`:  `request.tenant_id` **Removed** (Breaking ⚠️)\n* `flypix.regions.update_regions_inference_behavior()`: **Added**\n* `flypix.vectors.delete_annotations_in_vector()`: **Added**\n* `flypix.frozen_datasets.count_frozen_datasets_for_project()`: **Added**\n* `flypix.frozen_datasets.delete_frozen_dataset()`: **Added**\n* `flypix.frozen_datasets.get_frozen_dataset()`: **Added**\n* `flypix.frozen_datasets.freeze_dataset()`: **Added**\n* `flypix.files.get_storage_usage_by_tenant_id()`: **Added**\n* `flypix.folders.rename_folder()`: **Added**\n* `flypix.geosense.get_sessions_for_project()`: **Added**\n* `flypix.geosense.get_session()`: **Added**\n* `flypix.geosense.resume_message()`: **Added**\n* `flypix.inferences.count_inferences_for_project()`: **Added**\n* `flypix.inferences.count_inferences_for_tenant()`: **Added**\n* `flypix.inferences.get_inferences_for_tenant_by_tenant_id()`: **Added**\n* `flypix.inferences.get_inference()`: **Added**\n* `flypix.inferences.cancel_inference()`: **Added**\n* `flypix.inferences.get_inference_progress()`: **Added**\n* `flypix.inferences.get_inference_status()`: **Added**\n* `flypix.models.estimate_change_detection()`: **Added**\n* `flypix.models.count_models_for_project()`: **Added**\n* `flypix.models.count_models_for_tenant()`: **Added**\n* `flypix.models.get_models_for_tenant_by_tenant_id()`: **Added**\n* `flypix.models.get_model()`: **Added**\n* `flypix.models.get_model_classes()`: **Added**\n* `flypix.payments.count_tenant_transactions()`: **Added**\n* `flypix.payments.get_tenant_balance_by_tenant_id()`: **Added**\n* `flypix.payments.get_tenant_transactions_by_tenant_id()`: **Added**\n* `flypix.projects.count_projects_for_tenant()`: **Added**\n* `flypix.projects.get_projects_for_tenant_by_tenant_id()`: **Added**\n* `flypix.projects.rename_project()`: **Added**\n* `flypix.rasters.count_rasters_for_project()`: **Added**\n* `flypix.rasters.count_rasters_for_tenant()`: **Added**\n* `flypix.rasters.get_rasters_for_tenant_by_tenant_id()`: **Added**\n* `flypix.rasters.update_raster()`: **Added**\n* `flypix.rasters.get_raster_progress()`: **Added**\n* `flypix.custom_flows.get_custom_flow_runs_for_tenant_by_tenant_id()`: **Added**\n* `flypix.regions.update_regions_metadata()`: **Added**\n* `flypix.regions.update_regions_training_behavior()`: **Added**\n* `flypix.vectors.get_annotations_by_ids()`: **Added**\n* `flypix.vectors.delete_class_in_project()`: **Added**\n* `flypix.frozen_datasets.get_frozen_datasets_for_project()`: **Added**\n* `flypix.vectors.update_annotations_class()`: **Added**\n* `flypix.vectors.update_class_in_project()`: **Added**\n* `flypix.vectors.update_annotations_properties()`: **Added**\n* `flypix.vectors.rename_vector()`: **Added**\n* `flypix.models.get_inference_status()`: **Removed** (Breaking ⚠️)\n* `flypix.datasets.update_dataset_raster()`: **Added**\n* `flypix.files.upload_v2()`:  `request` **Changed**\n* `flypix.files.upload_from_url()`:  `request` **Changed**\n* `flypix.datasets.remove_dataset_raster()`: **Added**\n* `flypix.folders.create_folder()`: \n  *  `request.tenant_id` **Changed**\n  *  `response.project_id` **Added**\n* `flypix.folders.get_folders_for_folder()`:  `response.[].project_id` **Added**\n* `flypix.folders.get_folders_in_project_root()`:  `response.[].project_id` **Added**\n* `flypix.folders.get_folders_by_ids()`:  `response.[].project_id` **Added**\n* `flypix.geosense.send_message()`: \n  *  `request` **Changed**\n  *  `response` **Changed**\n* `flypix.inferences.get_inferences_for_project()`:  `response.[]` **Changed**\n* `flypix.inferences.get_inferences_for_raster()`:  `response.[]` **Changed**\n* `flypix.datasets.add_dataset_rasters()`: **Added**\n* `flypix.inferences.get_inferences_by_ids()`:  `response.[]` **Changed**\n* `flypix.models.apply_change_detection()`: \n  *  `request` **Changed**\n  *  `response` **Changed**\n* `flypix.models.get_models_for_project()`:  `response.[]` **Changed**\n* `flypix.datasets.update_dataset()`: **Added**\n* `flypix.models.get_models_by_ids()`:  `response.[]` **Changed**\n* `flypix.models.get_official_models()`:  `response.[]` **Changed**\n* `flypix.models.apply_model_on_raster()`: \n  *  `request` **Changed**\n  *  `response` **Changed**\n* `flypix.datasets.get_dataset()`: **Added**\n* `flypix.datasets.delete_dataset()`: **Added**\n* `flypix.datasets.count_datasets_for_project()`: **Added**\n* `flypix.projects.create_project()`:  `request.tenant_id` **Changed**\n* `flypix.datasets.get_datasets_for_project()`: **Added**\n* `flypix.rasters.get_rasters_for_project()`: \n  *  `request.expand` **Added**\n  *  `response.[]` **Changed**\n* `flypix.datasets.create_dataset()`: **Added**\n* `flypix.rasters.get_rasters_by_ids()`:  `response.[]` **Changed**\n* `flypix.rasters.get_raster()`:  `response` **Changed**\n* `flypix.vectors.create_empty_vector()`:  `response.raster_id` **Added**\n* `flypix.vectors.get_classes_for_project()`:  `response.[]` **Changed**\n* `flypix.vectors.get_vectors_for_raster()`:  `response.[].raster_id` **Added**\n* `flypix.vectors.get_vectors_by_ids()`:  `response.[].raster_id` **Added**\n* `flypix.vectors.create_class_in_project()`:  `response` **Changed**\n* `flypix.vectors.create_annotations_in_vector()`: \n  *  `request.payload[].properties` **Added**\n* `flypix.vectors.get_vector_features()`:  `response.data.properties` **Added**\n"

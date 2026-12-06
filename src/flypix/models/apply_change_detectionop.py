@@ -9,10 +9,10 @@ from typing_extensions import TypeAliasType
 
 ApplyChangeDetectionResponseTypedDict = TypeAliasType(
     "ApplyChangeDetectionResponseTypedDict",
-    Union[ApplyModelResponseTypedDict, ErrorModelTypedDict],
+    Union[ErrorModelTypedDict, ApplyModelResponseTypedDict],
 )
 
 
 ApplyChangeDetectionResponse = TypeAliasType(
-    "ApplyChangeDetectionResponse", Union[ApplyModelResponse, ErrorModel]
+    "ApplyChangeDetectionResponse", Union[ErrorModel, ApplyModelResponse]
 )

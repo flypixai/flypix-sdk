@@ -21,10 +21,10 @@ class GetInferenceStatusRequest(BaseModel):
 
 GetInferenceStatusResponseTypedDict = TypeAliasType(
     "GetInferenceStatusResponseTypedDict",
-    Union[ApplyModelResponseTypedDict, ErrorModelTypedDict],
+    Union[ErrorModelTypedDict, ApplyModelResponseTypedDict],
 )
 
 
 GetInferenceStatusResponse = TypeAliasType(
-    "GetInferenceStatusResponse", Union[ApplyModelResponse, ErrorModel]
+    "GetInferenceStatusResponse", Union[ErrorModel, ApplyModelResponse]
 )

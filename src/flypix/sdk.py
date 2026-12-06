@@ -17,8 +17,10 @@ import weakref
 if TYPE_CHECKING:
     from flypix.auth import Auth
     from flypix.custom_flows import CustomFlows
+    from flypix.datasets import Datasets
     from flypix.files import Files
     from flypix.folders import Folders
+    from flypix.frozen_datasets import FrozenDatasets
     from flypix.geosense import Geosense
     from flypix.inferences import Inferences
     from flypix.models_ import Models
@@ -57,6 +59,8 @@ class Flypix(BaseSDK):
     system: "System"
     auth: "Auth"
     custom_flows: "CustomFlows"
+    datasets: "Datasets"
+    frozen_datasets: "FrozenDatasets"
     files: "Files"
     folders: "Folders"
     geosense: "Geosense"
@@ -72,6 +76,8 @@ class Flypix(BaseSDK):
         "system": ("flypix.system", "System"),
         "auth": ("flypix.auth", "Auth"),
         "custom_flows": ("flypix.custom_flows", "CustomFlows"),
+        "datasets": ("flypix.datasets", "Datasets"),
+        "frozen_datasets": ("flypix.frozen_datasets", "FrozenDatasets"),
         "files": ("flypix.files", "Files"),
         "folders": ("flypix.folders", "Folders"),
         "geosense": ("flypix.geosense", "Geosense"),

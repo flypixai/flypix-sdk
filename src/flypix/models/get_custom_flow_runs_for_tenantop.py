@@ -13,7 +13,7 @@ from flypix.types import (
     serialize_with_info,
 )
 from flypix.types.basemodel import current_filtered_dump
-from flypix.utils import FieldMetadata, PathParamMetadata, QueryParamMetadata
+from flypix.utils import FieldMetadata, QueryParamMetadata
 import pydantic
 from pydantic import model_serializer
 from typing import List, Optional, Union
@@ -21,7 +21,6 @@ from typing_extensions import Annotated, NotRequired, TypeAliasType, TypedDict
 
 
 class GetCustomFlowRunsForTenantRequestTypedDict(TypedDict):
-    tenant_id: str
     filter_: NotRequired[str]
     r"""Comma-separated field:operator:value clauses, e.g. flow_name:eq:custom_sennebogen"""
     sort: NotRequired[str]
@@ -31,10 +30,6 @@ class GetCustomFlowRunsForTenantRequestTypedDict(TypedDict):
 
 
 class GetCustomFlowRunsForTenantRequest(BaseModel):
-    tenant_id: Annotated[
-        str, FieldMetadata(path=PathParamMetadata(style="simple", explode=False))
-    ]
-
     filter_: Annotated[
         Optional[str],
         pydantic.Field(alias="filter"),
