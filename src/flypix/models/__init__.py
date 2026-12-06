@@ -53,6 +53,12 @@ if TYPE_CHECKING:
         CancelInferenceResponse,
         CancelInferenceResponseTypedDict,
     )
+    from .cancel_trainingop import (
+        CancelTrainingRequest,
+        CancelTrainingRequestTypedDict,
+        CancelTrainingResponse,
+        CancelTrainingResponseTypedDict,
+    )
     from .changedetectionbody import (
         ChangeDetectionBody,
         ChangeDetectionBodyTypedDict,
@@ -62,6 +68,18 @@ if TYPE_CHECKING:
     from .chatmessageresponse import ChatMessageResponse, ChatMessageResponseTypedDict
     from .classresponse import ClassResponse, ClassResponseTypedDict
     from .cograstersource import COGRasterSource, COGRasterSourceTypedDict
+    from .copy_rasterop import (
+        CopyRasterRequest,
+        CopyRasterRequestTypedDict,
+        CopyRasterResponse,
+        CopyRasterResponseTypedDict,
+    )
+    from .copy_vectorop import (
+        CopyVectorRequest,
+        CopyVectorRequestTypedDict,
+        CopyVectorResponse,
+        CopyVectorResponseTypedDict,
+    )
     from .count_datasets_for_projectop import (
         CountDatasetsForProjectRequest,
         CountDatasetsForProjectRequestTypedDict,
@@ -140,13 +158,25 @@ if TYPE_CHECKING:
         CreateEmptyVectorResponse,
         CreateEmptyVectorResponseTypedDict,
     )
+    from .create_external_rasterop import (
+        CreateExternalRasterResponse,
+        CreateExternalRasterResponseTypedDict,
+    )
     from .create_folderop import CreateFolderResponse, CreateFolderResponseTypedDict
+    from .create_inviteop import CreateInviteResponse, CreateInviteResponseTypedDict
+    from .create_mapop import CreateMapResponse, CreateMapResponseTypedDict
     from .create_projectop import CreateProjectResponse, CreateProjectResponseTypedDict
     from .create_regions_in_rasterop import (
         CreateRegionsInRasterRequest,
         CreateRegionsInRasterRequestTypedDict,
         CreateRegionsInRasterResponse,
         CreateRegionsInRasterResponseTypedDict,
+    )
+    from .create_scenes_in_workspaceop import (
+        CreateScenesInWorkspaceRequest,
+        CreateScenesInWorkspaceRequestTypedDict,
+        CreateScenesInWorkspaceResponse,
+        CreateScenesInWorkspaceResponseTypedDict,
     )
     from .create_session_artifactop import (
         CreateSessionArtifactRequest,
@@ -159,6 +189,10 @@ if TYPE_CHECKING:
         CreateSessionInProjectRequestTypedDict,
         CreateSessionInProjectResponse,
         CreateSessionInProjectResponseTypedDict,
+    )
+    from .create_workspaceop import (
+        CreateWorkspaceResponse,
+        CreateWorkspaceResponseTypedDict,
     )
     from .createannotationsinvectorinputbody import (
         CreateAnnotationsInVectorInputBody,
@@ -176,10 +210,21 @@ if TYPE_CHECKING:
         CreateEmptyVectorInputBody,
         CreateEmptyVectorInputBodyTypedDict,
     )
+    from .createexternalrasterinputbody import (
+        CreateExternalRasterInputBody,
+        CreateExternalRasterInputBodyType,
+        CreateExternalRasterInputBodyTypedDict,
+    )
     from .createfolderinputbody import (
         CreateFolderInputBody,
         CreateFolderInputBodyTypedDict,
     )
+    from .createinviteinputbody import (
+        CreateInviteInputBody,
+        CreateInviteInputBodyRole,
+        CreateInviteInputBodyTypedDict,
+    )
+    from .createmapinputbody import CreateMapInputBody, CreateMapInputBodyTypedDict
     from .createprojectinputbody import (
         CreateProjectInputBody,
         CreateProjectInputBodyTypedDict,
@@ -188,10 +233,18 @@ if TYPE_CHECKING:
         CreateRegionsInRasterInputBody,
         CreateRegionsInRasterInputBodyTypedDict,
     )
+    from .createscenesinworkspaceinputbody import (
+        CreateScenesInWorkspaceInputBody,
+        CreateScenesInWorkspaceInputBodyTypedDict,
+    )
     from .createsessionartifactinputbody import (
         CreateSessionArtifactInputBody,
         CreateSessionArtifactInputBodyType,
         CreateSessionArtifactInputBodyTypedDict,
+    )
+    from .createworkspaceinputbody import (
+        CreateWorkspaceInputBody,
+        CreateWorkspaceInputBodyTypedDict,
     )
     from .customflowrundetailsresponse import (
         CustomFlowRunDetailsResponse,
@@ -247,6 +300,12 @@ if TYPE_CHECKING:
         DeleteFrozenDatasetResponse,
         DeleteFrozenDatasetResponseTypedDict,
     )
+    from .delete_mapop import (
+        DeleteMapRequest,
+        DeleteMapRequestTypedDict,
+        DeleteMapResponse,
+        DeleteMapResponseTypedDict,
+    )
     from .delete_modelop import (
         DeleteModelRequest,
         DeleteModelRequestTypedDict,
@@ -272,6 +331,12 @@ if TYPE_CHECKING:
         DeleteVectorResponse,
         DeleteVectorResponseTypedDict,
     )
+    from .delete_workspaceop import (
+        DeleteWorkspaceRequest,
+        DeleteWorkspaceRequestTypedDict,
+        DeleteWorkspaceResponse,
+        DeleteWorkspaceResponseTypedDict,
+    )
     from .deleteannotationsinputbody import (
         DeleteAnnotationsInputBody,
         DeleteAnnotationsInputBodyTypedDict,
@@ -292,6 +357,10 @@ if TYPE_CHECKING:
         EstimateModelApplicationOnFileRequestTypedDict,
         EstimateModelApplicationOnFileResponse,
         EstimateModelApplicationOnFileResponseTypedDict,
+    )
+    from .estimate_model_trainingop import (
+        EstimateModelTrainingResponse,
+        EstimateModelTrainingResponseTypedDict,
     )
     from .estimatemodelresponse import (
         EstimateModelResponse,
@@ -473,6 +542,24 @@ if TYPE_CHECKING:
         GetInferencesForTenantResponse,
         GetInferencesForTenantResponseTypedDict,
     )
+    from .get_invites_for_tenantop import (
+        GetInvitesForTenantRequest,
+        GetInvitesForTenantRequestTypedDict,
+        GetInvitesForTenantResponse,
+        GetInvitesForTenantResponseTypedDict,
+    )
+    from .get_mapop import (
+        GetMapRequest,
+        GetMapRequestTypedDict,
+        GetMapResponse,
+        GetMapResponseTypedDict,
+    )
+    from .get_maps_for_projectop import (
+        GetMapsForProjectRequest,
+        GetMapsForProjectRequestTypedDict,
+        GetMapsForProjectResponse,
+        GetMapsForProjectResponseTypedDict,
+    )
     from .get_model_classesop import (
         GetModelClassesRequest,
         GetModelClassesRequestTypedDict,
@@ -576,6 +663,12 @@ if TYPE_CHECKING:
         GetRegionsForRasterResponse,
         GetRegionsForRasterResponseTypedDict,
     )
+    from .get_scenes_in_workspaceop import (
+        GetScenesInWorkspaceRequest,
+        GetScenesInWorkspaceRequestTypedDict,
+        GetScenesInWorkspaceResponse,
+        GetScenesInWorkspaceResponseTypedDict,
+    )
     from .get_session_artifactop import (
         GetSessionArtifactRequest,
         GetSessionArtifactRequestTypedDict,
@@ -614,6 +707,10 @@ if TYPE_CHECKING:
         GetTenantBalanceResponse,
         GetTenantBalanceResponseTypedDict,
     )
+    from .get_tenant_membersop import (
+        GetTenantMembersResponse,
+        GetTenantMembersResponseTypedDict,
+    )
     from .get_tenant_transactions_by_tenant_idop import (
         GetTenantTransactionsByTenantIDRequest,
         GetTenantTransactionsByTenantIDRequestTypedDict,
@@ -646,6 +743,18 @@ if TYPE_CHECKING:
         GetVectorsForRasterResponse,
         GetVectorsForRasterResponseTypedDict,
     )
+    from .get_workspaceop import (
+        GetWorkspaceRequest,
+        GetWorkspaceRequestTypedDict,
+        GetWorkspaceResponse,
+        GetWorkspaceResponseTypedDict,
+    )
+    from .get_workspaces_for_projectop import (
+        GetWorkspacesForProjectRequest,
+        GetWorkspacesForProjectRequestTypedDict,
+        GetWorkspacesForProjectResponse,
+        GetWorkspacesForProjectResponseTypedDict,
+    )
     from .getstorageusageoutputbody import (
         GetStorageUsageOutputBody,
         GetStorageUsageOutputBodyTypedDict,
@@ -654,6 +763,11 @@ if TYPE_CHECKING:
     from .healthoutputbody import HealthOutputBody, HealthOutputBodyTypedDict
     from .inferenceparams import InferenceParams, InferenceParamsTypedDict
     from .inferenceresponse import InferenceResponse, InferenceResponseTypedDict
+    from .inviteresponse import (
+        InviteResponse,
+        InviteResponseStatus,
+        InviteResponseTypedDict,
+    )
     from .login_with_passwordop import (
         LoginWithPasswordResponse,
         LoginWithPasswordResponseTypedDict,
@@ -662,6 +776,20 @@ if TYPE_CHECKING:
     from .loginwithpasswordinputbody import (
         LoginWithPasswordInputBody,
         LoginWithPasswordInputBodyTypedDict,
+    )
+    from .mapmetadata import MapMetadata, MapMetadataTypedDict
+    from .mapresponse import MapResponse, MapResponseTypedDict
+    from .mapsharing import MapSharing, MapSharingTypedDict
+    from .memberresponse import MemberResponse, MemberResponseTypedDict
+    from .merge_vectorsop import (
+        MergeVectorsRequest,
+        MergeVectorsRequestTypedDict,
+        MergeVectorsResponse,
+        MergeVectorsResponseTypedDict,
+    )
+    from .mergevectorsinputbody import (
+        MergeVectorsInputBody,
+        MergeVectorsInputBodyTypedDict,
     )
     from .messagecontext import MessageContext, MessageContextTypedDict
     from .messagecontextinput import (
@@ -673,6 +801,19 @@ if TYPE_CHECKING:
         ModelClassesResponse,
         ModelClassesResponseTypedDict,
     )
+    from .move_rasterop import (
+        MoveRasterRequest,
+        MoveRasterRequestTypedDict,
+        MoveRasterResponse,
+        MoveRasterResponseTypedDict,
+    )
+    from .move_vectorop import (
+        MoveVectorRequest,
+        MoveVectorRequestTypedDict,
+        MoveVectorResponse,
+        MoveVectorResponseTypedDict,
+    )
+    from .newmodelresponse import NewModelResponse, NewModelResponseTypedDict
     from .officialmodelresponse import (
         OfficialModelResponse,
         OfficialModelResponseOwnership,
@@ -687,6 +828,10 @@ if TYPE_CHECKING:
         PrivateModelResponseTypedDict,
     )
     from .projectresponse import ProjectResponse, ProjectResponseTypedDict
+    from .rasterdestinationbody import (
+        RasterDestinationBody,
+        RasterDestinationBodyTypedDict,
+    )
     from .rasterestimate import RasterEstimate, RasterEstimateTypedDict
     from .rasterresponse import (
         RasterResponse,
@@ -720,6 +865,11 @@ if TYPE_CHECKING:
         TrainingBehavior,
     )
     from .regionresponse import RegionResponse, RegionResponseTypedDict
+    from .regionstatusinput import (
+        RegionStatusInput,
+        RegionStatusInputStatus,
+        RegionStatusInputTypedDict,
+    )
     from .regiontrainingbehaviorinput import (
         RegionTrainingBehaviorInput,
         RegionTrainingBehaviorInputBehavior,
@@ -730,6 +880,12 @@ if TYPE_CHECKING:
         RemoveDatasetRasterRequestTypedDict,
         RemoveDatasetRasterResponse,
         RemoveDatasetRasterResponseTypedDict,
+    )
+    from .remove_scene_from_workspaceop import (
+        RemoveSceneFromWorkspaceRequest,
+        RemoveSceneFromWorkspaceRequestTypedDict,
+        RemoveSceneFromWorkspaceResponse,
+        RemoveSceneFromWorkspaceResponseTypedDict,
     )
     from .rename_folderop import (
         RenameFolderRequest,
@@ -761,6 +917,16 @@ if TYPE_CHECKING:
         RenameVectorInputBody,
         RenameVectorInputBodyTypedDict,
     )
+    from .reorder_scenesop import (
+        ReorderScenesRequest,
+        ReorderScenesRequestTypedDict,
+        ReorderScenesResponse,
+        ReorderScenesResponseTypedDict,
+    )
+    from .reorderscenesinputbody import (
+        ReorderScenesInputBody,
+        ReorderScenesInputBodyTypedDict,
+    )
     from .resume_messageop import (
         ResumeMessageRequest,
         ResumeMessageRequestTypedDict,
@@ -770,6 +936,12 @@ if TYPE_CHECKING:
     from .resumemessageinputbody import (
         ResumeMessageInputBody,
         ResumeMessageInputBodyTypedDict,
+    )
+    from .revoke_inviteop import (
+        RevokeInviteRequest,
+        RevokeInviteRequestTypedDict,
+        RevokeInviteResponse,
+        RevokeInviteResponseTypedDict,
     )
     from .run_custom_flowop import (
         RunCustomFlowRequest,
@@ -781,6 +953,17 @@ if TYPE_CHECKING:
         RunCustomFlowInputBody,
         RunCustomFlowInputBodyTypedDict,
     )
+    from .save_sceneop import (
+        SaveSceneRequest,
+        SaveSceneRequestTypedDict,
+        SaveSceneResponse,
+        SaveSceneResponseTypedDict,
+    )
+    from .scenebody import SceneBody, SceneBodyTypedDict
+    from .scenechannel import SceneChannel, SceneChannelTypedDict
+    from .sceneraster import SceneRaster, SceneRasterTypedDict
+    from .scenerasterinput import SceneRasterInput, SceneRasterInputTypedDict
+    from .sceneresponse import SceneResponse, SceneResponseTypedDict
     from .security import Security, SecurityTypedDict
     from .send_messageop import (
         SendMessageRequest,
@@ -793,12 +976,63 @@ if TYPE_CHECKING:
         SendMessageInputBodyTypedDict,
     )
     from .sessioncontext import SessionContext, SessionContextTypedDict
-    from .sessionmessage import Role, SessionMessage, SessionMessageTypedDict
+    from .sessionmessage import (
+        SessionMessage,
+        SessionMessageRole,
+        SessionMessageTypedDict,
+    )
     from .sessionresponse import SessionResponse, SessionResponseTypedDict
+    from .set_member_roleop import (
+        SetMemberRoleRequest,
+        SetMemberRoleRequestTypedDict,
+        SetMemberRoleResponse,
+        SetMemberRoleResponseTypedDict,
+    )
+    from .setmemberroleinputbody import (
+        SetMemberRoleInputBody,
+        SetMemberRoleInputBodyRole,
+        SetMemberRoleInputBodyTypedDict,
+    )
     from .smartsegparams import RefiningMode, SmartsegParams, SmartsegParamsTypedDict
     from .taskprogress import TaskProgress, TaskProgressTypedDict
     from .tenantresponse import TenantResponse, TenantResponseTypedDict
+    from .train_modelop import TrainModelResponse, TrainModelResponseTypedDict
+    from .trainingresponse import (
+        TrainingResponse,
+        TrainingResponseStatus,
+        TrainingResponseTypedDict,
+    )
+    from .trainingsettings import Geometry, TrainingSettings, TrainingSettingsTypedDict
+    from .trainingspecification import (
+        TrainingSpecification,
+        TrainingSpecificationTypedDict,
+    )
+    from .trainmodelbody import ModelType, TrainModelBody, TrainModelBodyTypedDict
     from .transaction import Transaction, TransactionTypedDict
+    from .undelete_annotationsop import (
+        UndeleteAnnotationsRequest,
+        UndeleteAnnotationsRequestTypedDict,
+        UndeleteAnnotationsResponse,
+        UndeleteAnnotationsResponseTypedDict,
+    )
+    from .undelete_regionsop import (
+        UndeleteRegionsResponse,
+        UndeleteRegionsResponseTypedDict,
+    )
+    from .undeleteannotationsinputbody import (
+        UndeleteAnnotationsInputBody,
+        UndeleteAnnotationsInputBodyTypedDict,
+    )
+    from .undeleteregionsinputbody import (
+        UndeleteRegionsInputBody,
+        UndeleteRegionsInputBodyTypedDict,
+    )
+    from .update_annotation_geometryop import (
+        UpdateAnnotationGeometryRequest,
+        UpdateAnnotationGeometryRequestTypedDict,
+        UpdateAnnotationGeometryResponse,
+        UpdateAnnotationGeometryResponseTypedDict,
+    )
     from .update_annotations_classop import (
         UpdateAnnotationsClassRequest,
         UpdateAnnotationsClassRequestTypedDict,
@@ -823,11 +1057,29 @@ if TYPE_CHECKING:
         UpdateDatasetRasterResponse,
         UpdateDatasetRasterResponseTypedDict,
     )
+    from .update_dataset_region_statusesop import (
+        UpdateDatasetRegionStatusesRequest,
+        UpdateDatasetRegionStatusesRequestTypedDict,
+        UpdateDatasetRegionStatusesResponse,
+        UpdateDatasetRegionStatusesResponseTypedDict,
+    )
     from .update_datasetop import (
         UpdateDatasetRequest,
         UpdateDatasetRequestTypedDict,
         UpdateDatasetResponse,
         UpdateDatasetResponseTypedDict,
+    )
+    from .update_mapop import (
+        UpdateMapRequest,
+        UpdateMapRequestTypedDict,
+        UpdateMapResponse,
+        UpdateMapResponseTypedDict,
+    )
+    from .update_modelop import (
+        UpdateModelRequest,
+        UpdateModelRequestTypedDict,
+        UpdateModelResponse,
+        UpdateModelResponseTypedDict,
     )
     from .update_rasterop import (
         UpdateRasterRequest,
@@ -846,6 +1098,16 @@ if TYPE_CHECKING:
     from .update_regions_training_behaviorop import (
         UpdateRegionsTrainingBehaviorResponse,
         UpdateRegionsTrainingBehaviorResponseTypedDict,
+    )
+    from .update_workspaceop import (
+        UpdateWorkspaceRequest,
+        UpdateWorkspaceRequestTypedDict,
+        UpdateWorkspaceResponse,
+        UpdateWorkspaceResponseTypedDict,
+    )
+    from .updateannotationgeometryinputbody import (
+        UpdateAnnotationGeometryInputBody,
+        UpdateAnnotationGeometryInputBodyTypedDict,
     )
     from .updateannotationsclassinputbody import (
         UpdateAnnotationsClassInputBody,
@@ -867,9 +1129,22 @@ if TYPE_CHECKING:
         UpdateDatasetRasterInputBody,
         UpdateDatasetRasterInputBodyTypedDict,
     )
+    from .updatedatasetregionstatusesinputbody import (
+        UpdateDatasetRegionStatusesInputBody,
+        UpdateDatasetRegionStatusesInputBodyTypedDict,
+    )
+    from .updatemapinputbody import UpdateMapInputBody, UpdateMapInputBodyTypedDict
+    from .updatemodelinputbody import (
+        UpdateModelInputBody,
+        UpdateModelInputBodyTypedDict,
+    )
     from .updaterasterinputbody import (
         UpdateRasterInputBody,
         UpdateRasterInputBodyTypedDict,
+    )
+    from .updateworkspaceinputbody import (
+        UpdateWorkspaceInputBody,
+        UpdateWorkspaceInputBodyTypedDict,
     )
     from .upload_geojsonop import (
         UploadGeojsonFile,
@@ -907,11 +1182,17 @@ if TYPE_CHECKING:
     )
     from .uploadoutputbody import UploadOutputBody, UploadOutputBodyTypedDict
     from .uploadrastersource import UploadRasterSource, UploadRasterSourceTypedDict
+    from .vectordestinationinputbody import (
+        VectorDestinationInputBody,
+        VectorDestinationInputBodyTypedDict,
+    )
     from .vectorfeatures import VectorFeatures, VectorFeaturesTypedDict
     from .vectorfeaturesdata import VectorFeaturesData, VectorFeaturesDataTypedDict
     from .vectormetadata import VectorMetadata, VectorMetadataTypedDict
     from .vectorresponse import VectorResponse, VectorResponseTypedDict
     from .wmtsrastersource import WMTSRasterSource, WMTSRasterSourceTypedDict
+    from .workspacemetadata import WorkspaceMetadata, WorkspaceMetadataTypedDict
+    from .workspaceresponse import WorkspaceResponse, WorkspaceResponseTypedDict
 
 __all__ = [
     "AddDatasetRastersInputBody",
@@ -958,12 +1239,24 @@ __all__ = [
     "CancelInferenceRequestTypedDict",
     "CancelInferenceResponse",
     "CancelInferenceResponseTypedDict",
+    "CancelTrainingRequest",
+    "CancelTrainingRequestTypedDict",
+    "CancelTrainingResponse",
+    "CancelTrainingResponseTypedDict",
     "ChangeDetectionBody",
     "ChangeDetectionBodyTypedDict",
     "ChatMessageResponse",
     "ChatMessageResponseTypedDict",
     "ClassResponse",
     "ClassResponseTypedDict",
+    "CopyRasterRequest",
+    "CopyRasterRequestTypedDict",
+    "CopyRasterResponse",
+    "CopyRasterResponseTypedDict",
+    "CopyVectorRequest",
+    "CopyVectorRequestTypedDict",
+    "CopyVectorResponse",
+    "CopyVectorResponseTypedDict",
     "CountDatasetsForProjectRequest",
     "CountDatasetsForProjectRequestTypedDict",
     "CountDatasetsForProjectResponse",
@@ -1026,10 +1319,24 @@ __all__ = [
     "CreateEmptyVectorInputBodyTypedDict",
     "CreateEmptyVectorResponse",
     "CreateEmptyVectorResponseTypedDict",
+    "CreateExternalRasterInputBody",
+    "CreateExternalRasterInputBodyType",
+    "CreateExternalRasterInputBodyTypedDict",
+    "CreateExternalRasterResponse",
+    "CreateExternalRasterResponseTypedDict",
     "CreateFolderInputBody",
     "CreateFolderInputBodyTypedDict",
     "CreateFolderResponse",
     "CreateFolderResponseTypedDict",
+    "CreateInviteInputBody",
+    "CreateInviteInputBodyRole",
+    "CreateInviteInputBodyTypedDict",
+    "CreateInviteResponse",
+    "CreateInviteResponseTypedDict",
+    "CreateMapInputBody",
+    "CreateMapInputBodyTypedDict",
+    "CreateMapResponse",
+    "CreateMapResponseTypedDict",
     "CreateProjectInputBody",
     "CreateProjectInputBodyTypedDict",
     "CreateProjectResponse",
@@ -1040,6 +1347,12 @@ __all__ = [
     "CreateRegionsInRasterRequestTypedDict",
     "CreateRegionsInRasterResponse",
     "CreateRegionsInRasterResponseTypedDict",
+    "CreateScenesInWorkspaceInputBody",
+    "CreateScenesInWorkspaceInputBodyTypedDict",
+    "CreateScenesInWorkspaceRequest",
+    "CreateScenesInWorkspaceRequestTypedDict",
+    "CreateScenesInWorkspaceResponse",
+    "CreateScenesInWorkspaceResponseTypedDict",
     "CreateSessionArtifactInputBody",
     "CreateSessionArtifactInputBodyType",
     "CreateSessionArtifactInputBodyTypedDict",
@@ -1051,6 +1364,10 @@ __all__ = [
     "CreateSessionInProjectRequestTypedDict",
     "CreateSessionInProjectResponse",
     "CreateSessionInProjectResponseTypedDict",
+    "CreateWorkspaceInputBody",
+    "CreateWorkspaceInputBodyTypedDict",
+    "CreateWorkspaceResponse",
+    "CreateWorkspaceResponseTypedDict",
     "CustomFlowRunDetailsResponse",
     "CustomFlowRunDetailsResponseTypedDict",
     "CustomFlowRunInfo",
@@ -1090,6 +1407,10 @@ __all__ = [
     "DeleteFrozenDatasetRequestTypedDict",
     "DeleteFrozenDatasetResponse",
     "DeleteFrozenDatasetResponseTypedDict",
+    "DeleteMapRequest",
+    "DeleteMapRequestTypedDict",
+    "DeleteMapResponse",
+    "DeleteMapResponseTypedDict",
     "DeleteModelRequest",
     "DeleteModelRequestTypedDict",
     "DeleteModelResponse",
@@ -1108,6 +1429,10 @@ __all__ = [
     "DeleteVectorRequestTypedDict",
     "DeleteVectorResponse",
     "DeleteVectorResponseTypedDict",
+    "DeleteWorkspaceRequest",
+    "DeleteWorkspaceRequestTypedDict",
+    "DeleteWorkspaceResponse",
+    "DeleteWorkspaceResponseTypedDict",
     "EntityDeletionResponse",
     "EntityDeletionResponseTypedDict",
     "ErrorDetail",
@@ -1124,6 +1449,8 @@ __all__ = [
     "EstimateModelApplicationOnFileResponseTypedDict",
     "EstimateModelResponse",
     "EstimateModelResponseTypedDict",
+    "EstimateModelTrainingResponse",
+    "EstimateModelTrainingResponseTypedDict",
     "EstimateModifier",
     "EstimateModifierType",
     "EstimateModifierTypedDict",
@@ -1152,6 +1479,7 @@ __all__ = [
     "FrozenDatasetResponse",
     "FrozenDatasetResponseStatus",
     "FrozenDatasetResponseTypedDict",
+    "Geometry",
     "GetAnnotationPreviewRequest",
     "GetAnnotationPreviewRequestTypedDict",
     "GetAnnotationPreviewResponse",
@@ -1244,6 +1572,18 @@ __all__ = [
     "GetInferencesForTenantRequestTypedDict",
     "GetInferencesForTenantResponse",
     "GetInferencesForTenantResponseTypedDict",
+    "GetInvitesForTenantRequest",
+    "GetInvitesForTenantRequestTypedDict",
+    "GetInvitesForTenantResponse",
+    "GetInvitesForTenantResponseTypedDict",
+    "GetMapRequest",
+    "GetMapRequestTypedDict",
+    "GetMapResponse",
+    "GetMapResponseTypedDict",
+    "GetMapsForProjectRequest",
+    "GetMapsForProjectRequestTypedDict",
+    "GetMapsForProjectResponse",
+    "GetMapsForProjectResponseTypedDict",
     "GetModelClassesRequest",
     "GetModelClassesRequestTypedDict",
     "GetModelClassesResponse",
@@ -1311,6 +1651,10 @@ __all__ = [
     "GetRegionsForRasterRequestTypedDict",
     "GetRegionsForRasterResponse",
     "GetRegionsForRasterResponseTypedDict",
+    "GetScenesInWorkspaceRequest",
+    "GetScenesInWorkspaceRequestTypedDict",
+    "GetScenesInWorkspaceResponse",
+    "GetScenesInWorkspaceResponseTypedDict",
     "GetSessionArtifactRequest",
     "GetSessionArtifactRequestTypedDict",
     "GetSessionArtifactResponse",
@@ -1337,6 +1681,8 @@ __all__ = [
     "GetTenantBalanceByTenantIDResponseTypedDict",
     "GetTenantBalanceResponse",
     "GetTenantBalanceResponseTypedDict",
+    "GetTenantMembersResponse",
+    "GetTenantMembersResponseTypedDict",
     "GetTenantTransactionsByTenantIDRequest",
     "GetTenantTransactionsByTenantIDRequestTypedDict",
     "GetTenantTransactionsByTenantIDResponse",
@@ -1357,6 +1703,14 @@ __all__ = [
     "GetVectorsForRasterRequestTypedDict",
     "GetVectorsForRasterResponse",
     "GetVectorsForRasterResponseTypedDict",
+    "GetWorkspaceRequest",
+    "GetWorkspaceRequestTypedDict",
+    "GetWorkspaceResponse",
+    "GetWorkspaceResponseTypedDict",
+    "GetWorkspacesForProjectRequest",
+    "GetWorkspacesForProjectRequestTypedDict",
+    "GetWorkspacesForProjectResponse",
+    "GetWorkspacesForProjectResponseTypedDict",
     "HealthOutputBody",
     "HealthOutputBodyTypedDict",
     "HealthResponse",
@@ -1366,12 +1720,29 @@ __all__ = [
     "InferenceParamsTypedDict",
     "InferenceResponse",
     "InferenceResponseTypedDict",
+    "InviteResponse",
+    "InviteResponseStatus",
+    "InviteResponseTypedDict",
     "LoginResponse",
     "LoginResponseTypedDict",
     "LoginWithPasswordInputBody",
     "LoginWithPasswordInputBodyTypedDict",
     "LoginWithPasswordResponse",
     "LoginWithPasswordResponseTypedDict",
+    "MapMetadata",
+    "MapMetadataTypedDict",
+    "MapResponse",
+    "MapResponseTypedDict",
+    "MapSharing",
+    "MapSharingTypedDict",
+    "MemberResponse",
+    "MemberResponseTypedDict",
+    "MergeVectorsInputBody",
+    "MergeVectorsInputBodyTypedDict",
+    "MergeVectorsRequest",
+    "MergeVectorsRequestTypedDict",
+    "MergeVectorsResponse",
+    "MergeVectorsResponseTypedDict",
     "MessageContext",
     "MessageContextInput",
     "MessageContextInputType",
@@ -1380,6 +1751,17 @@ __all__ = [
     "Mode",
     "ModelClassesResponse",
     "ModelClassesResponseTypedDict",
+    "ModelType",
+    "MoveRasterRequest",
+    "MoveRasterRequestTypedDict",
+    "MoveRasterResponse",
+    "MoveRasterResponseTypedDict",
+    "MoveVectorRequest",
+    "MoveVectorRequestTypedDict",
+    "MoveVectorResponse",
+    "MoveVectorResponseTypedDict",
+    "NewModelResponse",
+    "NewModelResponseTypedDict",
     "OSMRasterSource",
     "OSMRasterSourceTypedDict",
     "OfficialModelResponse",
@@ -1394,6 +1776,8 @@ __all__ = [
     "PrivateModelResponseTypedDict",
     "ProjectResponse",
     "ProjectResponseTypedDict",
+    "RasterDestinationBody",
+    "RasterDestinationBodyTypedDict",
     "RasterEstimate",
     "RasterEstimateTypedDict",
     "RasterResponse",
@@ -1420,6 +1804,9 @@ __all__ = [
     "RegionPayloadInputTypedDict",
     "RegionResponse",
     "RegionResponseTypedDict",
+    "RegionStatusInput",
+    "RegionStatusInputStatus",
+    "RegionStatusInputTypedDict",
     "RegionTrainingBehaviorInput",
     "RegionTrainingBehaviorInputBehavior",
     "RegionTrainingBehaviorInputTypedDict",
@@ -1427,6 +1814,10 @@ __all__ = [
     "RemoveDatasetRasterRequestTypedDict",
     "RemoveDatasetRasterResponse",
     "RemoveDatasetRasterResponseTypedDict",
+    "RemoveSceneFromWorkspaceRequest",
+    "RemoveSceneFromWorkspaceRequestTypedDict",
+    "RemoveSceneFromWorkspaceResponse",
+    "RemoveSceneFromWorkspaceResponseTypedDict",
     "RenameFolderInputBody",
     "RenameFolderInputBodyTypedDict",
     "RenameFolderRequest",
@@ -1445,19 +1836,42 @@ __all__ = [
     "RenameVectorRequestTypedDict",
     "RenameVectorResponse",
     "RenameVectorResponseTypedDict",
+    "ReorderScenesInputBody",
+    "ReorderScenesInputBodyTypedDict",
+    "ReorderScenesRequest",
+    "ReorderScenesRequestTypedDict",
+    "ReorderScenesResponse",
+    "ReorderScenesResponseTypedDict",
     "ResumeMessageInputBody",
     "ResumeMessageInputBodyTypedDict",
     "ResumeMessageRequest",
     "ResumeMessageRequestTypedDict",
     "ResumeMessageResponse",
     "ResumeMessageResponseTypedDict",
-    "Role",
+    "RevokeInviteRequest",
+    "RevokeInviteRequestTypedDict",
+    "RevokeInviteResponse",
+    "RevokeInviteResponseTypedDict",
     "RunCustomFlowInputBody",
     "RunCustomFlowInputBodyTypedDict",
     "RunCustomFlowRequest",
     "RunCustomFlowRequestTypedDict",
     "RunCustomFlowResponse",
     "RunCustomFlowResponseTypedDict",
+    "SaveSceneRequest",
+    "SaveSceneRequestTypedDict",
+    "SaveSceneResponse",
+    "SaveSceneResponseTypedDict",
+    "SceneBody",
+    "SceneBodyTypedDict",
+    "SceneChannel",
+    "SceneChannelTypedDict",
+    "SceneRaster",
+    "SceneRasterInput",
+    "SceneRasterInputTypedDict",
+    "SceneRasterTypedDict",
+    "SceneResponse",
+    "SceneResponseTypedDict",
     "Security",
     "SecurityTypedDict",
     "SendMessageInputBody",
@@ -1469,9 +1883,17 @@ __all__ = [
     "SessionContext",
     "SessionContextTypedDict",
     "SessionMessage",
+    "SessionMessageRole",
     "SessionMessageTypedDict",
     "SessionResponse",
     "SessionResponseTypedDict",
+    "SetMemberRoleInputBody",
+    "SetMemberRoleInputBodyRole",
+    "SetMemberRoleInputBodyTypedDict",
+    "SetMemberRoleRequest",
+    "SetMemberRoleRequestTypedDict",
+    "SetMemberRoleResponse",
+    "SetMemberRoleResponseTypedDict",
     "SizeProfile",
     "SmartsegParams",
     "SmartsegParamsTypedDict",
@@ -1481,10 +1903,37 @@ __all__ = [
     "TaskProgressTypedDict",
     "TenantResponse",
     "TenantResponseTypedDict",
+    "TrainModelBody",
+    "TrainModelBodyTypedDict",
+    "TrainModelResponse",
+    "TrainModelResponseTypedDict",
     "TrainingBehavior",
+    "TrainingResponse",
+    "TrainingResponseStatus",
+    "TrainingResponseTypedDict",
+    "TrainingSettings",
+    "TrainingSettingsTypedDict",
+    "TrainingSpecification",
+    "TrainingSpecificationTypedDict",
     "Transaction",
     "TransactionTypedDict",
+    "UndeleteAnnotationsInputBody",
+    "UndeleteAnnotationsInputBodyTypedDict",
+    "UndeleteAnnotationsRequest",
+    "UndeleteAnnotationsRequestTypedDict",
+    "UndeleteAnnotationsResponse",
+    "UndeleteAnnotationsResponseTypedDict",
+    "UndeleteRegionsInputBody",
+    "UndeleteRegionsInputBodyTypedDict",
+    "UndeleteRegionsResponse",
+    "UndeleteRegionsResponseTypedDict",
     "UnknownSource",
+    "UpdateAnnotationGeometryInputBody",
+    "UpdateAnnotationGeometryInputBodyTypedDict",
+    "UpdateAnnotationGeometryRequest",
+    "UpdateAnnotationGeometryRequestTypedDict",
+    "UpdateAnnotationGeometryResponse",
+    "UpdateAnnotationGeometryResponseTypedDict",
     "UpdateAnnotationsClassInputBody",
     "UpdateAnnotationsClassInputBodyTypedDict",
     "UpdateAnnotationsClassRequest",
@@ -1511,10 +1960,28 @@ __all__ = [
     "UpdateDatasetRasterRequestTypedDict",
     "UpdateDatasetRasterResponse",
     "UpdateDatasetRasterResponseTypedDict",
+    "UpdateDatasetRegionStatusesInputBody",
+    "UpdateDatasetRegionStatusesInputBodyTypedDict",
+    "UpdateDatasetRegionStatusesRequest",
+    "UpdateDatasetRegionStatusesRequestTypedDict",
+    "UpdateDatasetRegionStatusesResponse",
+    "UpdateDatasetRegionStatusesResponseTypedDict",
     "UpdateDatasetRequest",
     "UpdateDatasetRequestTypedDict",
     "UpdateDatasetResponse",
     "UpdateDatasetResponseTypedDict",
+    "UpdateMapInputBody",
+    "UpdateMapInputBodyTypedDict",
+    "UpdateMapRequest",
+    "UpdateMapRequestTypedDict",
+    "UpdateMapResponse",
+    "UpdateMapResponseTypedDict",
+    "UpdateModelInputBody",
+    "UpdateModelInputBodyTypedDict",
+    "UpdateModelRequest",
+    "UpdateModelRequestTypedDict",
+    "UpdateModelResponse",
+    "UpdateModelResponseTypedDict",
     "UpdateRasterInputBody",
     "UpdateRasterInputBodyTypedDict",
     "UpdateRasterRequest",
@@ -1527,6 +1994,12 @@ __all__ = [
     "UpdateRegionsMetadataResponseTypedDict",
     "UpdateRegionsTrainingBehaviorResponse",
     "UpdateRegionsTrainingBehaviorResponseTypedDict",
+    "UpdateWorkspaceInputBody",
+    "UpdateWorkspaceInputBodyTypedDict",
+    "UpdateWorkspaceRequest",
+    "UpdateWorkspaceRequestTypedDict",
+    "UpdateWorkspaceResponse",
+    "UpdateWorkspaceResponseTypedDict",
     "UploadAnnotationsOutputBody",
     "UploadAnnotationsOutputBodyTypedDict",
     "UploadGeojsonFile",
@@ -1557,6 +2030,8 @@ __all__ = [
     "UploadShapefileRequestTypedDict",
     "UploadShapefileResponse",
     "UploadShapefileResponseTypedDict",
+    "VectorDestinationInputBody",
+    "VectorDestinationInputBodyTypedDict",
     "VectorFeatures",
     "VectorFeaturesData",
     "VectorFeaturesDataTypedDict",
@@ -1567,6 +2042,10 @@ __all__ = [
     "VectorResponseTypedDict",
     "WMTSRasterSource",
     "WMTSRasterSourceTypedDict",
+    "WorkspaceMetadata",
+    "WorkspaceMetadataTypedDict",
+    "WorkspaceResponse",
+    "WorkspaceResponseTypedDict",
 ]
 
 _dynamic_imports: dict[str, str] = {
@@ -1612,6 +2091,10 @@ _dynamic_imports: dict[str, str] = {
     "CancelInferenceRequestTypedDict": ".cancel_inferenceop",
     "CancelInferenceResponse": ".cancel_inferenceop",
     "CancelInferenceResponseTypedDict": ".cancel_inferenceop",
+    "CancelTrainingRequest": ".cancel_trainingop",
+    "CancelTrainingRequestTypedDict": ".cancel_trainingop",
+    "CancelTrainingResponse": ".cancel_trainingop",
+    "CancelTrainingResponseTypedDict": ".cancel_trainingop",
     "ChangeDetectionBody": ".changedetectionbody",
     "ChangeDetectionBodyTypedDict": ".changedetectionbody",
     "Mode": ".changedetectionbody",
@@ -1622,6 +2105,14 @@ _dynamic_imports: dict[str, str] = {
     "ClassResponseTypedDict": ".classresponse",
     "COGRasterSource": ".cograstersource",
     "COGRasterSourceTypedDict": ".cograstersource",
+    "CopyRasterRequest": ".copy_rasterop",
+    "CopyRasterRequestTypedDict": ".copy_rasterop",
+    "CopyRasterResponse": ".copy_rasterop",
+    "CopyRasterResponseTypedDict": ".copy_rasterop",
+    "CopyVectorRequest": ".copy_vectorop",
+    "CopyVectorRequestTypedDict": ".copy_vectorop",
+    "CopyVectorResponse": ".copy_vectorop",
+    "CopyVectorResponseTypedDict": ".copy_vectorop",
     "CountDatasetsForProjectRequest": ".count_datasets_for_projectop",
     "CountDatasetsForProjectRequestTypedDict": ".count_datasets_for_projectop",
     "CountDatasetsForProjectResponse": ".count_datasets_for_projectop",
@@ -1676,14 +2167,24 @@ _dynamic_imports: dict[str, str] = {
     "CreateDatasetResponseTypedDict": ".create_datasetop",
     "CreateEmptyVectorResponse": ".create_empty_vectorop",
     "CreateEmptyVectorResponseTypedDict": ".create_empty_vectorop",
+    "CreateExternalRasterResponse": ".create_external_rasterop",
+    "CreateExternalRasterResponseTypedDict": ".create_external_rasterop",
     "CreateFolderResponse": ".create_folderop",
     "CreateFolderResponseTypedDict": ".create_folderop",
+    "CreateInviteResponse": ".create_inviteop",
+    "CreateInviteResponseTypedDict": ".create_inviteop",
+    "CreateMapResponse": ".create_mapop",
+    "CreateMapResponseTypedDict": ".create_mapop",
     "CreateProjectResponse": ".create_projectop",
     "CreateProjectResponseTypedDict": ".create_projectop",
     "CreateRegionsInRasterRequest": ".create_regions_in_rasterop",
     "CreateRegionsInRasterRequestTypedDict": ".create_regions_in_rasterop",
     "CreateRegionsInRasterResponse": ".create_regions_in_rasterop",
     "CreateRegionsInRasterResponseTypedDict": ".create_regions_in_rasterop",
+    "CreateScenesInWorkspaceRequest": ".create_scenes_in_workspaceop",
+    "CreateScenesInWorkspaceRequestTypedDict": ".create_scenes_in_workspaceop",
+    "CreateScenesInWorkspaceResponse": ".create_scenes_in_workspaceop",
+    "CreateScenesInWorkspaceResponseTypedDict": ".create_scenes_in_workspaceop",
     "CreateSessionArtifactRequest": ".create_session_artifactop",
     "CreateSessionArtifactRequestTypedDict": ".create_session_artifactop",
     "CreateSessionArtifactResponse": ".create_session_artifactop",
@@ -1692,6 +2193,8 @@ _dynamic_imports: dict[str, str] = {
     "CreateSessionInProjectRequestTypedDict": ".create_session_in_projectop",
     "CreateSessionInProjectResponse": ".create_session_in_projectop",
     "CreateSessionInProjectResponseTypedDict": ".create_session_in_projectop",
+    "CreateWorkspaceResponse": ".create_workspaceop",
+    "CreateWorkspaceResponseTypedDict": ".create_workspaceop",
     "CreateAnnotationsInVectorInputBody": ".createannotationsinvectorinputbody",
     "CreateAnnotationsInVectorInputBodyTypedDict": ".createannotationsinvectorinputbody",
     "CreateClassInProjectInputBody": ".createclassinprojectinputbody",
@@ -1700,15 +2203,27 @@ _dynamic_imports: dict[str, str] = {
     "CreateDatasetInputBodyTypedDict": ".createdatasetinputbody",
     "CreateEmptyVectorInputBody": ".createemptyvectorinputbody",
     "CreateEmptyVectorInputBodyTypedDict": ".createemptyvectorinputbody",
+    "CreateExternalRasterInputBody": ".createexternalrasterinputbody",
+    "CreateExternalRasterInputBodyType": ".createexternalrasterinputbody",
+    "CreateExternalRasterInputBodyTypedDict": ".createexternalrasterinputbody",
     "CreateFolderInputBody": ".createfolderinputbody",
     "CreateFolderInputBodyTypedDict": ".createfolderinputbody",
+    "CreateInviteInputBody": ".createinviteinputbody",
+    "CreateInviteInputBodyRole": ".createinviteinputbody",
+    "CreateInviteInputBodyTypedDict": ".createinviteinputbody",
+    "CreateMapInputBody": ".createmapinputbody",
+    "CreateMapInputBodyTypedDict": ".createmapinputbody",
     "CreateProjectInputBody": ".createprojectinputbody",
     "CreateProjectInputBodyTypedDict": ".createprojectinputbody",
     "CreateRegionsInRasterInputBody": ".createregionsinrasterinputbody",
     "CreateRegionsInRasterInputBodyTypedDict": ".createregionsinrasterinputbody",
+    "CreateScenesInWorkspaceInputBody": ".createscenesinworkspaceinputbody",
+    "CreateScenesInWorkspaceInputBodyTypedDict": ".createscenesinworkspaceinputbody",
     "CreateSessionArtifactInputBody": ".createsessionartifactinputbody",
     "CreateSessionArtifactInputBodyType": ".createsessionartifactinputbody",
     "CreateSessionArtifactInputBodyTypedDict": ".createsessionartifactinputbody",
+    "CreateWorkspaceInputBody": ".createworkspaceinputbody",
+    "CreateWorkspaceInputBodyTypedDict": ".createworkspaceinputbody",
     "CustomFlowRunDetailsResponse": ".customflowrundetailsresponse",
     "CustomFlowRunDetailsResponseTypedDict": ".customflowrundetailsresponse",
     "CustomFlowRunInfo": ".customflowruninfo",
@@ -1746,6 +2261,10 @@ _dynamic_imports: dict[str, str] = {
     "DeleteFrozenDatasetRequestTypedDict": ".delete_frozen_datasetop",
     "DeleteFrozenDatasetResponse": ".delete_frozen_datasetop",
     "DeleteFrozenDatasetResponseTypedDict": ".delete_frozen_datasetop",
+    "DeleteMapRequest": ".delete_mapop",
+    "DeleteMapRequestTypedDict": ".delete_mapop",
+    "DeleteMapResponse": ".delete_mapop",
+    "DeleteMapResponseTypedDict": ".delete_mapop",
     "DeleteModelRequest": ".delete_modelop",
     "DeleteModelRequestTypedDict": ".delete_modelop",
     "DeleteModelResponse": ".delete_modelop",
@@ -1764,6 +2283,10 @@ _dynamic_imports: dict[str, str] = {
     "DeleteVectorRequestTypedDict": ".delete_vectorop",
     "DeleteVectorResponse": ".delete_vectorop",
     "DeleteVectorResponseTypedDict": ".delete_vectorop",
+    "DeleteWorkspaceRequest": ".delete_workspaceop",
+    "DeleteWorkspaceRequestTypedDict": ".delete_workspaceop",
+    "DeleteWorkspaceResponse": ".delete_workspaceop",
+    "DeleteWorkspaceResponseTypedDict": ".delete_workspaceop",
     "DeleteAnnotationsInputBody": ".deleteannotationsinputbody",
     "DeleteAnnotationsInputBodyTypedDict": ".deleteannotationsinputbody",
     "EntityDeletionResponse": ".entitydeletionresponse",
@@ -1780,6 +2303,8 @@ _dynamic_imports: dict[str, str] = {
     "EstimateModelApplicationOnFileRequestTypedDict": ".estimate_model_application_on_fileop",
     "EstimateModelApplicationOnFileResponse": ".estimate_model_application_on_fileop",
     "EstimateModelApplicationOnFileResponseTypedDict": ".estimate_model_application_on_fileop",
+    "EstimateModelTrainingResponse": ".estimate_model_trainingop",
+    "EstimateModelTrainingResponseTypedDict": ".estimate_model_trainingop",
     "EstimateModelResponse": ".estimatemodelresponse",
     "EstimateModelResponseTypedDict": ".estimatemodelresponse",
     "EstimateModifier": ".estimatemodifier",
@@ -1902,6 +2427,18 @@ _dynamic_imports: dict[str, str] = {
     "GetInferencesForTenantRequestTypedDict": ".get_inferences_for_tenantop",
     "GetInferencesForTenantResponse": ".get_inferences_for_tenantop",
     "GetInferencesForTenantResponseTypedDict": ".get_inferences_for_tenantop",
+    "GetInvitesForTenantRequest": ".get_invites_for_tenantop",
+    "GetInvitesForTenantRequestTypedDict": ".get_invites_for_tenantop",
+    "GetInvitesForTenantResponse": ".get_invites_for_tenantop",
+    "GetInvitesForTenantResponseTypedDict": ".get_invites_for_tenantop",
+    "GetMapRequest": ".get_mapop",
+    "GetMapRequestTypedDict": ".get_mapop",
+    "GetMapResponse": ".get_mapop",
+    "GetMapResponseTypedDict": ".get_mapop",
+    "GetMapsForProjectRequest": ".get_maps_for_projectop",
+    "GetMapsForProjectRequestTypedDict": ".get_maps_for_projectop",
+    "GetMapsForProjectResponse": ".get_maps_for_projectop",
+    "GetMapsForProjectResponseTypedDict": ".get_maps_for_projectop",
     "GetModelClassesRequest": ".get_model_classesop",
     "GetModelClassesRequestTypedDict": ".get_model_classesop",
     "GetModelClassesResponse": ".get_model_classesop",
@@ -1969,6 +2506,10 @@ _dynamic_imports: dict[str, str] = {
     "GetRegionsForRasterRequestTypedDict": ".get_regions_for_rasterop",
     "GetRegionsForRasterResponse": ".get_regions_for_rasterop",
     "GetRegionsForRasterResponseTypedDict": ".get_regions_for_rasterop",
+    "GetScenesInWorkspaceRequest": ".get_scenes_in_workspaceop",
+    "GetScenesInWorkspaceRequestTypedDict": ".get_scenes_in_workspaceop",
+    "GetScenesInWorkspaceResponse": ".get_scenes_in_workspaceop",
+    "GetScenesInWorkspaceResponseTypedDict": ".get_scenes_in_workspaceop",
     "GetSessionArtifactRequest": ".get_session_artifactop",
     "GetSessionArtifactRequestTypedDict": ".get_session_artifactop",
     "GetSessionArtifactResponse": ".get_session_artifactop",
@@ -1993,6 +2534,8 @@ _dynamic_imports: dict[str, str] = {
     "GetTenantBalanceByTenantIDResponseTypedDict": ".get_tenant_balance_by_tenant_idop",
     "GetTenantBalanceResponse": ".get_tenant_balanceop",
     "GetTenantBalanceResponseTypedDict": ".get_tenant_balanceop",
+    "GetTenantMembersResponse": ".get_tenant_membersop",
+    "GetTenantMembersResponseTypedDict": ".get_tenant_membersop",
     "GetTenantTransactionsByTenantIDRequest": ".get_tenant_transactions_by_tenant_idop",
     "GetTenantTransactionsByTenantIDRequestTypedDict": ".get_tenant_transactions_by_tenant_idop",
     "GetTenantTransactionsByTenantIDResponse": ".get_tenant_transactions_by_tenant_idop",
@@ -2013,6 +2556,14 @@ _dynamic_imports: dict[str, str] = {
     "GetVectorsForRasterRequestTypedDict": ".get_vectors_for_rasterop",
     "GetVectorsForRasterResponse": ".get_vectors_for_rasterop",
     "GetVectorsForRasterResponseTypedDict": ".get_vectors_for_rasterop",
+    "GetWorkspaceRequest": ".get_workspaceop",
+    "GetWorkspaceRequestTypedDict": ".get_workspaceop",
+    "GetWorkspaceResponse": ".get_workspaceop",
+    "GetWorkspaceResponseTypedDict": ".get_workspaceop",
+    "GetWorkspacesForProjectRequest": ".get_workspaces_for_projectop",
+    "GetWorkspacesForProjectRequestTypedDict": ".get_workspaces_for_projectop",
+    "GetWorkspacesForProjectResponse": ".get_workspaces_for_projectop",
+    "GetWorkspacesForProjectResponseTypedDict": ".get_workspaces_for_projectop",
     "GetStorageUsageOutputBody": ".getstorageusageoutputbody",
     "GetStorageUsageOutputBodyTypedDict": ".getstorageusageoutputbody",
     "HealthResponse": ".healthop",
@@ -2023,12 +2574,29 @@ _dynamic_imports: dict[str, str] = {
     "InferenceParamsTypedDict": ".inferenceparams",
     "InferenceResponse": ".inferenceresponse",
     "InferenceResponseTypedDict": ".inferenceresponse",
+    "InviteResponse": ".inviteresponse",
+    "InviteResponseStatus": ".inviteresponse",
+    "InviteResponseTypedDict": ".inviteresponse",
     "LoginWithPasswordResponse": ".login_with_passwordop",
     "LoginWithPasswordResponseTypedDict": ".login_with_passwordop",
     "LoginResponse": ".loginresponse",
     "LoginResponseTypedDict": ".loginresponse",
     "LoginWithPasswordInputBody": ".loginwithpasswordinputbody",
     "LoginWithPasswordInputBodyTypedDict": ".loginwithpasswordinputbody",
+    "MapMetadata": ".mapmetadata",
+    "MapMetadataTypedDict": ".mapmetadata",
+    "MapResponse": ".mapresponse",
+    "MapResponseTypedDict": ".mapresponse",
+    "MapSharing": ".mapsharing",
+    "MapSharingTypedDict": ".mapsharing",
+    "MemberResponse": ".memberresponse",
+    "MemberResponseTypedDict": ".memberresponse",
+    "MergeVectorsRequest": ".merge_vectorsop",
+    "MergeVectorsRequestTypedDict": ".merge_vectorsop",
+    "MergeVectorsResponse": ".merge_vectorsop",
+    "MergeVectorsResponseTypedDict": ".merge_vectorsop",
+    "MergeVectorsInputBody": ".mergevectorsinputbody",
+    "MergeVectorsInputBodyTypedDict": ".mergevectorsinputbody",
     "MessageContext": ".messagecontext",
     "MessageContextTypedDict": ".messagecontext",
     "MessageContextInput": ".messagecontextinput",
@@ -2036,6 +2604,16 @@ _dynamic_imports: dict[str, str] = {
     "MessageContextInputTypedDict": ".messagecontextinput",
     "ModelClassesResponse": ".modelclassesresponse",
     "ModelClassesResponseTypedDict": ".modelclassesresponse",
+    "MoveRasterRequest": ".move_rasterop",
+    "MoveRasterRequestTypedDict": ".move_rasterop",
+    "MoveRasterResponse": ".move_rasterop",
+    "MoveRasterResponseTypedDict": ".move_rasterop",
+    "MoveVectorRequest": ".move_vectorop",
+    "MoveVectorRequestTypedDict": ".move_vectorop",
+    "MoveVectorResponse": ".move_vectorop",
+    "MoveVectorResponseTypedDict": ".move_vectorop",
+    "NewModelResponse": ".newmodelresponse",
+    "NewModelResponseTypedDict": ".newmodelresponse",
     "OfficialModelResponse": ".officialmodelresponse",
     "OfficialModelResponseOwnership": ".officialmodelresponse",
     "OfficialModelResponseTypedDict": ".officialmodelresponse",
@@ -2050,6 +2628,8 @@ _dynamic_imports: dict[str, str] = {
     "PrivateModelResponseTypedDict": ".privatemodelresponse",
     "ProjectResponse": ".projectresponse",
     "ProjectResponseTypedDict": ".projectresponse",
+    "RasterDestinationBody": ".rasterdestinationbody",
+    "RasterDestinationBodyTypedDict": ".rasterdestinationbody",
     "RasterEstimate": ".rasterestimate",
     "RasterEstimateTypedDict": ".rasterestimate",
     "RasterResponse": ".rasterresponse",
@@ -2080,6 +2660,9 @@ _dynamic_imports: dict[str, str] = {
     "TrainingBehavior": ".regionpayloadinput",
     "RegionResponse": ".regionresponse",
     "RegionResponseTypedDict": ".regionresponse",
+    "RegionStatusInput": ".regionstatusinput",
+    "RegionStatusInputStatus": ".regionstatusinput",
+    "RegionStatusInputTypedDict": ".regionstatusinput",
     "RegionTrainingBehaviorInput": ".regiontrainingbehaviorinput",
     "RegionTrainingBehaviorInputBehavior": ".regiontrainingbehaviorinput",
     "RegionTrainingBehaviorInputTypedDict": ".regiontrainingbehaviorinput",
@@ -2087,6 +2670,10 @@ _dynamic_imports: dict[str, str] = {
     "RemoveDatasetRasterRequestTypedDict": ".remove_dataset_rasterop",
     "RemoveDatasetRasterResponse": ".remove_dataset_rasterop",
     "RemoveDatasetRasterResponseTypedDict": ".remove_dataset_rasterop",
+    "RemoveSceneFromWorkspaceRequest": ".remove_scene_from_workspaceop",
+    "RemoveSceneFromWorkspaceRequestTypedDict": ".remove_scene_from_workspaceop",
+    "RemoveSceneFromWorkspaceResponse": ".remove_scene_from_workspaceop",
+    "RemoveSceneFromWorkspaceResponseTypedDict": ".remove_scene_from_workspaceop",
     "RenameFolderRequest": ".rename_folderop",
     "RenameFolderRequestTypedDict": ".rename_folderop",
     "RenameFolderResponse": ".rename_folderop",
@@ -2105,18 +2692,42 @@ _dynamic_imports: dict[str, str] = {
     "RenameProjectInputBodyTypedDict": ".renameprojectinputbody",
     "RenameVectorInputBody": ".renamevectorinputbody",
     "RenameVectorInputBodyTypedDict": ".renamevectorinputbody",
+    "ReorderScenesRequest": ".reorder_scenesop",
+    "ReorderScenesRequestTypedDict": ".reorder_scenesop",
+    "ReorderScenesResponse": ".reorder_scenesop",
+    "ReorderScenesResponseTypedDict": ".reorder_scenesop",
+    "ReorderScenesInputBody": ".reorderscenesinputbody",
+    "ReorderScenesInputBodyTypedDict": ".reorderscenesinputbody",
     "ResumeMessageRequest": ".resume_messageop",
     "ResumeMessageRequestTypedDict": ".resume_messageop",
     "ResumeMessageResponse": ".resume_messageop",
     "ResumeMessageResponseTypedDict": ".resume_messageop",
     "ResumeMessageInputBody": ".resumemessageinputbody",
     "ResumeMessageInputBodyTypedDict": ".resumemessageinputbody",
+    "RevokeInviteRequest": ".revoke_inviteop",
+    "RevokeInviteRequestTypedDict": ".revoke_inviteop",
+    "RevokeInviteResponse": ".revoke_inviteop",
+    "RevokeInviteResponseTypedDict": ".revoke_inviteop",
     "RunCustomFlowRequest": ".run_custom_flowop",
     "RunCustomFlowRequestTypedDict": ".run_custom_flowop",
     "RunCustomFlowResponse": ".run_custom_flowop",
     "RunCustomFlowResponseTypedDict": ".run_custom_flowop",
     "RunCustomFlowInputBody": ".runcustomflowinputbody",
     "RunCustomFlowInputBodyTypedDict": ".runcustomflowinputbody",
+    "SaveSceneRequest": ".save_sceneop",
+    "SaveSceneRequestTypedDict": ".save_sceneop",
+    "SaveSceneResponse": ".save_sceneop",
+    "SaveSceneResponseTypedDict": ".save_sceneop",
+    "SceneBody": ".scenebody",
+    "SceneBodyTypedDict": ".scenebody",
+    "SceneChannel": ".scenechannel",
+    "SceneChannelTypedDict": ".scenechannel",
+    "SceneRaster": ".sceneraster",
+    "SceneRasterTypedDict": ".sceneraster",
+    "SceneRasterInput": ".scenerasterinput",
+    "SceneRasterInputTypedDict": ".scenerasterinput",
+    "SceneResponse": ".sceneresponse",
+    "SceneResponseTypedDict": ".sceneresponse",
     "Security": ".security",
     "SecurityTypedDict": ".security",
     "SendMessageRequest": ".send_messageop",
@@ -2127,11 +2738,18 @@ _dynamic_imports: dict[str, str] = {
     "SendMessageInputBodyTypedDict": ".sendmessageinputbody",
     "SessionContext": ".sessioncontext",
     "SessionContextTypedDict": ".sessioncontext",
-    "Role": ".sessionmessage",
     "SessionMessage": ".sessionmessage",
+    "SessionMessageRole": ".sessionmessage",
     "SessionMessageTypedDict": ".sessionmessage",
     "SessionResponse": ".sessionresponse",
     "SessionResponseTypedDict": ".sessionresponse",
+    "SetMemberRoleRequest": ".set_member_roleop",
+    "SetMemberRoleRequestTypedDict": ".set_member_roleop",
+    "SetMemberRoleResponse": ".set_member_roleop",
+    "SetMemberRoleResponseTypedDict": ".set_member_roleop",
+    "SetMemberRoleInputBody": ".setmemberroleinputbody",
+    "SetMemberRoleInputBodyRole": ".setmemberroleinputbody",
+    "SetMemberRoleInputBodyTypedDict": ".setmemberroleinputbody",
     "RefiningMode": ".smartsegparams",
     "SmartsegParams": ".smartsegparams",
     "SmartsegParamsTypedDict": ".smartsegparams",
@@ -2139,8 +2757,35 @@ _dynamic_imports: dict[str, str] = {
     "TaskProgressTypedDict": ".taskprogress",
     "TenantResponse": ".tenantresponse",
     "TenantResponseTypedDict": ".tenantresponse",
+    "TrainModelResponse": ".train_modelop",
+    "TrainModelResponseTypedDict": ".train_modelop",
+    "TrainingResponse": ".trainingresponse",
+    "TrainingResponseStatus": ".trainingresponse",
+    "TrainingResponseTypedDict": ".trainingresponse",
+    "Geometry": ".trainingsettings",
+    "TrainingSettings": ".trainingsettings",
+    "TrainingSettingsTypedDict": ".trainingsettings",
+    "TrainingSpecification": ".trainingspecification",
+    "TrainingSpecificationTypedDict": ".trainingspecification",
+    "ModelType": ".trainmodelbody",
+    "TrainModelBody": ".trainmodelbody",
+    "TrainModelBodyTypedDict": ".trainmodelbody",
     "Transaction": ".transaction",
     "TransactionTypedDict": ".transaction",
+    "UndeleteAnnotationsRequest": ".undelete_annotationsop",
+    "UndeleteAnnotationsRequestTypedDict": ".undelete_annotationsop",
+    "UndeleteAnnotationsResponse": ".undelete_annotationsop",
+    "UndeleteAnnotationsResponseTypedDict": ".undelete_annotationsop",
+    "UndeleteRegionsResponse": ".undelete_regionsop",
+    "UndeleteRegionsResponseTypedDict": ".undelete_regionsop",
+    "UndeleteAnnotationsInputBody": ".undeleteannotationsinputbody",
+    "UndeleteAnnotationsInputBodyTypedDict": ".undeleteannotationsinputbody",
+    "UndeleteRegionsInputBody": ".undeleteregionsinputbody",
+    "UndeleteRegionsInputBodyTypedDict": ".undeleteregionsinputbody",
+    "UpdateAnnotationGeometryRequest": ".update_annotation_geometryop",
+    "UpdateAnnotationGeometryRequestTypedDict": ".update_annotation_geometryop",
+    "UpdateAnnotationGeometryResponse": ".update_annotation_geometryop",
+    "UpdateAnnotationGeometryResponseTypedDict": ".update_annotation_geometryop",
     "UpdateAnnotationsClassRequest": ".update_annotations_classop",
     "UpdateAnnotationsClassRequestTypedDict": ".update_annotations_classop",
     "UpdateAnnotationsClassResponse": ".update_annotations_classop",
@@ -2157,10 +2802,22 @@ _dynamic_imports: dict[str, str] = {
     "UpdateDatasetRasterRequestTypedDict": ".update_dataset_rasterop",
     "UpdateDatasetRasterResponse": ".update_dataset_rasterop",
     "UpdateDatasetRasterResponseTypedDict": ".update_dataset_rasterop",
+    "UpdateDatasetRegionStatusesRequest": ".update_dataset_region_statusesop",
+    "UpdateDatasetRegionStatusesRequestTypedDict": ".update_dataset_region_statusesop",
+    "UpdateDatasetRegionStatusesResponse": ".update_dataset_region_statusesop",
+    "UpdateDatasetRegionStatusesResponseTypedDict": ".update_dataset_region_statusesop",
     "UpdateDatasetRequest": ".update_datasetop",
     "UpdateDatasetRequestTypedDict": ".update_datasetop",
     "UpdateDatasetResponse": ".update_datasetop",
     "UpdateDatasetResponseTypedDict": ".update_datasetop",
+    "UpdateMapRequest": ".update_mapop",
+    "UpdateMapRequestTypedDict": ".update_mapop",
+    "UpdateMapResponse": ".update_mapop",
+    "UpdateMapResponseTypedDict": ".update_mapop",
+    "UpdateModelRequest": ".update_modelop",
+    "UpdateModelRequestTypedDict": ".update_modelop",
+    "UpdateModelResponse": ".update_modelop",
+    "UpdateModelResponseTypedDict": ".update_modelop",
     "UpdateRasterRequest": ".update_rasterop",
     "UpdateRasterRequestTypedDict": ".update_rasterop",
     "UpdateRasterResponse": ".update_rasterop",
@@ -2171,6 +2828,12 @@ _dynamic_imports: dict[str, str] = {
     "UpdateRegionsMetadataResponseTypedDict": ".update_regions_metadataop",
     "UpdateRegionsTrainingBehaviorResponse": ".update_regions_training_behaviorop",
     "UpdateRegionsTrainingBehaviorResponseTypedDict": ".update_regions_training_behaviorop",
+    "UpdateWorkspaceRequest": ".update_workspaceop",
+    "UpdateWorkspaceRequestTypedDict": ".update_workspaceop",
+    "UpdateWorkspaceResponse": ".update_workspaceop",
+    "UpdateWorkspaceResponseTypedDict": ".update_workspaceop",
+    "UpdateAnnotationGeometryInputBody": ".updateannotationgeometryinputbody",
+    "UpdateAnnotationGeometryInputBodyTypedDict": ".updateannotationgeometryinputbody",
     "UpdateAnnotationsClassInputBody": ".updateannotationsclassinputbody",
     "UpdateAnnotationsClassInputBodyTypedDict": ".updateannotationsclassinputbody",
     "UpdateAnnotationsPropertiesInputBody": ".updateannotationspropertiesinputbody",
@@ -2181,8 +2844,16 @@ _dynamic_imports: dict[str, str] = {
     "UpdateDatasetInputBodyTypedDict": ".updatedatasetinputbody",
     "UpdateDatasetRasterInputBody": ".updatedatasetrasterinputbody",
     "UpdateDatasetRasterInputBodyTypedDict": ".updatedatasetrasterinputbody",
+    "UpdateDatasetRegionStatusesInputBody": ".updatedatasetregionstatusesinputbody",
+    "UpdateDatasetRegionStatusesInputBodyTypedDict": ".updatedatasetregionstatusesinputbody",
+    "UpdateMapInputBody": ".updatemapinputbody",
+    "UpdateMapInputBodyTypedDict": ".updatemapinputbody",
+    "UpdateModelInputBody": ".updatemodelinputbody",
+    "UpdateModelInputBodyTypedDict": ".updatemodelinputbody",
     "UpdateRasterInputBody": ".updaterasterinputbody",
     "UpdateRasterInputBodyTypedDict": ".updaterasterinputbody",
+    "UpdateWorkspaceInputBody": ".updateworkspaceinputbody",
+    "UpdateWorkspaceInputBodyTypedDict": ".updateworkspaceinputbody",
     "UploadGeojsonFile": ".upload_geojsonop",
     "UploadGeojsonFileTypedDict": ".upload_geojsonop",
     "UploadGeojsonRequest": ".upload_geojsonop",
@@ -2213,6 +2884,8 @@ _dynamic_imports: dict[str, str] = {
     "UploadOutputBodyTypedDict": ".uploadoutputbody",
     "UploadRasterSource": ".uploadrastersource",
     "UploadRasterSourceTypedDict": ".uploadrastersource",
+    "VectorDestinationInputBody": ".vectordestinationinputbody",
+    "VectorDestinationInputBodyTypedDict": ".vectordestinationinputbody",
     "VectorFeatures": ".vectorfeatures",
     "VectorFeaturesTypedDict": ".vectorfeatures",
     "VectorFeaturesData": ".vectorfeaturesdata",
@@ -2223,6 +2896,10 @@ _dynamic_imports: dict[str, str] = {
     "VectorResponseTypedDict": ".vectorresponse",
     "WMTSRasterSource": ".wmtsrastersource",
     "WMTSRasterSourceTypedDict": ".wmtsrastersource",
+    "WorkspaceMetadata": ".workspacemetadata",
+    "WorkspaceMetadataTypedDict": ".workspacemetadata",
+    "WorkspaceResponse": ".workspaceresponse",
+    "WorkspaceResponseTypedDict": ".workspaceresponse",
 }
 
 

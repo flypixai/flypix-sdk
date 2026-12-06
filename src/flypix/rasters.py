@@ -10,6 +10,11 @@ from typing import Iterable, List, Mapping, Optional
 from typing_extensions import deprecated
 
 
+class CreateExternalRasterAcceptEnum(str, Enum):
+    APPLICATION_JSON = "application/json"
+    APPLICATION_PROBLEM_PLUS_JSON = "application/problem+json"
+
+
 class GetRastersForProjectAcceptEnum(str, Enum):
     APPLICATION_JSON = "application/json"
     APPLICATION_PROBLEM_PLUS_JSON = "application/problem+json"
@@ -60,12 +65,252 @@ class UpdateRasterAcceptEnum(str, Enum):
     APPLICATION_PROBLEM_PLUS_JSON = "application/problem+json"
 
 
+class CopyRasterAcceptEnum(str, Enum):
+    APPLICATION_JSON = "application/json"
+    APPLICATION_PROBLEM_PLUS_JSON = "application/problem+json"
+
+
+class MoveRasterAcceptEnum(str, Enum):
+    APPLICATION_JSON = "application/json"
+    APPLICATION_PROBLEM_PLUS_JSON = "application/problem+json"
+
+
 class GetRasterProgressAcceptEnum(str, Enum):
     APPLICATION_JSON = "application/json"
     APPLICATION_PROBLEM_PLUS_JSON = "application/problem+json"
 
 
 class Rasters(BaseSDK):
+    def create_external_raster(
+        self,
+        *,
+        name: str,
+        project_id: str,
+        type_: models.CreateExternalRasterInputBodyType,
+        url: str,
+        description: Optional[str] = None,
+        folder_id: Optional[str] = None,
+        layer: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        accept_header_override: Optional[CreateExternalRasterAcceptEnum] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.CreateExternalRasterResponse:
+        r"""Add external imagery
+
+        Adds imagery served from elsewhere as a raster: a layer of a WMTS server (`type` WMTS, with `layer`), or a Cloud-Optimized GeoTIFF reachable at a URL (`type` EXTERNAL_COG). It is read from there, never copied, and needs no processing. A local or downloadable file is uploaded instead, with upload-file or upload-file-from-url.
+
+        :param name: Needs an extension, e.g. orthophoto.tif
+        :param project_id:
+        :param type_: WMTS: a layer of a WMTS server. EXTERNAL_COG: a Cloud-Optimized GeoTIFF
+        :param url: The WMTS server's capabilities URL, or the COG's URL
+        :param description:
+        :param folder_id: Omit for the project's root
+        :param layer: The WMTS layer to show. Required with type WMTS, refused with EXTERNAL_COG
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param accept_header_override: Override the default accept header for this method
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.CreateExternalRasterInputBody(
+            description=description,
+            folder_id=folder_id,
+            layer=layer,
+            name=name,
+            project_id=project_id,
+            type=type_,
+            url=url,
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/v2/rasters/external",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value=accept_header_override.value
+            if accept_header_override is not None
+            else "application/json;q=1, application/problem+json;q=0",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request, False, False, "json", models.CreateExternalRasterInputBody
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="create-external-raster",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["rasters"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.RasterResponse, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "default", "application/problem+json"):
+            return unmarshal_json_response(models.ErrorModel, http_res)
+
+        raise errors.FlyPixDefaultError("Unexpected response received", http_res)
+
+    async def create_external_raster_async(
+        self,
+        *,
+        name: str,
+        project_id: str,
+        type_: models.CreateExternalRasterInputBodyType,
+        url: str,
+        description: Optional[str] = None,
+        folder_id: Optional[str] = None,
+        layer: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        accept_header_override: Optional[CreateExternalRasterAcceptEnum] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.CreateExternalRasterResponse:
+        r"""Add external imagery
+
+        Adds imagery served from elsewhere as a raster: a layer of a WMTS server (`type` WMTS, with `layer`), or a Cloud-Optimized GeoTIFF reachable at a URL (`type` EXTERNAL_COG). It is read from there, never copied, and needs no processing. A local or downloadable file is uploaded instead, with upload-file or upload-file-from-url.
+
+        :param name: Needs an extension, e.g. orthophoto.tif
+        :param project_id:
+        :param type_: WMTS: a layer of a WMTS server. EXTERNAL_COG: a Cloud-Optimized GeoTIFF
+        :param url: The WMTS server's capabilities URL, or the COG's URL
+        :param description:
+        :param folder_id: Omit for the project's root
+        :param layer: The WMTS layer to show. Required with type WMTS, refused with EXTERNAL_COG
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param accept_header_override: Override the default accept header for this method
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.CreateExternalRasterInputBody(
+            description=description,
+            folder_id=folder_id,
+            layer=layer,
+            name=name,
+            project_id=project_id,
+            type=type_,
+            url=url,
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/v2/rasters/external",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value=accept_header_override.value
+            if accept_header_override is not None
+            else "application/json;q=1, application/problem+json;q=0",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request, False, False, "json", models.CreateExternalRasterInputBody
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="create-external-raster",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["rasters"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.RasterResponse, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "default", "application/problem+json"):
+            return unmarshal_json_response(models.ErrorModel, http_res)
+
+        raise errors.FlyPixDefaultError("Unexpected response received", http_res)
+
     def get_rasters_for_project(
         self,
         *,
@@ -2063,6 +2308,426 @@ class Rasters(BaseSDK):
                 config=self.sdk_configuration,
                 base_url=base_url or "",
                 operation_id="update-raster",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["rasters"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.RasterResponse, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "default", "application/problem+json"):
+            return unmarshal_json_response(models.ErrorModel, http_res)
+
+        raise errors.FlyPixDefaultError("Unexpected response received", http_res)
+
+    def copy_raster(
+        self,
+        *,
+        raster_id: str,
+        project_id: str,
+        folder_id: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        accept_header_override: Optional[CopyRasterAcceptEnum] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.CopyRasterResponse:
+        r"""Copy raster
+
+        Copies a raster, its files and its vectors into a project of the tenant or a folder, returning the copy. The files are copied in the background. An uploaded raster must have finished processing (409 otherwise).
+
+        :param raster_id:
+        :param project_id:
+        :param folder_id: A folder of the project. Omit for the project's root
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param accept_header_override: Override the default accept header for this method
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.CopyRasterRequest(
+            raster_id=raster_id,
+            body=models.RasterDestinationBody(
+                folder_id=folder_id,
+                project_id=project_id,
+            ),
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/v2/rasters/{raster_id}/copy",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value=accept_header_override.value
+            if accept_header_override is not None
+            else "application/json;q=1, application/problem+json;q=0",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body, False, False, "json", models.RasterDestinationBody
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="copy-raster",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["rasters"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.RasterResponse, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "default", "application/problem+json"):
+            return unmarshal_json_response(models.ErrorModel, http_res)
+
+        raise errors.FlyPixDefaultError("Unexpected response received", http_res)
+
+    async def copy_raster_async(
+        self,
+        *,
+        raster_id: str,
+        project_id: str,
+        folder_id: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        accept_header_override: Optional[CopyRasterAcceptEnum] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.CopyRasterResponse:
+        r"""Copy raster
+
+        Copies a raster, its files and its vectors into a project of the tenant or a folder, returning the copy. The files are copied in the background. An uploaded raster must have finished processing (409 otherwise).
+
+        :param raster_id:
+        :param project_id:
+        :param folder_id: A folder of the project. Omit for the project's root
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param accept_header_override: Override the default accept header for this method
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.CopyRasterRequest(
+            raster_id=raster_id,
+            body=models.RasterDestinationBody(
+                folder_id=folder_id,
+                project_id=project_id,
+            ),
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/v2/rasters/{raster_id}/copy",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value=accept_header_override.value
+            if accept_header_override is not None
+            else "application/json;q=1, application/problem+json;q=0",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body, False, False, "json", models.RasterDestinationBody
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="copy-raster",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["rasters"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.RasterResponse, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "default", "application/problem+json"):
+            return unmarshal_json_response(models.ErrorModel, http_res)
+
+        raise errors.FlyPixDefaultError("Unexpected response received", http_res)
+
+    def move_raster(
+        self,
+        *,
+        raster_id: str,
+        project_id: str,
+        folder_id: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        accept_header_override: Optional[MoveRasterAcceptEnum] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.MoveRasterResponse:
+        r"""Move raster
+
+        Moves a raster, with its vectors, to another project of the tenant or another folder. Needs the right to edit it where it is and to create rasters where it goes.
+
+        :param raster_id:
+        :param project_id:
+        :param folder_id: A folder of the project. Omit for the project's root
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param accept_header_override: Override the default accept header for this method
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.MoveRasterRequest(
+            raster_id=raster_id,
+            body=models.RasterDestinationBody(
+                folder_id=folder_id,
+                project_id=project_id,
+            ),
+        )
+
+        req = self._build_request(
+            method="PATCH",
+            path="/v2/rasters/{raster_id}/move",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value=accept_header_override.value
+            if accept_header_override is not None
+            else "application/json;q=1, application/problem+json;q=0",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body, False, False, "json", models.RasterDestinationBody
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="move-raster",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["rasters"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.RasterResponse, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.FlyPixDefaultError(
+                "API error occurred", http_res, http_res_text
+            )
+        if utils.match_response(http_res, "default", "application/problem+json"):
+            return unmarshal_json_response(models.ErrorModel, http_res)
+
+        raise errors.FlyPixDefaultError("Unexpected response received", http_res)
+
+    async def move_raster_async(
+        self,
+        *,
+        raster_id: str,
+        project_id: str,
+        folder_id: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        accept_header_override: Optional[MoveRasterAcceptEnum] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.MoveRasterResponse:
+        r"""Move raster
+
+        Moves a raster, with its vectors, to another project of the tenant or another folder. Needs the right to edit it where it is and to create rasters where it goes.
+
+        :param raster_id:
+        :param project_id:
+        :param folder_id: A folder of the project. Omit for the project's root
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param accept_header_override: Override the default accept header for this method
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.MoveRasterRequest(
+            raster_id=raster_id,
+            body=models.RasterDestinationBody(
+                folder_id=folder_id,
+                project_id=project_id,
+            ),
+        )
+
+        req = self._build_request_async(
+            method="PATCH",
+            path="/v2/rasters/{raster_id}/move",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value=accept_header_override.value
+            if accept_header_override is not None
+            else "application/json;q=1, application/problem+json;q=0",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body, False, False, "json", models.RasterDestinationBody
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="move-raster",
                 oauth2_scopes=None,
                 security_source=self.sdk_configuration.security,
                 tags=["rasters"],

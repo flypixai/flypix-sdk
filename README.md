@@ -247,6 +247,7 @@ with Flypix(
 * [add_dataset_rasters](docs/sdks/datasets/README.md#add_dataset_rasters) - Add rasters to dataset
 * [remove_dataset_raster](docs/sdks/datasets/README.md#remove_dataset_raster) - Remove raster from dataset
 * [update_dataset_raster](docs/sdks/datasets/README.md#update_dataset_raster) - Update dataset raster
+* [update_dataset_region_statuses](docs/sdks/datasets/README.md#update_dataset_region_statuses) - Mark region statuses
 
 ### [Files](docs/sdks/files/README.md)
 
@@ -297,6 +298,22 @@ with Flypix(
 * [get_inference_progress](docs/sdks/inferences/README.md#get_inference_progress) - Get inference progress
 * [~~get_inference_status~~](docs/sdks/inferences/README.md#get_inference_status) - Get inference status :warning: **Deprecated**
 
+### [Maps](docs/sdks/maps/README.md)
+
+* [create_map](docs/sdks/maps/README.md#create_map) - Create map
+* [get_maps_for_project](docs/sdks/maps/README.md#get_maps_for_project) - List maps for project
+* [delete_map](docs/sdks/maps/README.md#delete_map) - Delete map
+* [get_map](docs/sdks/maps/README.md#get_map) - Get map
+* [update_map](docs/sdks/maps/README.md#update_map) - Update map
+
+### [Members](docs/sdks/members/README.md)
+
+* [get_invites_for_tenant](docs/sdks/members/README.md#get_invites_for_tenant) - List invites
+* [create_invite](docs/sdks/members/README.md#create_invite) - Invite to tenant
+* [revoke_invite](docs/sdks/members/README.md#revoke_invite) - Revoke invite
+* [get_tenant_members](docs/sdks/members/README.md#get_tenant_members) - List tenant members
+* [set_member_role](docs/sdks/members/README.md#set_member_role) - Set member role
+
 ### [Models](docs/sdks/models/README.md)
 
 * [apply_change_detection](docs/sdks/models/README.md#apply_change_detection) - Apply change detection
@@ -308,11 +325,15 @@ with Flypix(
 * [~~get_models_for_tenant_by_tenant_id~~](docs/sdks/models/README.md#get_models_for_tenant_by_tenant_id) - List tenant models :warning: **Deprecated**
 * [get_models_by_ids](docs/sdks/models/README.md#get_models_by_ids) - Get models by ids
 * [get_official_models](docs/sdks/models/README.md#get_official_models) - List official models
+* [train_model](docs/sdks/models/README.md#train_model) - Train model
+* [estimate_model_training](docs/sdks/models/README.md#estimate_model_training) - Estimate model training
 * [delete_model](docs/sdks/models/README.md#delete_model) - Delete model
 * [get_model](docs/sdks/models/README.md#get_model) - Get model
+* [update_model](docs/sdks/models/README.md#update_model) - Update model
 * [apply_model_on_raster](docs/sdks/models/README.md#apply_model_on_raster) - Apply model to raster
 * [estimate_model_application_on_file](docs/sdks/models/README.md#estimate_model_application_on_file) - Estimate model application cost
 * [get_model_classes](docs/sdks/models/README.md#get_model_classes) - Get model classes
+* [cancel_training](docs/sdks/models/README.md#cancel_training) - Cancel training
 
 ### [Payments](docs/sdks/payments/README.md)
 
@@ -333,6 +354,7 @@ with Flypix(
 
 ### [Rasters](docs/sdks/rasters/README.md)
 
+* [create_external_raster](docs/sdks/rasters/README.md#create_external_raster) - Add external imagery
 * [get_rasters_for_project](docs/sdks/rasters/README.md#get_rasters_for_project) - List project rasters
 * [count_rasters_for_project](docs/sdks/rasters/README.md#count_rasters_for_project) - Count rasters for project
 * [get_project_raster_tree](docs/sdks/rasters/README.md#get_project_raster_tree) - Get project raster tree
@@ -343,6 +365,8 @@ with Flypix(
 * [delete_raster](docs/sdks/rasters/README.md#delete_raster) - Delete raster
 * [get_raster](docs/sdks/rasters/README.md#get_raster) - Get raster details
 * [update_raster](docs/sdks/rasters/README.md#update_raster) - Update raster
+* [copy_raster](docs/sdks/rasters/README.md#copy_raster) - Copy raster
+* [move_raster](docs/sdks/rasters/README.md#move_raster) - Move raster
 * [get_raster_progress](docs/sdks/rasters/README.md#get_raster_progress) - Get raster processing progress
 
 ### [Regions](docs/sdks/regions/README.md)
@@ -353,6 +377,7 @@ with Flypix(
 * [update_regions_inference_behavior](docs/sdks/regions/README.md#update_regions_inference_behavior) - Update regions inference behavior
 * [update_regions_metadata](docs/sdks/regions/README.md#update_regions_metadata) - Update regions metadata
 * [update_regions_training_behavior](docs/sdks/regions/README.md#update_regions_training_behavior) - Update regions training behavior
+* [undelete_regions](docs/sdks/regions/README.md#undelete_regions) - Undelete regions
 * [create_regions_in_raster](docs/sdks/regions/README.md#create_regions_in_raster) - Create regions on a raster
 
 ### [System](docs/sdks/system/README.md)
@@ -379,11 +404,29 @@ with Flypix(
 * [create_annotations_in_vector](docs/sdks/vectors/README.md#create_annotations_in_vector) - Create annotations in a vector
 * [update_annotations_class](docs/sdks/vectors/README.md#update_annotations_class) - Change annotations class
 * [update_annotations_properties](docs/sdks/vectors/README.md#update_annotations_properties) - Update annotations properties
+* [undelete_annotations](docs/sdks/vectors/README.md#undelete_annotations) - Undelete annotations
+* [update_annotation_geometry](docs/sdks/vectors/README.md#update_annotation_geometry) - Edit annotation geometry
+* [copy_vector](docs/sdks/vectors/README.md#copy_vector) - Copy vector
 * [get_vector_features](docs/sdks/vectors/README.md#get_vector_features) - List vector annotations
+* [merge_vectors](docs/sdks/vectors/README.md#merge_vectors) - Merge vectors
+* [move_vector](docs/sdks/vectors/README.md#move_vector) - Move vector
 * [rename_vector](docs/sdks/vectors/README.md#rename_vector) - Rename vector
 * [upload_geojson](docs/sdks/vectors/README.md#upload_geojson) - Upload GeoJSON annotations
 * [upload_geopkg](docs/sdks/vectors/README.md#upload_geopkg) - Upload GeoPackage annotations
 * [upload_shapefile](docs/sdks/vectors/README.md#upload_shapefile) - Upload Shapefile annotations
+
+### [Workspaces](docs/sdks/workspaces/README.md)
+
+* [create_workspace](docs/sdks/workspaces/README.md#create_workspace) - Create workspace
+* [get_workspaces_for_project](docs/sdks/workspaces/README.md#get_workspaces_for_project) - List workspaces for project
+* [delete_workspace](docs/sdks/workspaces/README.md#delete_workspace) - Delete workspace
+* [get_workspace](docs/sdks/workspaces/README.md#get_workspace) - Get workspace
+* [update_workspace](docs/sdks/workspaces/README.md#update_workspace) - Update workspace
+* [get_scenes_in_workspace](docs/sdks/workspaces/README.md#get_scenes_in_workspace) - List workspace scenes
+* [create_scenes_in_workspace](docs/sdks/workspaces/README.md#create_scenes_in_workspace) - Create scenes
+* [reorder_scenes](docs/sdks/workspaces/README.md#reorder_scenes) - Reorder scenes
+* [remove_scene_from_workspace](docs/sdks/workspaces/README.md#remove_scene_from_workspace) - Remove scene
+* [save_scene](docs/sdks/workspaces/README.md#save_scene) - Save scene
 
 </details>
 <!-- End Available Resources and Operations [operations] -->

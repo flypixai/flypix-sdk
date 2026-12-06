@@ -13,6 +13,7 @@
 * [add_dataset_rasters](#add_dataset_rasters) - Add rasters to dataset
 * [remove_dataset_raster](#remove_dataset_raster) - Remove raster from dataset
 * [update_dataset_raster](#update_dataset_raster) - Update dataset raster
+* [update_dataset_region_statuses](#update_dataset_region_statuses) - Mark region statuses
 
 ## create_dataset
 
@@ -401,6 +402,48 @@ with Flypix(
 ### Response
 
 **[models.UpdateDatasetRasterResponse](../../models/updatedatasetrasterresponse.md)**
+
+### Errors
+
+| Error Type                | Status Code               | Content Type              |
+| ------------------------- | ------------------------- | ------------------------- |
+| errors.FlyPixDefaultError | 4XX, 5XX                  | \*/\*                     |
+
+## update_dataset_region_statuses
+
+Sets the review status of regions in a dataset: pending, done, reviewed or changes_requested. A region left out keeps its status; one never marked is pending.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="update-dataset-region-statuses" method="patch" path="/v2/datasets/{dataset_id}/region-statuses" -->
+```python
+from flypix import Flypix, models
+
+
+with Flypix(
+    security=models.Security(
+        api_key="<YOUR_API_KEY_HERE>",
+    ),
+) as f_client:
+
+    res = f_client.datasets.update_dataset_region_statuses(dataset_id="<id>", statuses=[])
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `dataset_id`                                                        | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
+| `statuses`                                                          | List[[models.RegionStatusInput](../../models/regionstatusinput.md)] | :heavy_check_mark:                                                  | N/A                                                                 |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.UpdateDatasetRegionStatusesResponse](../../models/updatedatasetregionstatusesresponse.md)**
 
 ### Errors
 

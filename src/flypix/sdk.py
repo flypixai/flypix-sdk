@@ -23,6 +23,8 @@ if TYPE_CHECKING:
     from flypix.frozen_datasets import FrozenDatasets
     from flypix.geosense import Geosense
     from flypix.inferences import Inferences
+    from flypix.maps import Maps
+    from flypix.members import Members
     from flypix.models_ import Models
     from flypix.payments import Payments
     from flypix.projects import Projects
@@ -31,6 +33,7 @@ if TYPE_CHECKING:
     from flypix.system import System
     from flypix.users import Users
     from flypix.vectors import Vectors
+    from flypix.workspaces import Workspaces
 
 
 class Flypix(BaseSDK):
@@ -65,13 +68,16 @@ class Flypix(BaseSDK):
     folders: "Folders"
     geosense: "Geosense"
     inferences: "Inferences"
+    maps: "Maps"
     models: "Models"
     payments: "Payments"
     projects: "Projects"
     rasters: "Rasters"
     regions: "Regions"
+    members: "Members"
     users: "Users"
     vectors: "Vectors"
+    workspaces: "Workspaces"
     _sub_sdk_map = {
         "system": ("flypix.system", "System"),
         "auth": ("flypix.auth", "Auth"),
@@ -82,13 +88,16 @@ class Flypix(BaseSDK):
         "folders": ("flypix.folders", "Folders"),
         "geosense": ("flypix.geosense", "Geosense"),
         "inferences": ("flypix.inferences", "Inferences"),
+        "maps": ("flypix.maps", "Maps"),
         "models": ("flypix.models_", "Models"),
         "payments": ("flypix.payments", "Payments"),
         "projects": ("flypix.projects", "Projects"),
         "rasters": ("flypix.rasters", "Rasters"),
         "regions": ("flypix.regions", "Regions"),
+        "members": ("flypix.members", "Members"),
         "users": ("flypix.users", "Users"),
         "vectors": ("flypix.vectors", "Vectors"),
+        "workspaces": ("flypix.workspaces", "Workspaces"),
     }
 
     def __init__(

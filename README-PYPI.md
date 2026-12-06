@@ -247,6 +247,7 @@ with Flypix(
 * [add_dataset_rasters](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/datasets/README.md#add_dataset_rasters) - Add rasters to dataset
 * [remove_dataset_raster](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/datasets/README.md#remove_dataset_raster) - Remove raster from dataset
 * [update_dataset_raster](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/datasets/README.md#update_dataset_raster) - Update dataset raster
+* [update_dataset_region_statuses](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/datasets/README.md#update_dataset_region_statuses) - Mark region statuses
 
 ### [Files](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/files/README.md)
 
@@ -297,6 +298,22 @@ with Flypix(
 * [get_inference_progress](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/inferences/README.md#get_inference_progress) - Get inference progress
 * [~~get_inference_status~~](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/inferences/README.md#get_inference_status) - Get inference status :warning: **Deprecated**
 
+### [Maps](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/maps/README.md)
+
+* [create_map](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/maps/README.md#create_map) - Create map
+* [get_maps_for_project](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/maps/README.md#get_maps_for_project) - List maps for project
+* [delete_map](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/maps/README.md#delete_map) - Delete map
+* [get_map](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/maps/README.md#get_map) - Get map
+* [update_map](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/maps/README.md#update_map) - Update map
+
+### [Members](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/members/README.md)
+
+* [get_invites_for_tenant](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/members/README.md#get_invites_for_tenant) - List invites
+* [create_invite](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/members/README.md#create_invite) - Invite to tenant
+* [revoke_invite](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/members/README.md#revoke_invite) - Revoke invite
+* [get_tenant_members](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/members/README.md#get_tenant_members) - List tenant members
+* [set_member_role](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/members/README.md#set_member_role) - Set member role
+
 ### [Models](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/models/README.md)
 
 * [apply_change_detection](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/models/README.md#apply_change_detection) - Apply change detection
@@ -308,11 +325,15 @@ with Flypix(
 * [~~get_models_for_tenant_by_tenant_id~~](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/models/README.md#get_models_for_tenant_by_tenant_id) - List tenant models :warning: **Deprecated**
 * [get_models_by_ids](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/models/README.md#get_models_by_ids) - Get models by ids
 * [get_official_models](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/models/README.md#get_official_models) - List official models
+* [train_model](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/models/README.md#train_model) - Train model
+* [estimate_model_training](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/models/README.md#estimate_model_training) - Estimate model training
 * [delete_model](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/models/README.md#delete_model) - Delete model
 * [get_model](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/models/README.md#get_model) - Get model
+* [update_model](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/models/README.md#update_model) - Update model
 * [apply_model_on_raster](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/models/README.md#apply_model_on_raster) - Apply model to raster
 * [estimate_model_application_on_file](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/models/README.md#estimate_model_application_on_file) - Estimate model application cost
 * [get_model_classes](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/models/README.md#get_model_classes) - Get model classes
+* [cancel_training](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/models/README.md#cancel_training) - Cancel training
 
 ### [Payments](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/payments/README.md)
 
@@ -333,6 +354,7 @@ with Flypix(
 
 ### [Rasters](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/rasters/README.md)
 
+* [create_external_raster](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/rasters/README.md#create_external_raster) - Add external imagery
 * [get_rasters_for_project](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/rasters/README.md#get_rasters_for_project) - List project rasters
 * [count_rasters_for_project](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/rasters/README.md#count_rasters_for_project) - Count rasters for project
 * [get_project_raster_tree](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/rasters/README.md#get_project_raster_tree) - Get project raster tree
@@ -343,6 +365,8 @@ with Flypix(
 * [delete_raster](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/rasters/README.md#delete_raster) - Delete raster
 * [get_raster](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/rasters/README.md#get_raster) - Get raster details
 * [update_raster](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/rasters/README.md#update_raster) - Update raster
+* [copy_raster](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/rasters/README.md#copy_raster) - Copy raster
+* [move_raster](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/rasters/README.md#move_raster) - Move raster
 * [get_raster_progress](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/rasters/README.md#get_raster_progress) - Get raster processing progress
 
 ### [Regions](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/regions/README.md)
@@ -353,6 +377,7 @@ with Flypix(
 * [update_regions_inference_behavior](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/regions/README.md#update_regions_inference_behavior) - Update regions inference behavior
 * [update_regions_metadata](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/regions/README.md#update_regions_metadata) - Update regions metadata
 * [update_regions_training_behavior](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/regions/README.md#update_regions_training_behavior) - Update regions training behavior
+* [undelete_regions](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/regions/README.md#undelete_regions) - Undelete regions
 * [create_regions_in_raster](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/regions/README.md#create_regions_in_raster) - Create regions on a raster
 
 ### [System](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/system/README.md)
@@ -379,11 +404,29 @@ with Flypix(
 * [create_annotations_in_vector](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/vectors/README.md#create_annotations_in_vector) - Create annotations in a vector
 * [update_annotations_class](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/vectors/README.md#update_annotations_class) - Change annotations class
 * [update_annotations_properties](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/vectors/README.md#update_annotations_properties) - Update annotations properties
+* [undelete_annotations](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/vectors/README.md#undelete_annotations) - Undelete annotations
+* [update_annotation_geometry](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/vectors/README.md#update_annotation_geometry) - Edit annotation geometry
+* [copy_vector](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/vectors/README.md#copy_vector) - Copy vector
 * [get_vector_features](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/vectors/README.md#get_vector_features) - List vector annotations
+* [merge_vectors](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/vectors/README.md#merge_vectors) - Merge vectors
+* [move_vector](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/vectors/README.md#move_vector) - Move vector
 * [rename_vector](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/vectors/README.md#rename_vector) - Rename vector
 * [upload_geojson](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/vectors/README.md#upload_geojson) - Upload GeoJSON annotations
 * [upload_geopkg](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/vectors/README.md#upload_geopkg) - Upload GeoPackage annotations
 * [upload_shapefile](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/vectors/README.md#upload_shapefile) - Upload Shapefile annotations
+
+### [Workspaces](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/workspaces/README.md)
+
+* [create_workspace](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/workspaces/README.md#create_workspace) - Create workspace
+* [get_workspaces_for_project](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/workspaces/README.md#get_workspaces_for_project) - List workspaces for project
+* [delete_workspace](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/workspaces/README.md#delete_workspace) - Delete workspace
+* [get_workspace](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/workspaces/README.md#get_workspace) - Get workspace
+* [update_workspace](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/workspaces/README.md#update_workspace) - Update workspace
+* [get_scenes_in_workspace](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/workspaces/README.md#get_scenes_in_workspace) - List workspace scenes
+* [create_scenes_in_workspace](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/workspaces/README.md#create_scenes_in_workspace) - Create scenes
+* [reorder_scenes](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/workspaces/README.md#reorder_scenes) - Reorder scenes
+* [remove_scene_from_workspace](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/workspaces/README.md#remove_scene_from_workspace) - Remove scene
+* [save_scene](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/workspaces/README.md#save_scene) - Save scene
 
 </details>
 <!-- End Available Resources and Operations [operations] -->

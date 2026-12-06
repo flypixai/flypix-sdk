@@ -18,7 +18,12 @@
 * [create_annotations_in_vector](#create_annotations_in_vector) - Create annotations in a vector
 * [update_annotations_class](#update_annotations_class) - Change annotations class
 * [update_annotations_properties](#update_annotations_properties) - Update annotations properties
+* [undelete_annotations](#undelete_annotations) - Undelete annotations
+* [update_annotation_geometry](#update_annotation_geometry) - Edit annotation geometry
+* [copy_vector](#copy_vector) - Copy vector
 * [get_vector_features](#get_vector_features) - List vector annotations
+* [merge_vectors](#merge_vectors) - Merge vectors
+* [move_vector](#move_vector) - Move vector
 * [rename_vector](#rename_vector) - Rename vector
 * [upload_geojson](#upload_geojson) - Upload GeoJSON annotations
 * [upload_geopkg](#upload_geopkg) - Upload GeoPackage annotations
@@ -629,6 +634,134 @@ with Flypix(
 | ------------------------- | ------------------------- | ------------------------- |
 | errors.FlyPixDefaultError | 4XX, 5XX                  | \*/\*                     |
 
+## undelete_annotations
+
+Restores deleted annotations of a vector, returning them.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="undelete-annotations" method="post" path="/v2/vectors/{vector_id}/annotations/undelete" -->
+```python
+from flypix import Flypix, models
+
+
+with Flypix(
+    security=models.Security(
+        api_key="<YOUR_API_KEY_HERE>",
+    ),
+) as f_client:
+
+    res = f_client.vectors.undelete_annotations(vector_id="<id>", annotation_ids=None)
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `vector_id`                                                         | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
+| `annotation_ids`                                                    | List[*int*]                                                         | :heavy_check_mark:                                                  | N/A                                                                 |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.UndeleteAnnotationsResponse](../../models/undeleteannotationsresponse.md)**
+
+### Errors
+
+| Error Type                | Status Code               | Content Type              |
+| ------------------------- | ------------------------- | ------------------------- |
+| errors.FlyPixDefaultError | 4XX, 5XX                  | \*/\*                     |
+
+## update_annotation_geometry
+
+Replaces an annotation's polygon, keeping its id, class and properties. Its confidence is kept unless one is sent.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="update-annotation-geometry" method="patch" path="/v2/vectors/{vector_id}/annotations/{annotation_id}/geometry" -->
+```python
+from flypix import Flypix, models
+
+
+with Flypix(
+    security=models.Security(
+        api_key="<YOUR_API_KEY_HERE>",
+    ),
+) as f_client:
+
+    res = f_client.vectors.update_annotation_geometry(vector_id="<id>", annotation_id=682892, polygon="<value>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `vector_id`                                                         | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
+| `annotation_id`                                                     | *int*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
+| `polygon`                                                           | *str*                                                               | :heavy_check_mark:                                                  | WKB of the polygon, base64-encoded, in EPSG:3857                    |
+| `confidence`                                                        | *Optional[float]*                                                   | :heavy_minus_sign:                                                  | Omit to keep the annotation's                                       |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.UpdateAnnotationGeometryResponse](../../models/updateannotationgeometryresponse.md)**
+
+### Errors
+
+| Error Type                | Status Code               | Content Type              |
+| ------------------------- | ------------------------- | ------------------------- |
+| errors.FlyPixDefaultError | 4XX, 5XX                  | \*/\*                     |
+
+## copy_vector
+
+Copies a vector and its annotations onto another raster, in the same or another project, returning the copy. Classes are matched by name in the destination project.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="copy-vector" method="post" path="/v2/vectors/{vector_id}/copy" -->
+```python
+from flypix import Flypix, models
+
+
+with Flypix(
+    security=models.Security(
+        api_key="<YOUR_API_KEY_HERE>",
+    ),
+) as f_client:
+
+    res = f_client.vectors.copy_vector(vector_id="<id>", raster_id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `vector_id`                                                         | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
+| `raster_id`                                                         | *str*                                                               | :heavy_check_mark:                                                  | The raster to put the vector on, in any project                     |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.CopyVectorResponse](../../models/copyvectorresponse.md)**
+
+### Errors
+
+| Error Type                | Status Code               | Content Type              |
+| ------------------------- | ------------------------- | ------------------------- |
+| errors.FlyPixDefaultError | 4XX, 5XX                  | \*/\*                     |
+
 ## get_vector_features
 
 Returns the vector features (annotations) of a vector.
@@ -663,6 +796,94 @@ with Flypix(
 ### Response
 
 **[models.GetVectorFeaturesResponse](../../models/getvectorfeaturesresponse.md)**
+
+### Errors
+
+| Error Type                | Status Code               | Content Type              |
+| ------------------------- | ------------------------- | ------------------------- |
+| errors.FlyPixDefaultError | 4XX, 5XX                  | \*/\*                     |
+
+## merge_vectors
+
+Moves every annotation of the source vectors into this vector, keeping their ids, and deletes the source vectors. The sources must be in the vector's project. This cannot be undone.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="merge-vectors" method="post" path="/v2/vectors/{vector_id}/merge" -->
+```python
+from flypix import Flypix, models
+
+
+with Flypix(
+    security=models.Security(
+        api_key="<YOUR_API_KEY_HERE>",
+    ),
+) as f_client:
+
+    res = f_client.vectors.merge_vectors(vector_id="<id>", source_vector_ids=[
+        "<value 1>",
+        "<value 2>",
+        "<value 3>",
+    ])
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                                          | Type                                                                               | Required                                                                           | Description                                                                        |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `vector_id`                                                                        | *str*                                                                              | :heavy_check_mark:                                                                 | N/A                                                                                |
+| `source_vector_ids`                                                                | List[*str*]                                                                        | :heavy_check_mark:                                                                 | Vectors of the same project whose annotations move into this one. They are deleted |
+| `retries`                                                                          | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                   | :heavy_minus_sign:                                                                 | Configuration to override the default retry behavior of the client.                |
+
+### Response
+
+**[models.MergeVectorsResponse](../../models/mergevectorsresponse.md)**
+
+### Errors
+
+| Error Type                | Status Code               | Content Type              |
+| ------------------------- | ------------------------- | ------------------------- |
+| errors.FlyPixDefaultError | 4XX, 5XX                  | \*/\*                     |
+
+## move_vector
+
+Moves a vector and its annotations onto another raster, in the same or another project. Classes are matched by name in the destination project. Needs the right to edit the vector and to create vectors where it goes.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="move-vector" method="patch" path="/v2/vectors/{vector_id}/move" -->
+```python
+from flypix import Flypix, models
+
+
+with Flypix(
+    security=models.Security(
+        api_key="<YOUR_API_KEY_HERE>",
+    ),
+) as f_client:
+
+    res = f_client.vectors.move_vector(vector_id="<id>", raster_id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `vector_id`                                                         | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
+| `raster_id`                                                         | *str*                                                               | :heavy_check_mark:                                                  | The raster to put the vector on, in any project                     |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.MoveVectorResponse](../../models/movevectorresponse.md)**
 
 ### Errors
 

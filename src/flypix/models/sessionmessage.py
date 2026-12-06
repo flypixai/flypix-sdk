@@ -7,7 +7,7 @@ from typing import Literal, Union
 from typing_extensions import TypedDict
 
 
-Role = Union[
+SessionMessageRole = Union[
     Literal[
         "user",
         "assistant",
@@ -21,7 +21,7 @@ class SessionMessageTypedDict(TypedDict):
     content: str
     created_at: datetime
     message_id: str
-    role: Role
+    role: SessionMessageRole
 
 
 class SessionMessage(BaseModel):
@@ -31,4 +31,4 @@ class SessionMessage(BaseModel):
 
     message_id: str
 
-    role: Role
+    role: SessionMessageRole
