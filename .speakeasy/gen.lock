@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f0de2ab8-362d-4b96-9ed5-a0455f21f20b
 management:
-  docChecksum: ed125e4c786e2208226b17d719cfc5be
-  docVersion: 100.18.1
-  speakeasyVersion: 1.813.4
-  generationVersion: 2.969.7
-  releaseVersion: 5.6.1
-  configChecksum: 3cb2c2208779090b7fa59a828f160da3
+  docChecksum: 1ea2e0ba009d31c1db5497fbcf7d7533
+  docVersion: 100.20.0
+  speakeasyVersion: 1.814.2
+  generationVersion: 2.970.2
+  releaseVersion: 5.7.0
+  configChecksum: ffe26756a885874699921ad0bbaaff3f
   repoURL: https://github.com/flypix-ai/flypix-sdk.git
   installationURL: https://github.com/flypix-ai/flypix-sdk.git
   published: true
 persistentEdits:
-  generation_id: 2162a5d7-fdb2-4677-a80a-4efcd6e62165
-  pristine_commit_hash: d684ea0026a24eb7765e3a054d4799ec5341bdff
-  pristine_tree_hash: 98934f091c050d3fb21bd0ae184bd2b53ff3268e
+  generation_id: d5cb37fb-fd61-4a70-9161-721c76c9484d
+  pristine_commit_hash: 49071c305898c78cebfbcb9d2b091249b8dd8b94
+  pristine_tree_hash: 6d1264e0d8962e130ce470bb724e5563972bd254
 features:
   python:
     acceptHeaders: 3.0.0
@@ -1895,8 +1895,8 @@ trackedFiles:
     pristine_git_object: c00200cfd072e9febac5d6be783da1925d11dac0
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:c12848acc2b4d42cf0e2c10435689a36138d6b1d
-    pristine_git_object: 2b31283d8f17585e23c2d7ec124ee930b17dc888
+    last_write_checksum: sha1:38944c86e49ae4958fa48293ad4271b636943413
+    pristine_git_object: 2ebdfafafe01ec33e1a20fce1abdea9c47512396
   scripts/prepare_readme.py:
     id: e0c5957a6035
     last_write_checksum: sha1:3e99a9b024e1c623ed0ed84301f52588583b4e1d
@@ -1923,8 +1923,8 @@ trackedFiles:
     pristine_git_object: 3d627212c3889f5a9a6c4ad3cbde86fa248d64e0
   src/flypix/_version.py:
     id: 24e71c221e38
-    last_write_checksum: sha1:77af8ab72e2e30ad9401de55f2fd1d5eabdb89ae
-    pristine_git_object: 121381b063e7847905608e68150c0d6ea86420e4
+    last_write_checksum: sha1:18b109fdefd101f3106a1ae5e9c590ce0f249160
+    pristine_git_object: 46a86adca6a57dc1d4d9806716a7ff03b9a699e8
   src/flypix/auth.py:
     id: 0bae9ac76e8a
     last_write_checksum: sha1:f41b1e61e293a0f19d3e782d2feff8235ef25d7a
@@ -5336,40 +5336,3 @@ generatedTests:
   geosense_create_artifact: "2026-07-10T15:04:15+02:00"
   geosense_get_artifact: "2026-07-10T15:04:15+02:00"
   geosense_send_message: "2026-07-10T15:04:15+02:00"
-releaseNotes: |
-  ## Python SDK Changes:
-  * `flypix.datasets.update_dataset_region_statuses()`: **Added**
-  * `flypix.maps.create_map()`: **Added**
-  * `flypix.maps.get_maps_for_project()`: **Added**
-  * `flypix.maps.delete_map()`: **Added**
-  * `flypix.maps.get_map()`: **Added**
-  * `flypix.maps.update_map()`: **Added**
-  * `flypix.models.train_model()`: **Added**
-  * `flypix.models.estimate_model_training()`: **Added**
-  * `flypix.models.update_model()`: **Added**
-  * `flypix.models.cancel_training()`: **Added**
-  * `flypix.rasters.create_external_raster()`: **Added**
-  * `flypix.rasters.copy_raster()`: **Added**
-  * `flypix.rasters.move_raster()`: **Added**
-  * `flypix.regions.undelete_regions()`: **Added**
-  * `flypix.members.get_invites_for_tenant()`: **Added**
-  * `flypix.members.create_invite()`: **Added**
-  * `flypix.members.revoke_invite()`: **Added**
-  * `flypix.members.get_tenant_members()`: **Added**
-  * `flypix.members.set_member_role()`: **Added**
-  * `flypix.vectors.undelete_annotations()`: **Added**
-  * `flypix.vectors.update_annotation_geometry()`: **Added**
-  * `flypix.vectors.copy_vector()`: **Added**
-  * `flypix.vectors.merge_vectors()`: **Added**
-  * `flypix.vectors.move_vector()`: **Added**
-  * `flypix.workspaces.create_workspace()`: **Added**
-  * `flypix.workspaces.get_workspaces_for_project()`: **Added**
-  * `flypix.workspaces.delete_workspace()`: **Added**
-  * `flypix.workspaces.get_workspace()`: **Added**
-  * `flypix.workspaces.update_workspace()`: **Added**
-  * `flypix.workspaces.get_scenes_in_workspace()`: **Added**
-  * `flypix.workspaces.create_scenes_in_workspace()`: **Added**
-  * `flypix.workspaces.reorder_scenes()`: **Added**
-  * `flypix.workspaces.remove_scene_from_workspace()`: **Added**
-  * `flypix.workspaces.save_scene()`: **Added**
-  * `flypix.vectors.get_annotations_by_ids()`:  `response.[].$schema` **Added**
