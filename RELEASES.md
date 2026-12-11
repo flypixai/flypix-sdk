@@ -227,3 +227,13 @@ Based on:
 - [python v5.7.0] .
 ### Releases
 - [PyPI v5.7.0] https://pypi.org/project/flypix/5.7.0 - .
+
+## 2026-12-11 00:32:34
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.2 (2.970.2) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [python v5.8.0] .
+### Releases
+- [PyPI v5.8.0] https://pypi.org/project/flypix/5.8.0 - .

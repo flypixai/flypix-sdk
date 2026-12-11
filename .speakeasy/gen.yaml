@@ -33,7 +33,7 @@ generation:
     skipResponseBodyAssertions: false
   repoUrl: https://github.com/flypix-ai/flypix-sdk.git
 python:
-  version: 5.7.0
+  version: 5.8.0
   additionalDependencies:
     dev:
       ty: ==1.0.0

@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f0de2ab8-362d-4b96-9ed5-a0455f21f20b
 management:
-  docChecksum: 1ea2e0ba009d31c1db5497fbcf7d7533
-  docVersion: 100.20.0
+  docChecksum: e12cb9d73c90de331b82fd3f6035149e
+  docVersion: 100.21.1
   speakeasyVersion: 1.814.2
   generationVersion: 2.970.2
-  releaseVersion: 5.7.0
-  configChecksum: ffe26756a885874699921ad0bbaaff3f
+  releaseVersion: 5.8.0
+  configChecksum: 6fa413734229384996433cc158f5dc35
   repoURL: https://github.com/flypix-ai/flypix-sdk.git
   installationURL: https://github.com/flypix-ai/flypix-sdk.git
   published: true
 persistentEdits:
-  generation_id: d5cb37fb-fd61-4a70-9161-721c76c9484d
-  pristine_commit_hash: 49071c305898c78cebfbcb9d2b091249b8dd8b94
-  pristine_tree_hash: 6d1264e0d8962e130ce470bb724e5563972bd254
+  generation_id: 9f6d2e57-62b2-43e7-a2e5-f1c4d61e4f2c
+  pristine_commit_hash: bc7fcde9623d6798743d011be84db69b87c00268
+  pristine_tree_hash: afd24454a31c82fbadcf9cf394082f3edad9aa17
 features:
   python:
     acceptHeaders: 3.0.0
@@ -1895,8 +1895,8 @@ trackedFiles:
     pristine_git_object: c00200cfd072e9febac5d6be783da1925d11dac0
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:38944c86e49ae4958fa48293ad4271b636943413
-    pristine_git_object: 2ebdfafafe01ec33e1a20fce1abdea9c47512396
+    last_write_checksum: sha1:3455696c80e56c9d6e8aeeb7a3b5518adc2f324e
+    pristine_git_object: 7a919fe059ffc9714f8ea03f604d8be90727f360
   scripts/prepare_readme.py:
     id: e0c5957a6035
     last_write_checksum: sha1:3e99a9b024e1c623ed0ed84301f52588583b4e1d
@@ -1923,8 +1923,8 @@ trackedFiles:
     pristine_git_object: 3d627212c3889f5a9a6c4ad3cbde86fa248d64e0
   src/flypix/_version.py:
     id: 24e71c221e38
-    last_write_checksum: sha1:18b109fdefd101f3106a1ae5e9c590ce0f249160
-    pristine_git_object: 46a86adca6a57dc1d4d9806716a7ff03b9a699e8
+    last_write_checksum: sha1:0cb74b91a621066c3c7e3fdb9355cf37cc67aa92
+    pristine_git_object: a3a8f5e911360f1e576ba66c269b30a241ac6d68
   src/flypix/auth.py:
     id: 0bae9ac76e8a
     last_write_checksum: sha1:f41b1e61e293a0f19d3e782d2feff8235ef25d7a
