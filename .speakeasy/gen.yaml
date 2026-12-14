@@ -16,6 +16,7 @@ generation:
     sharedNestedComponentsJan2026: true
     nameOverrideFeb2026: true
     openSingleValueEnumsOct2026: false
+    binaryContentMediaTypeDec2026: false
   auth:
     oAuth2ClientCredentialsEnabled: false
     oAuth2PasswordEnabled: false
@@ -33,7 +34,7 @@ generation:
     skipResponseBodyAssertions: false
   repoUrl: https://github.com/flypix-ai/flypix-sdk.git
 python:
-  version: 5.8.0
+  version: 5.8.1
   additionalDependencies:
     dev:
       ty: ==1.0.0
