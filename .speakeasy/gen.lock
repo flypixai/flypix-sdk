@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f0de2ab8-362d-4b96-9ed5-a0455f21f20b
 management:
-  docChecksum: a47e5c49acbdef2e9d6d86759798a9fe
-  docVersion: 100.21.2
-  speakeasyVersion: 1.814.3
-  generationVersion: 2.973.1
-  releaseVersion: 5.8.1
-  configChecksum: a0b515d5ed8f483041446119b0c29368
+  docChecksum: 29ed3402f8642d19ee059144b0f6c4b1
+  docVersion: 100.22.0
+  speakeasyVersion: 1.814.4
+  generationVersion: 2.973.3
+  releaseVersion: 5.9.0
+  configChecksum: cb93580da1ed7d2cd7a2fc0c9fc81cc1
   repoURL: https://github.com/flypix-ai/flypix-sdk.git
   installationURL: https://github.com/flypix-ai/flypix-sdk.git
   published: true
 persistentEdits:
-  generation_id: 90cd4894-49be-42e6-ae1f-09697a2c74d1
-  pristine_commit_hash: 9b6faf350ff8290de821f1db007db00338b8ab0d
-  pristine_tree_hash: 35bf826ba4d3fd90722e5f63e5c0d8017efd2b5a
+  generation_id: c97c1b1f-2e4e-41a6-be7c-b2aa07835954
+  pristine_commit_hash: ad80fc96f3c5c67d75083e6494f3449087a21d5f
+  pristine_tree_hash: 4b4f973db73355ab7ffa13d47abead738df5929a
 features:
   python:
     acceptHeaders: 3.0.0
@@ -1895,8 +1895,8 @@ trackedFiles:
     pristine_git_object: c00200cfd072e9febac5d6be783da1925d11dac0
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:a42b7b43e5e260baadc5767c957486c0a7611deb
-    pristine_git_object: 577b87257b83494187185362120745c229801dbc
+    last_write_checksum: sha1:c134d7d06870ea828f60d60a117af15b760f356a
+    pristine_git_object: 20b6be263ac3c4a7a9c71c46d7ff4adf4a73da0f
   scripts/prepare_readme.py:
     id: e0c5957a6035
     last_write_checksum: sha1:3e99a9b024e1c623ed0ed84301f52588583b4e1d
@@ -1923,8 +1923,8 @@ trackedFiles:
     pristine_git_object: 3d627212c3889f5a9a6c4ad3cbde86fa248d64e0
   src/flypix/_version.py:
     id: 24e71c221e38
-    last_write_checksum: sha1:7633b2dcd819fce79b7eafde9b572f2bd54b5a54
-    pristine_git_object: bfaaf2ea4e2fc6880c4fba41787f91a85c09ed25
+    last_write_checksum: sha1:77aee970b237db1f740be032b0f68d66db5d6feb
+    pristine_git_object: 59fe504c69100d75b64d2526b5e1f541f14c7230
   src/flypix/auth.py:
     id: 0bae9ac76e8a
     last_write_checksum: sha1:f41b1e61e293a0f19d3e782d2feff8235ef25d7a
