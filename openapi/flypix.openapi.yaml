@@ -976,6 +976,46 @@ components:
         - "input"
         - "created_at"
       type: "object"
+    DatasetClassMetrics:
+      additionalProperties: false
+      properties:
+        annotation_pixels:
+          format: "double"
+          type: "number"
+        annotations:
+          format: "int64"
+          type: "integer"
+      required:
+        - "annotation_pixels"
+        - "annotations"
+      type: "object"
+    DatasetEstimateResponse:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/DatasetEstimateResponse.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        data_read_at:
+          description: "When the last database read finished. The reads are not one snapshot, so data that changed while they ran may be counted in either state"
+          format: "date-time"
+          type: "string"
+        metrics:
+          additionalProperties:
+            $ref: "#/components/schemas/DatasetRegionEstimate"
+          description: "By region id"
+          type: "object"
+        pixels:
+          format: "int64"
+          type: "integer"
+      required:
+        - "metrics"
+        - "pixels"
+        - "data_read_at"
+      type: "object"
     DatasetRaster:
       additionalProperties: false
       properties:
@@ -1013,6 +1053,29 @@ components:
             - "null"
       required:
         - "raster_id"
+      type: "object"
+    DatasetRegionEstimate:
+      additionalProperties: false
+      properties:
+        class_metrics:
+          additionalProperties:
+            $ref: "#/components/schemas/DatasetClassMetrics"
+          description: "By class id"
+          type: "object"
+        region_pixels:
+          format: "int64"
+          type: "integer"
+        vectors:
+          additionalProperties:
+            additionalProperties:
+              $ref: "#/components/schemas/DatasetClassMetrics"
+            type: "object"
+          description: "By vector id, then class id. A vector with nothing in the region is absent"
+          type: "object"
+      required:
+        - "region_pixels"
+        - "class_metrics"
+        - "vectors"
       type: "object"
     DatasetResponse:
       additionalProperties: false
@@ -1205,6 +1268,38 @@ components:
       required:
         - "Index"
         - "Message"
+      type: "object"
+    EstimateDatasetInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/EstimateDatasetInputBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        class_ids:
+          description: "Classes of the dataset to count. Omit to count all of them; [] counts none"
+          items:
+            type: "string"
+          type:
+            - "array"
+            - "null"
+        region_ids:
+          description: "Regions of the dataset to measure. Omit to measure all of them; [] measures none"
+          items:
+            type: "string"
+          type:
+            - "array"
+            - "null"
+        vector_ids:
+          description: "Vector layers of the dataset to count. Omit to count all of them; [] counts none"
+          items:
+            type: "string"
+          type:
+            - "array"
+            - "null"
       type: "object"
     EstimateModelResponse:
       additionalProperties: false
@@ -2820,6 +2915,14 @@ components:
     TrainingSettings:
       additionalProperties: false
       properties:
+        backbone:
+          description: "Encoder size. Bigger is slower and pays off with more training data. Omit for the default"
+          enum:
+            - "small"
+            - "medium"
+            - "large"
+            - "xlarge"
+          type: "string"
         epochs:
           format: "int64"
           minimum: 1
@@ -3493,7 +3596,7 @@ components:
 info:
   description: "\nPublic OpenAPI Schema\n\nThis API lets you interact directly with the application with HTTP requests.\n\nYou will need to set a valid authorization header for every request:\n\n`Authorization: Bearer <token>`\n\nExample use case: Find an existing raster and its vector features:\n\n```\nPOST /auth/login/password -> Fetch token and use it in subsequent requests\nGET /users/tenant/for-user/ -> Get your tenant id for subsequent requests\nGET /projects/for-tenant/{tenant_id} -> Find your project\nGET /rasters/for-project/{project_id}/tree -> Find your raster\nGET /vectors/for-raster/{raster_id} -> Get the vector ids for the raster\nGET /vectors/{vector_id}/features -> Get the annotations\n```\n"
   title: "Public API"
-  version: "100.22.0"
+  version: "100.22.2"
 openapi: "3.1.0"
 paths:
   /health:
@@ -4170,6 +4273,38 @@ paths:
       summary: "Update dataset"
       tags:
         - "datasets"
+  /v2/datasets/{dataset_id}/estimate:
+    post:
+      description: "Measures what freeze-dataset would, without freezing: for each region of the dataset, its pixels and, per class, the annotations and annotation pixels in it, also broken down by vector. Nothing is created and calling it twice changes nothing. Vector, region and class ids narrow the estimate to those of the dataset's own; others are never counted. It does not check that the dataset can be frozen: band settings are not validated, and a dataset with no regions gives empty metrics where freezing fails."
+      operationId: "estimate-dataset"
+      parameters:
+        - in: "path"
+          name: "dataset_id"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EstimateDatasetInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DatasetEstimateResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Estimate dataset"
+      tags:
+        - "frozen-datasets"
   /v2/datasets/{dataset_id}/freeze:
     post:
       description: "Snapshots a dynamic dataset into a frozen one and exports it; the frozen dataset's `export_file_id` downloads through the file download link. The dynamic dataset stays editable."

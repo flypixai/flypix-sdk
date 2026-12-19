@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f0de2ab8-362d-4b96-9ed5-a0455f21f20b
 management:
-  docChecksum: 29ed3402f8642d19ee059144b0f6c4b1
-  docVersion: 100.22.0
-  speakeasyVersion: 1.814.4
-  generationVersion: 2.973.3
-  releaseVersion: 5.9.0
-  configChecksum: cb93580da1ed7d2cd7a2fc0c9fc81cc1
+  docChecksum: b1d80ddf3da1fbfa8138754271dfccd4
+  docVersion: 100.22.2
+  speakeasyVersion: 1.814.7
+  generationVersion: 2.973.8
+  releaseVersion: 5.9.1
+  configChecksum: adc41afa4d05e04540c0175ba22258a1
   repoURL: https://github.com/flypix-ai/flypix-sdk.git
   installationURL: https://github.com/flypix-ai/flypix-sdk.git
   published: true
 persistentEdits:
-  generation_id: c97c1b1f-2e4e-41a6-be7c-b2aa07835954
-  pristine_commit_hash: ad80fc96f3c5c67d75083e6494f3449087a21d5f
-  pristine_tree_hash: 4b4f973db73355ab7ffa13d47abead738df5929a
+  generation_id: 8617788b-d449-4a75-815a-29d4d555d895
+  pristine_commit_hash: 538f7d680eeb94f2cfd0404fae742ad3b7d1028f
+  pristine_tree_hash: 20a1745925908e4003167693aa79a13980b0c62b
 features:
   python:
     acceptHeaders: 3.0.0
@@ -113,6 +113,10 @@ trackedFiles:
     id: cd1f0276d7f6
     last_write_checksum: sha1:139d2031d8806314da8bf0d2115976aef7fb9f17
     pristine_git_object: 6fd718a2c7088fb29d047986f1c2f8ce78d427d5
+  docs/models/backbone.md:
+    id: 9cefe444097e
+    last_write_checksum: sha1:2e9888105b461f98d2d02573bf34305932fee197
+    pristine_git_object: 47c82e3e11569b2fe175569799b81d7c03bd3306
   docs/models/balance.md:
     id: 9de59403580f
     last_write_checksum: sha1:1739359dcff396661cafc69a676db8b45adaba9c
@@ -425,6 +429,14 @@ trackedFiles:
     id: 905e9076788e
     last_write_checksum: sha1:e9413f7619c2104e9cde4b6a307fd3026d2b4485
     pristine_git_object: bceab4bad4259f087f523dbd387e345f235e71fc
+  docs/models/datasetclassmetrics.md:
+    id: 862e337c5faf
+    last_write_checksum: sha1:dd4bc75b5ba4574afda44c78a985e54cde90bccc
+    pristine_git_object: db0088ddb544d451ac2431ebc78e7f6c65133c62
+  docs/models/datasetestimateresponse.md:
+    id: 89cb32f1d702
+    last_write_checksum: sha1:e1e6a525b334c99c07244dbfcc13993f6f6bc818
+    pristine_git_object: 817e5369edda98369b55f341fc56cccdb525701c
   docs/models/datasetraster.md:
     id: b7d3682b1596
     last_write_checksum: sha1:9afaad8adda1ea6bb96f4a577d887627e028eacf
@@ -433,6 +445,10 @@ trackedFiles:
     id: 3023bad65b44
     last_write_checksum: sha1:acdd8ddeab14cf382d670050bcf95e4259b83317
     pristine_git_object: 0d22a7fe7eab7cdbe88bd381cbdcccf081a1b405
+  docs/models/datasetregionestimate.md:
+    id: 7a347f9908ac
+    last_write_checksum: sha1:3700ea2aca4d3edb72cd5ca4340f747455a57795
+    pristine_git_object: d40abd8737619f2cf48485d7d151eb4cb5ba2180
   docs/models/datasetresponse.md:
     id: 11c19c590e5d
     last_write_checksum: sha1:669ed80e17b576754b821c1446049151dbfdfb65
@@ -557,6 +573,18 @@ trackedFiles:
     id: c14c8c84c0fc
     last_write_checksum: sha1:fbb0edbec5a3f019f94e74bdfb0a7c8c6661b48c
     pristine_git_object: e2df1b96a58cc17d86210c4b9554c96466566967
+  docs/models/estimatedatasetinputbody.md:
+    id: cad6759b1a17
+    last_write_checksum: sha1:1024203fa3fbadd2753e179a927b2914743a2e89
+    pristine_git_object: a34a31a09a1cb0ca3aa4091ceda31645b6f271c4
+  docs/models/estimatedatasetrequest.md:
+    id: 7a692931dcb1
+    last_write_checksum: sha1:9698b76bfb72a8f53fef95a58e145df2e4f27c43
+    pristine_git_object: cf5babc1c8c61aa32d2b7a2d41d64f16b25b7d1f
+  docs/models/estimatedatasetresponse.md:
+    id: 3cd414e1c52e
+    last_write_checksum: sha1:7a3e3d3b4c9980bf07023e34a7850f170642d901
+    pristine_git_object: 072b95d76043e283ad2c530e298a5ad754faca23
   docs/models/estimatemodelapplicationonfilerequest.md:
     id: 518bce24a2f3
     last_write_checksum: sha1:a2fceaee4ff8abb1456fe2de0727f3e5f64656f7
@@ -1531,8 +1559,8 @@ trackedFiles:
     pristine_git_object: dcc0aacb1072ecf6eee57ca23606521be34e88f7
   docs/models/trainingsettings.md:
     id: 076f3f5c10da
-    last_write_checksum: sha1:cd04136f73222e9e80fe29522582195f60ae107d
-    pristine_git_object: 1fa226a9cece940cf90eb825424b4c7529f23ce3
+    last_write_checksum: sha1:bc3d4e52a1da8f16200dcd15724aef88002e3511
+    pristine_git_object: 5ffe6312d7d37bd5ceb1d613367e574119933042
   docs/models/trainingspecification.md:
     id: baffee21040a
     last_write_checksum: sha1:048e8789f452528869654a8147c2536668dde49a
@@ -1831,8 +1859,8 @@ trackedFiles:
     pristine_git_object: e7efa09cf05eba6c9305cd3292f7e0824c99a519
   docs/sdks/frozendatasets/README.md:
     id: e43ddb4c6b35
-    last_write_checksum: sha1:343c47f41cdd4c95551f288b541cf75a3ae6b969
-    pristine_git_object: 1216de3e0685659790bb52e207afa8cbc5f72f7d
+    last_write_checksum: sha1:00b94dcd0bf06443cc38473e7dcae75bf90a5f6b
+    pristine_git_object: 5c7d5f113667574f8cf6995e0d9fae7135c03386
   docs/sdks/geosense/README.md:
     id: a7a116550e26
     last_write_checksum: sha1:4bfd741130d89a22501f919a31e298809310b69c
@@ -1895,8 +1923,8 @@ trackedFiles:
     pristine_git_object: c00200cfd072e9febac5d6be783da1925d11dac0
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:c134d7d06870ea828f60d60a117af15b760f356a
-    pristine_git_object: 20b6be263ac3c4a7a9c71c46d7ff4adf4a73da0f
+    last_write_checksum: sha1:1fb029f262bb9702033eda58920e522df835a855
+    pristine_git_object: c79470a81addc8f48a45dec3d2c9177bb1b30132
   scripts/prepare_readme.py:
     id: e0c5957a6035
     last_write_checksum: sha1:3e99a9b024e1c623ed0ed84301f52588583b4e1d
@@ -1923,8 +1951,8 @@ trackedFiles:
     pristine_git_object: 3d627212c3889f5a9a6c4ad3cbde86fa248d64e0
   src/flypix/_version.py:
     id: 24e71c221e38
-    last_write_checksum: sha1:77aee970b237db1f740be032b0f68d66db5d6feb
-    pristine_git_object: 59fe504c69100d75b64d2526b5e1f541f14c7230
+    last_write_checksum: sha1:f89c9eedeca6d0063e6b16195e5e25c6c41ad89e
+    pristine_git_object: c084efa0cb40c8e44ba3585ab366f94d77de8c7f
   src/flypix/auth.py:
     id: 0bae9ac76e8a
     last_write_checksum: sha1:f41b1e61e293a0f19d3e782d2feff8235ef25d7a
@@ -1971,8 +1999,8 @@ trackedFiles:
     pristine_git_object: 5a46bbf9c8769753219fed924f6d38d08e6f4fa2
   src/flypix/frozen_datasets.py:
     id: f813a92ec939
-    last_write_checksum: sha1:f1f750c34caa738fe159148d09dc5ceafe71bfad
-    pristine_git_object: c60e85df980d11521d35a86c159cd915ac332370
+    last_write_checksum: sha1:1a87508c057fcffed9e91fd440ec5268c80f3c75
+    pristine_git_object: e04e31b5e08d517042e6f960fd3f7dfc3facd96e
   src/flypix/geosense.py:
     id: 17b54172771e
     last_write_checksum: sha1:a82faa6d99912553e0a22dcd36d98cf4b153b97f
@@ -1995,8 +2023,8 @@ trackedFiles:
     pristine_git_object: be66991aab8b9c5b4431755190a889dcd90d977e
   src/flypix/models/__init__.py:
     id: 1dbc43aed4a3
-    last_write_checksum: sha1:03bb204c194073db114f647674b5c52016449819
-    pristine_git_object: fb83b73bea761107a8718ffe0432ee5e1dc21fa3
+    last_write_checksum: sha1:9257b7a11a695c45f419743f00d70ecddce7247c
+    pristine_git_object: 36697eb87cf976b95fd9494bf17d35252d21069a
   src/flypix/models/add_dataset_rastersop.py:
     id: ef3575e4247c
     last_write_checksum: sha1:ee6eb739650814cd239145a369ee6a6151598d94
@@ -2269,6 +2297,14 @@ trackedFiles:
     id: eaaf62fd0de1
     last_write_checksum: sha1:e255cb7aaff440f9226030b44c99ccea822f6559
     pristine_git_object: ba77073538582cb0f275254b89145d38be44152a
+  src/flypix/models/datasetclassmetrics.py:
+    id: 5f540bc3a33a
+    last_write_checksum: sha1:c75e12e6f400c8255ad86071239bbf98079f4836
+    pristine_git_object: 56c52354c97b3e0b2950cb906941920d6c7d549f
+  src/flypix/models/datasetestimateresponse.py:
+    id: dca9f8ca9393
+    last_write_checksum: sha1:922d22f1398f2b374908e8cd07c1e66f94218856
+    pristine_git_object: ded2722fba5ea6b272b9d889d45c7abecc45b036
   src/flypix/models/datasetraster.py:
     id: 2a31230cc9e4
     last_write_checksum: sha1:ffd2a5d86fe19ffe8d8e13680594ae13c6bdbb92
@@ -2277,6 +2313,10 @@ trackedFiles:
     id: 228914855f57
     last_write_checksum: sha1:1bd79a53b6e456af24606642204be88378be198f
     pristine_git_object: 52e065f0029dd459a3947f96866b27b45dde3187
+  src/flypix/models/datasetregionestimate.py:
+    id: b05920fa326c
+    last_write_checksum: sha1:571516eafe84ec3adb9480590dd7c39462b1c48a
+    pristine_git_object: 52a137e387e7538756ca2c75ebecd91f9d979e58
   src/flypix/models/datasetresponse.py:
     id: 3d41cb1b93f8
     last_write_checksum: sha1:649e73a6cf96634ab79c58af86d4575d6ef7b30f
@@ -2353,6 +2393,10 @@ trackedFiles:
     id: 03e575757343
     last_write_checksum: sha1:bbc5a342cc6c0f2a05de4326771b3fa02f9db4bc
     pristine_git_object: a513b29857e4262c0f2b8667c624026a82cec426
+  src/flypix/models/estimate_datasetop.py:
+    id: b33185d6f54d
+    last_write_checksum: sha1:fe4ab1a20cb356aed708c59c40edb540d933207d
+    pristine_git_object: c7f0094c04290ba3b754a71cf246f5a8d9a571fb
   src/flypix/models/estimate_model_application_on_fileop.py:
     id: 9be8cafb8c35
     last_write_checksum: sha1:3a50e4dc534e6fbcfcde4dd4edf250b8297de4cf
@@ -2361,6 +2405,10 @@ trackedFiles:
     id: 37bce68ff8a1
     last_write_checksum: sha1:1e8574828f3137dd04421ca405c1b0f4547feab7
     pristine_git_object: a056eef97d0834400307dccc34aa6702f25fbe85
+  src/flypix/models/estimatedatasetinputbody.py:
+    id: c97e0a7e4d48
+    last_write_checksum: sha1:d146ac6e239c530136607387c8ee7f45349d0ed4
+    pristine_git_object: 58b27cd3dcf33a5ee1a3db54747ea93e0d76ba62
   src/flypix/models/estimatemodelresponse.py:
     id: 2ace508d8cb3
     last_write_checksum: sha1:8e8b22da3f742b46d32feb3bcc4b2f2e98135dc9
@@ -2959,8 +3007,8 @@ trackedFiles:
     pristine_git_object: 6a33c9c5754f8a51160634d8c3e08cea94017178
   src/flypix/models/trainingsettings.py:
     id: a74e34605c72
-    last_write_checksum: sha1:1fa2223a1d68a726bbab95d9f33ddb23c073fd74
-    pristine_git_object: 05b8da2a55574f51d029653ff7c196d671ee5a50
+    last_write_checksum: sha1:a4a352665bc216ba3feafee17d0f1141079353dd
+    pristine_git_object: 1f09c027a25d2bfcd8f8f1089efb23fd0e601369
   src/flypix/models/trainingspecification.py:
     id: 25109cbe8697
     last_write_checksum: sha1:5433a8b65eda43603bcee6d4013903beecd625dd
@@ -5282,6 +5330,18 @@ examples:
           application/json: {"$schema": "https://example.com/schemas/SceneResponse.json", "is_locked": false, "name": "<value>", "project_id": "<id>", "rasters": null, "scene_id": "<id>", "tenant_id": "<id>"}
         default:
           application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
+  estimate-dataset:
+    speakeasy-default-estimate-dataset:
+      parameters:
+        path:
+          dataset_id: "<id>"
+      requestBody:
+        application/json: {}
+      responses:
+        "200":
+          application/json: {"$schema": "https://example.com/schemas/DatasetEstimateResponse.json", "data_read_at": "2026-09-17T20:31:01.734Z", "metrics": {}, "pixels": 433754}
+        default:
+          application/problem+json: {"$schema": "https://example.com/schemas/ErrorModel.json", "detail": "Property foo is required but is missing.", "instance": "https://example.com/error-log/abc123", "status": 400, "title": "Bad Request", "type": "https://example.com/errors/example"}
 examplesVersion: 1.0.2
 generatedTests:
   auth_login_with_password: "2026-07-10T15:04:15+02:00"
@@ -5336,3 +5396,4 @@ generatedTests:
   geosense_create_artifact: "2026-07-10T15:04:15+02:00"
   geosense_get_artifact: "2026-07-10T15:04:15+02:00"
   geosense_send_message: "2026-07-10T15:04:15+02:00"
+releaseNotes: "## Python SDK Changes:\n* `flypix.frozen_datasets.estimate_dataset()`: **Added**\n* `flypix.models.train_model()`: \n  *  `request.advanced.backbone` **Added**\n  *  `response.training.specification.advanced.backbone` **Added**\n* `flypix.models.estimate_model_training()`: \n  *  `request.advanced.backbone` **Added**\n"

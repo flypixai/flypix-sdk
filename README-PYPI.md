@@ -272,6 +272,7 @@ with Flypix(
 * [count_frozen_datasets_for_project](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/frozendatasets/README.md#count_frozen_datasets_for_project) - Count frozen datasets for project
 * [delete_frozen_dataset](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/frozendatasets/README.md#delete_frozen_dataset) - Delete frozen dataset
 * [get_frozen_dataset](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/frozendatasets/README.md#get_frozen_dataset) - Get frozen dataset
+* [estimate_dataset](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/frozendatasets/README.md#estimate_dataset) - Estimate dataset
 * [freeze_dataset](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/frozendatasets/README.md#freeze_dataset) - Freeze dataset
 
 ### [Geosense](https://github.com/flypix-ai/flypix-sdk/blob/master/docs/sdks/geosense/README.md)
