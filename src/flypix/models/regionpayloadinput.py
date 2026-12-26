@@ -16,7 +16,6 @@ InferenceBehavior = Literal[
 TrainingBehavior = Literal[
     "TRAINING",
     "VALIDATION",
-    "TEST",
     "IGNORE",
 ]
 

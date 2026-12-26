@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 from .cograstersource import COGRasterSource, COGRasterSourceTypedDict
+from .compositerastersource import CompositeRasterSource, CompositeRasterSourceTypedDict
 from .expandedfiles import ExpandedFiles, ExpandedFilesTypedDict
 from .osmrastersource import OSMRasterSource, OSMRasterSourceTypedDict
 from .uploadrastersource import UploadRasterSource, UploadRasterSourceTypedDict
@@ -31,6 +32,7 @@ SourceTypedDict = TypeAliasType(
         OSMRasterSourceTypedDict,
         WMTSRasterSourceTypedDict,
         UploadRasterSourceTypedDict,
+        CompositeRasterSourceTypedDict,
     ],
 )
 
@@ -46,6 +48,7 @@ class UnknownSource(BaseModel):
 
 
 _SOURCE_VARIANTS: dict[str, Any] = {
+    "COMPOSITE": CompositeRasterSource,
     "EXTERNAL_COG": COGRasterSource,
     "OSM": OSMRasterSource,
     "UPLOAD": UploadRasterSource,
@@ -55,6 +58,7 @@ _SOURCE_VARIANTS: dict[str, Any] = {
 
 Source = Annotated[
     Union[
+        CompositeRasterSource,
         COGRasterSource,
         OSMRasterSource,
         UploadRasterSource,
@@ -74,6 +78,8 @@ Source = Annotated[
 
 
 class RasterResponseTypedDict(TypedDict):
+    capture_date: Nullable[datetime]
+    r"""When the imagery was captured, null when unknown"""
     created_at: datetime
     description: str
     folder_id: Nullable[str]
@@ -89,6 +95,9 @@ class RasterResponseTypedDict(TypedDict):
 
 
 class RasterResponse(BaseModel):
+    capture_date: Nullable[datetime]
+    r"""When the imagery was captured, null when unknown"""
+
     created_at: datetime
 
     description: str
@@ -118,7 +127,7 @@ class RasterResponse(BaseModel):
 
     def serialize_model(self, handler):
         optional_fields = set(["$schema", "expanded"])
-        nullable_fields = set(["folder_id", "project_id"])
+        nullable_fields = set(["capture_date", "folder_id", "project_id"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

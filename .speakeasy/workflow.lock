@@ -1,20 +1,20 @@
-speakeasyVersion: 1.814.4
+speakeasyVersion: 1.814.8
 sources:
     flypix-api:
         sourceNamespace: flypix-api
-        sourceRevisionDigest: sha256:7c3e9b96d8887608ef78694524fe2f995527ea282098670dc4107b6320a53b02
-        sourceBlobDigest: sha256:c2bd055131181c3322df01ba32c49b290adb3c32d0ef821b328c8ba86024be63
+        sourceRevisionDigest: sha256:7e6d27a6870b2c78185168f26a3ced11e50fb2e0ceb65f09575deaa7163b0cd3
+        sourceBlobDigest: sha256:ea25367f03b0861a9902ec6a02d44797d266d729bd43a78b060033143f7b660b
         tags:
             - latest
-            - 100.22.0
+            - 101.2.0
 targets:
     flypix-python:
         source: flypix-api
         sourceNamespace: flypix-api
-        sourceRevisionDigest: sha256:7c3e9b96d8887608ef78694524fe2f995527ea282098670dc4107b6320a53b02
-        sourceBlobDigest: sha256:c2bd055131181c3322df01ba32c49b290adb3c32d0ef821b328c8ba86024be63
+        sourceRevisionDigest: sha256:7e6d27a6870b2c78185168f26a3ced11e50fb2e0ceb65f09575deaa7163b0cd3
+        sourceBlobDigest: sha256:ea25367f03b0861a9902ec6a02d44797d266d729bd43a78b060033143f7b660b
         codeSamplesNamespace: flypix-api-python-code-samples
-        codeSamplesRevisionDigest: sha256:2aed519e32eaab3e8c91194e6901e7d0cc451b72d57269fe570a7dba42e363d8
+        codeSamplesRevisionDigest: sha256:e85ee85b23517c2b4a34a2fd7db369eaf521b05b529aafd1a611367064e858b0
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest

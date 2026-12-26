@@ -364,6 +364,11 @@ components:
           format: "uri"
           readOnly: true
           type: "string"
+        base_gsd:
+          description: "Ground meters per pixel the sizes and the areas scale from: a coarser one looks for larger changes. Defaults to the coarser of the two rasters' native resolution"
+          exclusiveMinimum: 0
+          format: "double"
+          type: "number"
         mode:
           description: "Detect changed objects (sized by size_profiles), changed areas, or both. Defaults to objects"
           enum:
@@ -475,6 +480,52 @@ components:
         - "project_id"
         - "name"
         - "color"
+      type: "object"
+    CompositeRasterSource:
+      additionalProperties: false
+      properties:
+        custom:
+          additionalProperties:
+            type: "string"
+          description: "Raster ids by custom role name"
+          type: "object"
+        elevation_dsm:
+          description: "Surface model: the ground with what stands on it"
+          type:
+            - "string"
+            - "null"
+        elevation_dtm:
+          description: "Terrain model: the bare ground"
+          type:
+            - "string"
+            - "null"
+        multispectral:
+          type:
+            - "string"
+            - "null"
+        sar:
+          type:
+            - "string"
+            - "null"
+        thermal:
+          type:
+            - "string"
+            - "null"
+        type:
+          type: "string"
+        visual:
+          type:
+            - "string"
+            - "null"
+      required:
+        - "type"
+        - "visual"
+        - "multispectral"
+        - "elevation_dsm"
+        - "elevation_dtm"
+        - "thermal"
+        - "sar"
+        - "custom"
       type: "object"
     CountResponse:
       additionalProperties: false
@@ -619,6 +670,10 @@ components:
             - "https://example.com/schemas/CreateExternalRasterInputBody.json"
           format: "uri"
           readOnly: true
+          type: "string"
+        capture_date:
+          description: "When the imagery was captured, as an RFC 3339 date-time"
+          format: "date-time"
           type: "string"
         description:
           maxLength: 2000
@@ -976,6 +1031,46 @@ components:
         - "input"
         - "created_at"
       type: "object"
+    DatasetClassMetrics:
+      additionalProperties: false
+      properties:
+        annotation_pixels:
+          format: "double"
+          type: "number"
+        annotations:
+          format: "int64"
+          type: "integer"
+      required:
+        - "annotation_pixels"
+        - "annotations"
+      type: "object"
+    DatasetEstimateResponse:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/DatasetEstimateResponse.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        data_read_at:
+          description: "When the last database read finished. The reads are not one snapshot, so data that changed while they ran may be counted in either state"
+          format: "date-time"
+          type: "string"
+        metrics:
+          additionalProperties:
+            $ref: "#/components/schemas/DatasetRegionEstimate"
+          description: "By region id"
+          type: "object"
+        pixels:
+          format: "int64"
+          type: "integer"
+      required:
+        - "metrics"
+        - "pixels"
+        - "data_read_at"
+      type: "object"
     DatasetRaster:
       additionalProperties: false
       properties:
@@ -1013,6 +1108,29 @@ components:
             - "null"
       required:
         - "raster_id"
+      type: "object"
+    DatasetRegionEstimate:
+      additionalProperties: false
+      properties:
+        class_metrics:
+          additionalProperties:
+            $ref: "#/components/schemas/DatasetClassMetrics"
+          description: "By class id"
+          type: "object"
+        region_pixels:
+          format: "int64"
+          type: "integer"
+        vectors:
+          additionalProperties:
+            additionalProperties:
+              $ref: "#/components/schemas/DatasetClassMetrics"
+            type: "object"
+          description: "By vector id, then class id. A vector with nothing in the region is absent"
+          type: "object"
+      required:
+        - "region_pixels"
+        - "class_metrics"
+        - "vectors"
       type: "object"
     DatasetResponse:
       additionalProperties: false
@@ -1205,6 +1323,38 @@ components:
       required:
         - "Index"
         - "Message"
+      type: "object"
+    EstimateDatasetInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/EstimateDatasetInputBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        class_ids:
+          description: "Classes of the dataset to count. Omit to count all of them; [] counts none"
+          items:
+            type: "string"
+          type:
+            - "array"
+            - "null"
+        region_ids:
+          description: "Regions of the dataset to measure. Omit to measure all of them; [] measures none"
+          items:
+            type: "string"
+          type:
+            - "array"
+            - "null"
+        vector_ids:
+          description: "Vector layers of the dataset to count. Omit to count all of them; [] counts none"
+          items:
+            type: "string"
+          type:
+            - "array"
+            - "null"
       type: "object"
     EstimateModelResponse:
       additionalProperties: false
@@ -1508,6 +1658,25 @@ components:
           type: "string"
       required:
         - "status"
+      type: "object"
+    ImageFormat:
+      additionalProperties: false
+      properties:
+        extensions:
+          items:
+            type: "string"
+          type:
+            - "array"
+            - "null"
+        georeferenceable:
+          description: "Whether a file in this format can carry its own georeferencing. One that does not is placed at a placeholder location."
+          type: "boolean"
+        name:
+          type: "string"
+      required:
+        - "name"
+        - "extensions"
+        - "georeferenceable"
       type: "object"
     InferenceParams:
       additionalProperties: false
@@ -2064,6 +2233,12 @@ components:
           format: "uri"
           readOnly: true
           type: "string"
+        capture_date:
+          description: "When the imagery was captured, null when unknown"
+          format: "date-time"
+          type:
+            - "string"
+            - "null"
         created_at:
           format: "date-time"
           type: "string"
@@ -2086,6 +2261,7 @@ components:
         source:
           discriminator:
             mapping:
+              COMPOSITE: "#/components/schemas/CompositeRasterSource"
               EXTERNAL_COG: "#/components/schemas/COGRasterSource"
               OSM: "#/components/schemas/OSMRasterSource"
               UPLOAD: "#/components/schemas/UploadRasterSource"
@@ -2096,6 +2272,7 @@ components:
             - $ref: "#/components/schemas/WMTSRasterSource"
             - $ref: "#/components/schemas/COGRasterSource"
             - $ref: "#/components/schemas/OSMRasterSource"
+            - $ref: "#/components/schemas/CompositeRasterSource"
         status:
           type: "string"
         tenant_id:
@@ -2110,6 +2287,7 @@ components:
         - "status"
         - "created_at"
         - "source"
+        - "capture_date"
       type: "object"
     RasterTreeNode:
       additionalProperties: false
@@ -2249,7 +2427,6 @@ components:
           enum:
             - "TRAINING"
             - "VALIDATION"
-            - "TEST"
             - "IGNORE"
           type: "string"
       required:
@@ -2310,7 +2487,6 @@ components:
           enum:
             - "TRAINING"
             - "VALIDATION"
-            - "TEST"
             - "IGNORE"
           type: "string"
         region_id:
@@ -2352,6 +2528,23 @@ components:
           type: "string"
       required:
         - "name"
+      type: "object"
+    RenameSessionInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: "A URL to the JSON Schema for this object."
+          examples:
+            - "https://example.com/schemas/RenameSessionInputBody.json"
+          format: "uri"
+          readOnly: true
+          type: "string"
+        title:
+          maxLength: 500
+          minLength: 1
+          type: "string"
+      required:
+        - "title"
       type: "object"
     RenameVectorInputBody:
       additionalProperties: false
@@ -2820,6 +3013,14 @@ components:
     TrainingSettings:
       additionalProperties: false
       properties:
+        backbone:
+          description: "Encoder size. Bigger is slower and pays off with more training data. Omit for the default"
+          enum:
+            - "small"
+            - "medium"
+            - "large"
+            - "xlarge"
+          type: "string"
         epochs:
           format: "int64"
           minimum: 1
@@ -3173,6 +3374,12 @@ components:
           format: "uri"
           readOnly: true
           type: "string"
+        capture_date:
+          description: "When the imagery was captured, as an RFC 3339 date-time. Null clears it"
+          format: "date-time"
+          type:
+            - "string"
+            - "null"
         description:
           maxLength: 2000
           type: "string"
@@ -3493,7 +3700,7 @@ components:
 info:
   description: "\nPublic OpenAPI Schema\n\nThis API lets you interact directly with the application with HTTP requests.\n\nYou will need to set a valid authorization header for every request:\n\n`Authorization: Bearer <token>`\n\nExample use case: Find an existing raster and its vector features:\n\n```\nPOST /auth/login/password -> Fetch token and use it in subsequent requests\nGET /users/tenant/for-user/ -> Get your tenant id for subsequent requests\nGET /projects/for-tenant/{tenant_id} -> Find your project\nGET /rasters/for-project/{project_id}/tree -> Find your raster\nGET /vectors/for-raster/{raster_id} -> Get the vector ids for the raster\nGET /vectors/{vector_id}/features -> Get the annotations\n```\n"
   title: "Public API"
-  version: "100.22.0"
+  version: "101.2.0"
 openapi: "3.1.0"
 paths:
   /health:
@@ -4170,6 +4377,38 @@ paths:
       summary: "Update dataset"
       tags:
         - "datasets"
+  /v2/datasets/{dataset_id}/estimate:
+    post:
+      description: "Measures what freeze-dataset would, without freezing: for each region of the dataset, its pixels and, per class, the annotations and annotation pixels in it, also broken down by vector. Nothing is created and calling it twice changes nothing. Vector, region and class ids narrow the estimate to those of the dataset's own; others are never counted. It does not check that the dataset can be frozen: band settings are not validated, and a dataset with no regions gives empty metrics where freezing fails."
+      operationId: "estimate-dataset"
+      parameters:
+        - in: "path"
+          name: "dataset_id"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EstimateDatasetInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DatasetEstimateResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Estimate dataset"
+      tags:
+        - "frozen-datasets"
   /v2/datasets/{dataset_id}/freeze:
     post:
       description: "Snapshots a dynamic dataset into a frozen one and exports it; the frozen dataset's `export_file_id` downloads through the file download link. The dynamic dataset stays editable."
@@ -4333,9 +4572,33 @@ paths:
       summary: "Mark region statuses"
       tags:
         - "datasets"
+  /v2/files/image-formats:
+    get:
+      description: "Lists the image formats a file can be uploaded in, with upload-file or upload-file-from-url: each format's name, the file name extensions it is recognised by, and whether a file in it can carry its own georeferencing."
+      operationId: "list-image-formats"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/ImageFormat"
+                type:
+                  - "array"
+                  - "null"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "List accepted image formats"
+      tags:
+        - "files"
   /v2/files/upload:
     post:
-      description: "Uploads a file directly, streamed from the request body. Rejected if it would push the tenant over its subscription's storage quota. A file already reachable at a URL can be uploaded with upload-file-from-url instead."
+      description: "Uploads a file directly, streamed from the request body. The formats a file can be uploaded in are listed by list-image-formats; a file whose name has another extension is refused with 415. Also rejected if it would push the tenant over its subscription's storage quota. A file already reachable at a URL can be uploaded with upload-file-from-url instead."
       operationId: "files_upload_v2"
       parameters:
         - description: "Ignored but for a check: the tenant is the API key's"
@@ -4370,6 +4633,14 @@ paths:
           schema:
             description: "Description of the raster the file becomes"
             maxLength: 2000
+            type: "string"
+        - description: "When the imagery was captured, as an RFC 3339 date-time"
+          explode: false
+          in: "query"
+          name: "capture_date"
+          schema:
+            description: "When the imagery was captured, as an RFC 3339 date-time"
+            format: "date-time"
             type: "string"
         - in: "header"
           name: "Content-Type"
@@ -4406,7 +4677,7 @@ paths:
       x-speakeasy-name-override: upload_v2
   /v2/files/upload-from-url:
     post:
-      description: "Uploads a file by fetching it from a remote URL; the download is streamed straight into the upload, never buffered."
+      description: "Uploads a file by fetching it from a remote URL; the download is streamed straight into the upload, never buffered. The formats a file can be uploaded in are listed by list-image-formats; a file whose name has another extension is refused with 415."
       operationId: "files_upload_from_url"
       parameters:
         - description: "Ignored but for a check: the tenant is the API key's"
@@ -4441,6 +4712,14 @@ paths:
           schema:
             description: "Description of the raster the file becomes"
             maxLength: 2000
+            type: "string"
+        - description: "When the imagery was captured, as an RFC 3339 date-time"
+          explode: false
+          in: "query"
+          name: "capture_date"
+          schema:
+            description: "When the imagery was captured, as an RFC 3339 date-time"
+            format: "date-time"
             type: "string"
         - in: "header"
           name: "Content-Type"
@@ -4810,6 +5089,31 @@ paths:
       tags:
         - "geosense"
   /v2/geosense/{session_id}:
+    delete:
+      description: "Deletes a geosense session and its messages. This cannot be undone."
+      operationId: "delete-session"
+      parameters:
+        - in: "path"
+          name: "session_id"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EntityDeletionResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Delete geosense session"
+      tags:
+        - "geosense"
     get:
       description: "Returns a geosense session with its messages, and the tool call its last turn is paused on, if any."
       operationId: "get-session"
@@ -4960,6 +5264,38 @@ paths:
                 $ref: "#/components/schemas/ErrorModel"
           description: "Error"
       summary: "Resume paused geosense turn"
+      tags:
+        - "geosense"
+  /v2/geosense/{session_id}/rename:
+    patch:
+      description: "Changes a geosense session's title."
+      operationId: "rename-session"
+      parameters:
+        - in: "path"
+          name: "session_id"
+          required: true
+          schema:
+            type: "string"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RenameSessionInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionResponse"
+          description: "OK"
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: "Error"
+      summary: "Rename geosense session"
       tags:
         - "geosense"
   /v2/inferences/for-project/{project_id}:
@@ -6923,7 +7259,7 @@ paths:
       tags:
         - "rasters"
     patch:
-      description: "Renames a raster and/or replaces its description. A field left out is left as it is."
+      description: "Changes a raster's name, description and/or when its imagery was captured. A field left out is left as it is; a null `capture_date` clears it."
       operationId: "update-raster"
       parameters:
         - in: "path"
