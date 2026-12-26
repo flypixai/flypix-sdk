@@ -68,6 +68,10 @@ if TYPE_CHECKING:
     from .chatmessageresponse import ChatMessageResponse, ChatMessageResponseTypedDict
     from .classresponse import ClassResponse, ClassResponseTypedDict
     from .cograstersource import COGRasterSource, COGRasterSourceTypedDict
+    from .compositerastersource import (
+        CompositeRasterSource,
+        CompositeRasterSourceTypedDict,
+    )
     from .copy_rasterop import (
         CopyRasterRequest,
         CopyRasterRequestTypedDict,
@@ -263,8 +267,17 @@ if TYPE_CHECKING:
         CustomFlowRunResponse,
         CustomFlowRunResponseTypedDict,
     )
+    from .datasetclassmetrics import DatasetClassMetrics, DatasetClassMetricsTypedDict
+    from .datasetestimateresponse import (
+        DatasetEstimateResponse,
+        DatasetEstimateResponseTypedDict,
+    )
     from .datasetraster import DatasetRaster, DatasetRasterTypedDict
     from .datasetrasterinput import DatasetRasterInput, DatasetRasterInputTypedDict
+    from .datasetregionestimate import (
+        DatasetRegionEstimate,
+        DatasetRegionEstimateTypedDict,
+    )
     from .datasetresponse import (
         DatasetResponse,
         DatasetResponseStatus,
@@ -325,6 +338,12 @@ if TYPE_CHECKING:
         DeleteRasterResponseTypedDict,
     )
     from .delete_regionsop import DeleteRegionsResponse, DeleteRegionsResponseTypedDict
+    from .delete_sessionop import (
+        DeleteSessionRequest,
+        DeleteSessionRequestTypedDict,
+        DeleteSessionResponse,
+        DeleteSessionResponseTypedDict,
+    )
     from .delete_vectorop import (
         DeleteVectorRequest,
         DeleteVectorRequestTypedDict,
@@ -352,6 +371,12 @@ if TYPE_CHECKING:
         EstimateChangeDetectionResponse,
         EstimateChangeDetectionResponseTypedDict,
     )
+    from .estimate_datasetop import (
+        EstimateDatasetRequest,
+        EstimateDatasetRequestTypedDict,
+        EstimateDatasetResponse,
+        EstimateDatasetResponseTypedDict,
+    )
     from .estimate_model_application_on_fileop import (
         EstimateModelApplicationOnFileRequest,
         EstimateModelApplicationOnFileRequestTypedDict,
@@ -361,6 +386,10 @@ if TYPE_CHECKING:
     from .estimate_model_trainingop import (
         EstimateModelTrainingResponse,
         EstimateModelTrainingResponseTypedDict,
+    )
+    from .estimatedatasetinputbody import (
+        EstimateDatasetInputBody,
+        EstimateDatasetInputBodyTypedDict,
     )
     from .estimatemodelresponse import (
         EstimateModelResponse,
@@ -761,12 +790,17 @@ if TYPE_CHECKING:
     )
     from .healthop import HealthResponse, HealthResponseTypedDict
     from .healthoutputbody import HealthOutputBody, HealthOutputBodyTypedDict
+    from .imageformat import ImageFormat, ImageFormatTypedDict
     from .inferenceparams import InferenceParams, InferenceParamsTypedDict
     from .inferenceresponse import InferenceResponse, InferenceResponseTypedDict
     from .inviteresponse import (
         InviteResponse,
         InviteResponseStatus,
         InviteResponseTypedDict,
+    )
+    from .list_image_formatsop import (
+        ListImageFormatsResponse,
+        ListImageFormatsResponseTypedDict,
     )
     from .login_with_passwordop import (
         LoginWithPasswordResponse,
@@ -899,6 +933,12 @@ if TYPE_CHECKING:
         RenameProjectResponse,
         RenameProjectResponseTypedDict,
     )
+    from .rename_sessionop import (
+        RenameSessionRequest,
+        RenameSessionRequestTypedDict,
+        RenameSessionResponse,
+        RenameSessionResponseTypedDict,
+    )
     from .rename_vectorop import (
         RenameVectorRequest,
         RenameVectorRequestTypedDict,
@@ -912,6 +952,10 @@ if TYPE_CHECKING:
     from .renameprojectinputbody import (
         RenameProjectInputBody,
         RenameProjectInputBodyTypedDict,
+    )
+    from .renamesessioninputbody import (
+        RenameSessionInputBody,
+        RenameSessionInputBodyTypedDict,
     )
     from .renamevectorinputbody import (
         RenameVectorInputBody,
@@ -1002,7 +1046,12 @@ if TYPE_CHECKING:
         TrainingResponseStatus,
         TrainingResponseTypedDict,
     )
-    from .trainingsettings import Geometry, TrainingSettings, TrainingSettingsTypedDict
+    from .trainingsettings import (
+        Backbone,
+        Geometry,
+        TrainingSettings,
+        TrainingSettingsTypedDict,
+    )
     from .trainingspecification import (
         TrainingSpecification,
         TrainingSpecificationTypedDict,
@@ -1225,6 +1274,7 @@ __all__ = [
     "ApplyModelResponseTypedDict",
     "ArtifactResponse",
     "ArtifactResponseTypedDict",
+    "Backbone",
     "Balance",
     "BalanceTypedDict",
     "BandNormalization",
@@ -1249,6 +1299,8 @@ __all__ = [
     "ChatMessageResponseTypedDict",
     "ClassResponse",
     "ClassResponseTypedDict",
+    "CompositeRasterSource",
+    "CompositeRasterSourceTypedDict",
     "CopyRasterRequest",
     "CopyRasterRequestTypedDict",
     "CopyRasterResponse",
@@ -1378,10 +1430,16 @@ __all__ = [
     "CustomFlowRunOutputsResponseTypedDict",
     "CustomFlowRunResponse",
     "CustomFlowRunResponseTypedDict",
+    "DatasetClassMetrics",
+    "DatasetClassMetricsTypedDict",
+    "DatasetEstimateResponse",
+    "DatasetEstimateResponseTypedDict",
     "DatasetRaster",
     "DatasetRasterInput",
     "DatasetRasterInputTypedDict",
     "DatasetRasterTypedDict",
+    "DatasetRegionEstimate",
+    "DatasetRegionEstimateTypedDict",
     "DatasetResponse",
     "DatasetResponseStatus",
     "DatasetResponseTypedDict",
@@ -1425,6 +1483,10 @@ __all__ = [
     "DeleteRasterResponseTypedDict",
     "DeleteRegionsResponse",
     "DeleteRegionsResponseTypedDict",
+    "DeleteSessionRequest",
+    "DeleteSessionRequestTypedDict",
+    "DeleteSessionResponse",
+    "DeleteSessionResponseTypedDict",
     "DeleteVectorRequest",
     "DeleteVectorRequestTypedDict",
     "DeleteVectorResponse",
@@ -1443,6 +1505,12 @@ __all__ = [
     "ErroredAnnotationTypedDict",
     "EstimateChangeDetectionResponse",
     "EstimateChangeDetectionResponseTypedDict",
+    "EstimateDatasetInputBody",
+    "EstimateDatasetInputBodyTypedDict",
+    "EstimateDatasetRequest",
+    "EstimateDatasetRequestTypedDict",
+    "EstimateDatasetResponse",
+    "EstimateDatasetResponseTypedDict",
     "EstimateModelApplicationOnFileRequest",
     "EstimateModelApplicationOnFileRequestTypedDict",
     "EstimateModelApplicationOnFileResponse",
@@ -1715,6 +1783,8 @@ __all__ = [
     "HealthOutputBodyTypedDict",
     "HealthResponse",
     "HealthResponseTypedDict",
+    "ImageFormat",
+    "ImageFormatTypedDict",
     "InferenceBehavior",
     "InferenceParams",
     "InferenceParamsTypedDict",
@@ -1723,6 +1793,8 @@ __all__ = [
     "InviteResponse",
     "InviteResponseStatus",
     "InviteResponseTypedDict",
+    "ListImageFormatsResponse",
+    "ListImageFormatsResponseTypedDict",
     "LoginResponse",
     "LoginResponseTypedDict",
     "LoginWithPasswordInputBody",
@@ -1830,6 +1902,12 @@ __all__ = [
     "RenameProjectRequestTypedDict",
     "RenameProjectResponse",
     "RenameProjectResponseTypedDict",
+    "RenameSessionInputBody",
+    "RenameSessionInputBodyTypedDict",
+    "RenameSessionRequest",
+    "RenameSessionRequestTypedDict",
+    "RenameSessionResponse",
+    "RenameSessionResponseTypedDict",
     "RenameVectorInputBody",
     "RenameVectorInputBodyTypedDict",
     "RenameVectorRequest",
@@ -2105,6 +2183,8 @@ _dynamic_imports: dict[str, str] = {
     "ClassResponseTypedDict": ".classresponse",
     "COGRasterSource": ".cograstersource",
     "COGRasterSourceTypedDict": ".cograstersource",
+    "CompositeRasterSource": ".compositerastersource",
+    "CompositeRasterSourceTypedDict": ".compositerastersource",
     "CopyRasterRequest": ".copy_rasterop",
     "CopyRasterRequestTypedDict": ".copy_rasterop",
     "CopyRasterResponse": ".copy_rasterop",
@@ -2234,10 +2314,16 @@ _dynamic_imports: dict[str, str] = {
     "CustomFlowRunOutputsResponseTypedDict": ".customflowrunoutputsresponse",
     "CustomFlowRunResponse": ".customflowrunresponse",
     "CustomFlowRunResponseTypedDict": ".customflowrunresponse",
+    "DatasetClassMetrics": ".datasetclassmetrics",
+    "DatasetClassMetricsTypedDict": ".datasetclassmetrics",
+    "DatasetEstimateResponse": ".datasetestimateresponse",
+    "DatasetEstimateResponseTypedDict": ".datasetestimateresponse",
     "DatasetRaster": ".datasetraster",
     "DatasetRasterTypedDict": ".datasetraster",
     "DatasetRasterInput": ".datasetrasterinput",
     "DatasetRasterInputTypedDict": ".datasetrasterinput",
+    "DatasetRegionEstimate": ".datasetregionestimate",
+    "DatasetRegionEstimateTypedDict": ".datasetregionestimate",
     "DatasetResponse": ".datasetresponse",
     "DatasetResponseStatus": ".datasetresponse",
     "DatasetResponseTypedDict": ".datasetresponse",
@@ -2279,6 +2365,10 @@ _dynamic_imports: dict[str, str] = {
     "DeleteRasterResponseTypedDict": ".delete_rasterop",
     "DeleteRegionsResponse": ".delete_regionsop",
     "DeleteRegionsResponseTypedDict": ".delete_regionsop",
+    "DeleteSessionRequest": ".delete_sessionop",
+    "DeleteSessionRequestTypedDict": ".delete_sessionop",
+    "DeleteSessionResponse": ".delete_sessionop",
+    "DeleteSessionResponseTypedDict": ".delete_sessionop",
     "DeleteVectorRequest": ".delete_vectorop",
     "DeleteVectorRequestTypedDict": ".delete_vectorop",
     "DeleteVectorResponse": ".delete_vectorop",
@@ -2299,12 +2389,18 @@ _dynamic_imports: dict[str, str] = {
     "ErrorModelTypedDict": ".errormodel",
     "EstimateChangeDetectionResponse": ".estimate_change_detectionop",
     "EstimateChangeDetectionResponseTypedDict": ".estimate_change_detectionop",
+    "EstimateDatasetRequest": ".estimate_datasetop",
+    "EstimateDatasetRequestTypedDict": ".estimate_datasetop",
+    "EstimateDatasetResponse": ".estimate_datasetop",
+    "EstimateDatasetResponseTypedDict": ".estimate_datasetop",
     "EstimateModelApplicationOnFileRequest": ".estimate_model_application_on_fileop",
     "EstimateModelApplicationOnFileRequestTypedDict": ".estimate_model_application_on_fileop",
     "EstimateModelApplicationOnFileResponse": ".estimate_model_application_on_fileop",
     "EstimateModelApplicationOnFileResponseTypedDict": ".estimate_model_application_on_fileop",
     "EstimateModelTrainingResponse": ".estimate_model_trainingop",
     "EstimateModelTrainingResponseTypedDict": ".estimate_model_trainingop",
+    "EstimateDatasetInputBody": ".estimatedatasetinputbody",
+    "EstimateDatasetInputBodyTypedDict": ".estimatedatasetinputbody",
     "EstimateModelResponse": ".estimatemodelresponse",
     "EstimateModelResponseTypedDict": ".estimatemodelresponse",
     "EstimateModifier": ".estimatemodifier",
@@ -2570,6 +2666,8 @@ _dynamic_imports: dict[str, str] = {
     "HealthResponseTypedDict": ".healthop",
     "HealthOutputBody": ".healthoutputbody",
     "HealthOutputBodyTypedDict": ".healthoutputbody",
+    "ImageFormat": ".imageformat",
+    "ImageFormatTypedDict": ".imageformat",
     "InferenceParams": ".inferenceparams",
     "InferenceParamsTypedDict": ".inferenceparams",
     "InferenceResponse": ".inferenceresponse",
@@ -2577,6 +2675,8 @@ _dynamic_imports: dict[str, str] = {
     "InviteResponse": ".inviteresponse",
     "InviteResponseStatus": ".inviteresponse",
     "InviteResponseTypedDict": ".inviteresponse",
+    "ListImageFormatsResponse": ".list_image_formatsop",
+    "ListImageFormatsResponseTypedDict": ".list_image_formatsop",
     "LoginWithPasswordResponse": ".login_with_passwordop",
     "LoginWithPasswordResponseTypedDict": ".login_with_passwordop",
     "LoginResponse": ".loginresponse",
@@ -2682,6 +2782,10 @@ _dynamic_imports: dict[str, str] = {
     "RenameProjectRequestTypedDict": ".rename_projectop",
     "RenameProjectResponse": ".rename_projectop",
     "RenameProjectResponseTypedDict": ".rename_projectop",
+    "RenameSessionRequest": ".rename_sessionop",
+    "RenameSessionRequestTypedDict": ".rename_sessionop",
+    "RenameSessionResponse": ".rename_sessionop",
+    "RenameSessionResponseTypedDict": ".rename_sessionop",
     "RenameVectorRequest": ".rename_vectorop",
     "RenameVectorRequestTypedDict": ".rename_vectorop",
     "RenameVectorResponse": ".rename_vectorop",
@@ -2690,6 +2794,8 @@ _dynamic_imports: dict[str, str] = {
     "RenameFolderInputBodyTypedDict": ".renamefolderinputbody",
     "RenameProjectInputBody": ".renameprojectinputbody",
     "RenameProjectInputBodyTypedDict": ".renameprojectinputbody",
+    "RenameSessionInputBody": ".renamesessioninputbody",
+    "RenameSessionInputBodyTypedDict": ".renamesessioninputbody",
     "RenameVectorInputBody": ".renamevectorinputbody",
     "RenameVectorInputBodyTypedDict": ".renamevectorinputbody",
     "ReorderScenesRequest": ".reorder_scenesop",
@@ -2762,6 +2868,7 @@ _dynamic_imports: dict[str, str] = {
     "TrainingResponse": ".trainingresponse",
     "TrainingResponseStatus": ".trainingresponse",
     "TrainingResponseTypedDict": ".trainingresponse",
+    "Backbone": ".trainingsettings",
     "Geometry": ".trainingsettings",
     "TrainingSettings": ".trainingsettings",
     "TrainingSettingsTypedDict": ".trainingsettings",

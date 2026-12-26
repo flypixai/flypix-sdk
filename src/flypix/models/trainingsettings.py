@@ -14,6 +14,18 @@ from typing import Literal, Optional, Union
 from typing_extensions import NotRequired, TypedDict
 
 
+Backbone = Union[
+    Literal[
+        "small",
+        "medium",
+        "large",
+        "xlarge",
+    ],
+    UnrecognizedStr,
+]
+r"""Encoder size. Bigger is slower and pays off with more training data. Omit for the default"""
+
+
 Geometry = Union[
     Literal[
         "box",
@@ -26,6 +38,8 @@ r"""Detection boxes axis-aligned or rotated. oriented needs model_type TRANSDET.
 
 class TrainingSettingsTypedDict(TypedDict):
     epochs: int
+    backbone: NotRequired[Backbone]
+    r"""Encoder size. Bigger is slower and pays off with more training data. Omit for the default"""
     geometry: NotRequired[Geometry]
     r"""Detection boxes axis-aligned or rotated. oriented needs model_type TRANSDET. Defaults to box"""
     target_gsd: NotRequired[float]
@@ -34,6 +48,9 @@ class TrainingSettingsTypedDict(TypedDict):
 
 class TrainingSettings(BaseModel):
     epochs: int
+
+    backbone: Optional[Backbone] = None
+    r"""Encoder size. Bigger is slower and pays off with more training data. Omit for the default"""
 
     geometry: Optional[Geometry] = None
     r"""Detection boxes axis-aligned or rotated. oriented needs model_type TRANSDET. Defaults to box"""
@@ -46,7 +63,7 @@ class TrainingSettings(BaseModel):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["geometry", "target_gsd"])
+        optional_fields = set(["backbone", "geometry", "target_gsd"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

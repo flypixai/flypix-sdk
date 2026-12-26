@@ -3,10 +3,10 @@
 import importlib.metadata
 
 __title__: str = "flypix"
-__version__: str = "5.9.0"
-__openapi_doc_version__: str = "100.22.0"
-__gen_version__: str = "2.973.3"
-__user_agent__: str = "speakeasy-sdk/python 5.9.0 2.973.3 100.22.0 flypix"
+__version__: str = "6.0.0"
+__openapi_doc_version__: str = "101.2.0"
+__gen_version__: str = "2.973.9"
+__user_agent__: str = "speakeasy-sdk/python 6.0.0 2.973.9 101.2.0 flypix"
 
 try:
     if __package__ is not None:

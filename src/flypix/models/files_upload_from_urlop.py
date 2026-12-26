@@ -3,6 +3,7 @@
 from __future__ import annotations
 from .errormodel import ErrorModel, ErrorModelTypedDict
 from .uploadoutputbody import UploadOutputBody, UploadOutputBodyTypedDict
+from datetime import datetime
 from flypix.types import (
     BaseModel,
     UNSET_SENTINEL,
@@ -26,6 +27,8 @@ class FilesUploadFromURLRequestTypedDict(TypedDict):
     folder_id: NotRequired[str]
     description: NotRequired[str]
     r"""Description of the raster the file becomes"""
+    capture_date: NotRequired[datetime]
+    r"""When the imagery was captured, as an RFC 3339 date-time"""
     content_length: NotRequired[str]
 
 
@@ -59,6 +62,12 @@ class FilesUploadFromURLRequest(BaseModel):
     ] = None
     r"""Description of the raster the file becomes"""
 
+    capture_date: Annotated[
+        Optional[datetime],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=False)),
+    ] = None
+    r"""When the imagery was captured, as an RFC 3339 date-time"""
+
     content_length: Annotated[
         Optional[str],
         pydantic.Field(alias="Content-Length"),
@@ -71,7 +80,7 @@ class FilesUploadFromURLRequest(BaseModel):
 
     def serialize_model(self, handler):
         optional_fields = set(
-            ["tenant_id", "folder_id", "description", "Content-Length"]
+            ["tenant_id", "folder_id", "description", "capture_date", "Content-Length"]
         )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()

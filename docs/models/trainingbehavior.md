@@ -12,5 +12,4 @@ value: TrainingBehavior = "TRAINING"
 
 - `"TRAINING"`
 - `"VALIDATION"`
-- `"TEST"`
 - `"IGNORE"`

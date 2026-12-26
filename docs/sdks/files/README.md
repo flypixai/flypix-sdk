@@ -4,15 +4,56 @@
 
 ### Available Operations
 
+* [list_image_formats](#list_image_formats) - List accepted image formats
 * [upload_v2](#upload_v2) - Upload a file
 * [upload_from_url](#upload_from_url) - Upload a file from a URL
 * [get_storage_usage](#get_storage_usage) - Get storage usage
 * [~~get_storage_usage_by_tenant_id~~](#get_storage_usage_by_tenant_id) - Get storage usage :warning: **Deprecated**
 * [get_file_download_link](#get_file_download_link) - Get file download link
 
+## list_image_formats
+
+Lists the image formats a file can be uploaded in, with upload-file or upload-file-from-url: each format's name, the file name extensions it is recognised by, and whether a file in it can carry its own georeferencing.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="list-image-formats" method="get" path="/v2/files/image-formats" -->
+```python
+from flypix import Flypix, models
+
+
+with Flypix(
+    security=models.Security(
+        api_key="<YOUR_API_KEY_HERE>",
+    ),
+) as f_client:
+
+    res = f_client.files.list_image_formats()
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.ListImageFormatsResponse](../../models/listimageformatsresponse.md)**
+
+### Errors
+
+| Error Type                | Status Code               | Content Type              |
+| ------------------------- | ------------------------- | ------------------------- |
+| errors.FlyPixDefaultError | 4XX, 5XX                  | \*/\*                     |
+
 ## upload_v2
 
-Uploads a file directly, streamed from the request body. Rejected if it would push the tenant over its subscription's storage quota. A file already reachable at a URL can be uploaded with upload-file-from-url instead.
+Uploads a file directly, streamed from the request body. The formats a file can be uploaded in are listed by list-image-formats; a file whose name has another extension is refused with 415. Also rejected if it would push the tenant over its subscription's storage quota. A file already reachable at a URL can be uploaded with upload-file-from-url instead.
 
 ### Example Usage
 
@@ -36,16 +77,17 @@ with Flypix(
 
 ### Parameters
 
-| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `project_id`                                                        | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
-| `filename`                                                          | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
-| `body`                                                              | *Union[bytes, IO[bytes], io.IOBase]*                                | :heavy_check_mark:                                                  | N/A                                                                 |
-| `tenant_id`                                                         | *Optional[str]*                                                     | :heavy_minus_sign:                                                  | Ignored but for a check: the tenant is the API key's                |
-| `folder_id`                                                         | *Optional[str]*                                                     | :heavy_minus_sign:                                                  | N/A                                                                 |
-| `description`                                                       | *Optional[str]*                                                     | :heavy_minus_sign:                                                  | Description of the raster the file becomes                          |
-| `content_length`                                                    | *Optional[str]*                                                     | :heavy_minus_sign:                                                  | N/A                                                                 |
-| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+| Parameter                                                            | Type                                                                 | Required                                                             | Description                                                          |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `project_id`                                                         | *str*                                                                | :heavy_check_mark:                                                   | N/A                                                                  |
+| `filename`                                                           | *str*                                                                | :heavy_check_mark:                                                   | N/A                                                                  |
+| `body`                                                               | *Union[bytes, IO[bytes], io.IOBase]*                                 | :heavy_check_mark:                                                   | N/A                                                                  |
+| `tenant_id`                                                          | *Optional[str]*                                                      | :heavy_minus_sign:                                                   | Ignored but for a check: the tenant is the API key's                 |
+| `folder_id`                                                          | *Optional[str]*                                                      | :heavy_minus_sign:                                                   | N/A                                                                  |
+| `description`                                                        | *Optional[str]*                                                      | :heavy_minus_sign:                                                   | Description of the raster the file becomes                           |
+| `capture_date`                                                       | [date](https://docs.python.org/3/library/datetime.html#date-objects) | :heavy_minus_sign:                                                   | When the imagery was captured, as an RFC 3339 date-time              |
+| `content_length`                                                     | *Optional[str]*                                                      | :heavy_minus_sign:                                                   | N/A                                                                  |
+| `retries`                                                            | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)     | :heavy_minus_sign:                                                   | Configuration to override the default retry behavior of the client.  |
 
 ### Response
 
@@ -59,7 +101,7 @@ with Flypix(
 
 ## upload_from_url
 
-Uploads a file by fetching it from a remote URL; the download is streamed straight into the upload, never buffered.
+Uploads a file by fetching it from a remote URL; the download is streamed straight into the upload, never buffered. The formats a file can be uploaded in are listed by list-image-formats; a file whose name has another extension is refused with 415.
 
 ### Example Usage
 
@@ -83,16 +125,17 @@ with Flypix(
 
 ### Parameters
 
-| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `project_id`                                                        | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
-| `filename`                                                          | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
-| `file_url`                                                          | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
-| `tenant_id`                                                         | *Optional[str]*                                                     | :heavy_minus_sign:                                                  | Ignored but for a check: the tenant is the API key's                |
-| `folder_id`                                                         | *Optional[str]*                                                     | :heavy_minus_sign:                                                  | N/A                                                                 |
-| `description`                                                       | *Optional[str]*                                                     | :heavy_minus_sign:                                                  | Description of the raster the file becomes                          |
-| `content_length`                                                    | *Optional[str]*                                                     | :heavy_minus_sign:                                                  | N/A                                                                 |
-| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+| Parameter                                                            | Type                                                                 | Required                                                             | Description                                                          |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `project_id`                                                         | *str*                                                                | :heavy_check_mark:                                                   | N/A                                                                  |
+| `filename`                                                           | *str*                                                                | :heavy_check_mark:                                                   | N/A                                                                  |
+| `file_url`                                                           | *str*                                                                | :heavy_check_mark:                                                   | N/A                                                                  |
+| `tenant_id`                                                          | *Optional[str]*                                                      | :heavy_minus_sign:                                                   | Ignored but for a check: the tenant is the API key's                 |
+| `folder_id`                                                          | *Optional[str]*                                                      | :heavy_minus_sign:                                                   | N/A                                                                  |
+| `description`                                                        | *Optional[str]*                                                      | :heavy_minus_sign:                                                   | Description of the raster the file becomes                           |
+| `capture_date`                                                       | [date](https://docs.python.org/3/library/datetime.html#date-objects) | :heavy_minus_sign:                                                   | When the imagery was captured, as an RFC 3339 date-time              |
+| `content_length`                                                     | *Optional[str]*                                                      | :heavy_minus_sign:                                                   | N/A                                                                  |
+| `retries`                                                            | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)     | :heavy_minus_sign:                                                   | Configuration to override the default retry behavior of the client.  |
 
 ### Response
 
