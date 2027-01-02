@@ -106,6 +106,7 @@ class Models(BaseSDK):
         *,
         raster_id_a: str,
         raster_id_b: str,
+        base_gsd: Optional[float] = None,
         mode: Optional[models.Mode] = None,
         normalization: OptionalNullable[
             Union[
@@ -128,6 +129,7 @@ class Models(BaseSDK):
 
         :param raster_id_a: The earlier raster. The cost follows its pixels
         :param raster_id_b: The later raster
+        :param base_gsd: Ground meters per pixel the sizes and the areas scale from: a coarser one looks for larger changes. Defaults to the coarser of the two rasters' native resolution
         :param mode: Detect changed objects (sized by size_profiles), changed areas, or both. Defaults to objects
         :param normalization: Per-band value range stretched to 8 bits, applied to both rasters. When omitted, non-8-bit rasters are stretched over their measured 2nd-98th percentiles
         :param raster_bands: 1-based bands of both rasters fed to the model, in order, for rasters that are not 8-bit RGB
@@ -150,6 +152,7 @@ class Models(BaseSDK):
             base_url = self._get_url(base_url, url_variables)
 
         request = models.ChangeDetectionBody(
+            base_gsd=base_gsd,
             mode=mode,
             normalization=utils.get_pydantic_model(
                 normalization, OptionalNullable[List[models.BandNormalization]]
@@ -230,6 +233,7 @@ class Models(BaseSDK):
         *,
         raster_id_a: str,
         raster_id_b: str,
+        base_gsd: Optional[float] = None,
         mode: Optional[models.Mode] = None,
         normalization: OptionalNullable[
             Union[
@@ -252,6 +256,7 @@ class Models(BaseSDK):
 
         :param raster_id_a: The earlier raster. The cost follows its pixels
         :param raster_id_b: The later raster
+        :param base_gsd: Ground meters per pixel the sizes and the areas scale from: a coarser one looks for larger changes. Defaults to the coarser of the two rasters' native resolution
         :param mode: Detect changed objects (sized by size_profiles), changed areas, or both. Defaults to objects
         :param normalization: Per-band value range stretched to 8 bits, applied to both rasters. When omitted, non-8-bit rasters are stretched over their measured 2nd-98th percentiles
         :param raster_bands: 1-based bands of both rasters fed to the model, in order, for rasters that are not 8-bit RGB
@@ -274,6 +279,7 @@ class Models(BaseSDK):
             base_url = self._get_url(base_url, url_variables)
 
         request = models.ChangeDetectionBody(
+            base_gsd=base_gsd,
             mode=mode,
             normalization=utils.get_pydantic_model(
                 normalization, OptionalNullable[List[models.BandNormalization]]
@@ -354,6 +360,7 @@ class Models(BaseSDK):
         *,
         raster_id_a: str,
         raster_id_b: str,
+        base_gsd: Optional[float] = None,
         mode: Optional[models.Mode] = None,
         normalization: OptionalNullable[
             Union[
@@ -376,6 +383,7 @@ class Models(BaseSDK):
 
         :param raster_id_a: The earlier raster. The cost follows its pixels
         :param raster_id_b: The later raster
+        :param base_gsd: Ground meters per pixel the sizes and the areas scale from: a coarser one looks for larger changes. Defaults to the coarser of the two rasters' native resolution
         :param mode: Detect changed objects (sized by size_profiles), changed areas, or both. Defaults to objects
         :param normalization: Per-band value range stretched to 8 bits, applied to both rasters. When omitted, non-8-bit rasters are stretched over their measured 2nd-98th percentiles
         :param raster_bands: 1-based bands of both rasters fed to the model, in order, for rasters that are not 8-bit RGB
@@ -398,6 +406,7 @@ class Models(BaseSDK):
             base_url = self._get_url(base_url, url_variables)
 
         request = models.ChangeDetectionBody(
+            base_gsd=base_gsd,
             mode=mode,
             normalization=utils.get_pydantic_model(
                 normalization, OptionalNullable[List[models.BandNormalization]]
@@ -478,6 +487,7 @@ class Models(BaseSDK):
         *,
         raster_id_a: str,
         raster_id_b: str,
+        base_gsd: Optional[float] = None,
         mode: Optional[models.Mode] = None,
         normalization: OptionalNullable[
             Union[
@@ -500,6 +510,7 @@ class Models(BaseSDK):
 
         :param raster_id_a: The earlier raster. The cost follows its pixels
         :param raster_id_b: The later raster
+        :param base_gsd: Ground meters per pixel the sizes and the areas scale from: a coarser one looks for larger changes. Defaults to the coarser of the two rasters' native resolution
         :param mode: Detect changed objects (sized by size_profiles), changed areas, or both. Defaults to objects
         :param normalization: Per-band value range stretched to 8 bits, applied to both rasters. When omitted, non-8-bit rasters are stretched over their measured 2nd-98th percentiles
         :param raster_bands: 1-based bands of both rasters fed to the model, in order, for rasters that are not 8-bit RGB
@@ -522,6 +533,7 @@ class Models(BaseSDK):
             base_url = self._get_url(base_url, url_variables)
 
         request = models.ChangeDetectionBody(
+            base_gsd=base_gsd,
             mode=mode,
             normalization=utils.get_pydantic_model(
                 normalization, OptionalNullable[List[models.BandNormalization]]

@@ -38,6 +38,8 @@ class ChangeDetectionBodyTypedDict(TypedDict):
     r"""The earlier raster. The cost follows its pixels"""
     raster_id_b: str
     r"""The later raster"""
+    base_gsd: NotRequired[float]
+    r"""Ground meters per pixel the sizes and the areas scale from: a coarser one looks for larger changes. Defaults to the coarser of the two rasters' native resolution"""
     mode: NotRequired[Mode]
     r"""Detect changed objects (sized by size_profiles), changed areas, or both. Defaults to objects"""
     normalization: NotRequired[Nullable[List[BandNormalizationTypedDict]]]
@@ -56,6 +58,9 @@ class ChangeDetectionBody(BaseModel):
 
     raster_id_b: str
     r"""The later raster"""
+
+    base_gsd: Optional[float] = None
+    r"""Ground meters per pixel the sizes and the areas scale from: a coarser one looks for larger changes. Defaults to the coarser of the two rasters' native resolution"""
 
     mode: Optional[Mode] = None
     r"""Detect changed objects (sized by size_profiles), changed areas, or both. Defaults to objects"""
@@ -78,7 +83,14 @@ class ChangeDetectionBody(BaseModel):
 
     def serialize_model(self, handler):
         optional_fields = set(
-            ["mode", "normalization", "raster_bands", "region_ids", "size_profiles"]
+            [
+                "base_gsd",
+                "mode",
+                "normalization",
+                "raster_bands",
+                "region_ids",
+                "size_profiles",
+            ]
         )
         nullable_fields = set(
             ["normalization", "raster_bands", "region_ids", "size_profiles"]

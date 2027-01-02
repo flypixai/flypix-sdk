@@ -251,6 +251,7 @@ with Flypix(
 
 ### [Files](docs/sdks/files/README.md)
 
+* [list_image_formats](docs/sdks/files/README.md#list_image_formats) - List accepted image formats
 * [upload_v2](docs/sdks/files/README.md#upload_v2) - Upload a file
 * [upload_from_url](docs/sdks/files/README.md#upload_from_url) - Upload a file from a URL
 * [get_storage_usage](docs/sdks/files/README.md#get_storage_usage) - Get storage usage
@@ -272,17 +273,20 @@ with Flypix(
 * [count_frozen_datasets_for_project](docs/sdks/frozendatasets/README.md#count_frozen_datasets_for_project) - Count frozen datasets for project
 * [delete_frozen_dataset](docs/sdks/frozendatasets/README.md#delete_frozen_dataset) - Delete frozen dataset
 * [get_frozen_dataset](docs/sdks/frozendatasets/README.md#get_frozen_dataset) - Get frozen dataset
+* [estimate_dataset](docs/sdks/frozendatasets/README.md#estimate_dataset) - Estimate dataset
 * [freeze_dataset](docs/sdks/frozendatasets/README.md#freeze_dataset) - Freeze dataset
 
 ### [Geosense](docs/sdks/geosense/README.md)
 
 * [create_session_in_project](docs/sdks/geosense/README.md#create_session_in_project) - Start geosense session
 * [get_sessions_for_project](docs/sdks/geosense/README.md#get_sessions_for_project) - List geosense sessions for project
+* [delete_session](docs/sdks/geosense/README.md#delete_session) - Delete geosense session
 * [get_session](docs/sdks/geosense/README.md#get_session) - Get geosense session
 * [create_session_artifact](docs/sdks/geosense/README.md#create_session_artifact) - Create session artifact
 * [get_session_artifact](docs/sdks/geosense/README.md#get_session_artifact) - Get session artifact
 * [send_message](docs/sdks/geosense/README.md#send_message) - Send geosense message
 * [resume_message](docs/sdks/geosense/README.md#resume_message) - Resume paused geosense turn
+* [rename_session](docs/sdks/geosense/README.md#rename_session) - Rename geosense session
 
 ### [Inferences](docs/sdks/inferences/README.md)
 
