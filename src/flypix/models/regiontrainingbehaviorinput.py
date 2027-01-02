@@ -9,7 +9,6 @@ from typing_extensions import TypedDict
 RegionTrainingBehaviorInputBehavior = Literal[
     "TRAINING",
     "VALIDATION",
-    "TEST",
     "IGNORE",
 ]
 

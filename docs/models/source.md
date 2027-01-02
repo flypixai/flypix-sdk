@@ -3,6 +3,12 @@
 
 ## Supported Types
 
+### `models.CompositeRasterSource`
+
+```python
+value: models.CompositeRasterSource = /* values here */
+```
+
 ### `models.COGRasterSource`
 
 ```python

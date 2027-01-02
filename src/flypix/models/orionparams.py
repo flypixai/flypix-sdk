@@ -25,8 +25,8 @@ class OrionParamsTypedDict(TypedDict):
     r"""Height, in pixels, the extent is viewed at"""
     width_pixels: int
     r"""Width, in pixels, the extent is viewed at: sets the scale objects are detected at"""
-    annotation: NotRequired[Nullable[List[float]]]
-    r"""Box around an example object, as minx,miny,maxx,maxy in EPSG:3857"""
+    annotations: NotRequired[Nullable[List[Nullable[List[float]]]]]
+    r"""Boxes around example objects, each as minx,miny,maxx,maxy in EPSG:3857 and searched for on its own"""
     class_name: NotRequired[str]
     r"""Name of the objects to look for, used as a text prompt"""
 
@@ -44,8 +44,8 @@ class OrionParams(BaseModel):
     width_pixels: int
     r"""Width, in pixels, the extent is viewed at: sets the scale objects are detected at"""
 
-    annotation: OptionalNullable[List[float]] = UNSET
-    r"""Box around an example object, as minx,miny,maxx,maxy in EPSG:3857"""
+    annotations: OptionalNullable[List[Nullable[List[float]]]] = UNSET
+    r"""Boxes around example objects, each as minx,miny,maxx,maxy in EPSG:3857 and searched for on its own"""
 
     class_name: Optional[str] = None
     r"""Name of the objects to look for, used as a text prompt"""
@@ -55,8 +55,8 @@ class OrionParams(BaseModel):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["annotation", "class_name"])
-        nullable_fields = set(["annotation", "extent"])
+        optional_fields = set(["annotations", "class_name"])
+        nullable_fields = set(["annotations", "extent"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

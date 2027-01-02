@@ -8,6 +8,7 @@
 * [count_frozen_datasets_for_project](#count_frozen_datasets_for_project) - Count frozen datasets for project
 * [delete_frozen_dataset](#delete_frozen_dataset) - Delete frozen dataset
 * [get_frozen_dataset](#get_frozen_dataset) - Get frozen dataset
+* [estimate_dataset](#estimate_dataset) - Estimate dataset
 * [freeze_dataset](#freeze_dataset) - Freeze dataset
 
 ## get_frozen_datasets_for_project
@@ -172,6 +173,50 @@ with Flypix(
 ### Response
 
 **[models.GetFrozenDatasetResponse](../../models/getfrozendatasetresponse.md)**
+
+### Errors
+
+| Error Type                | Status Code               | Content Type              |
+| ------------------------- | ------------------------- | ------------------------- |
+| errors.FlyPixDefaultError | 4XX, 5XX                  | \*/\*                     |
+
+## estimate_dataset
+
+Measures what freeze-dataset would, without freezing: for each region of the dataset, its pixels and, per class, the annotations and annotation pixels in it, also broken down by vector. Nothing is created and calling it twice changes nothing. Vector, region and class ids narrow the estimate to those of the dataset's own; others are never counted. It does not check that the dataset can be frozen: band settings are not validated, and a dataset with no regions gives empty metrics where freezing fails.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="estimate-dataset" method="post" path="/v2/datasets/{dataset_id}/estimate" -->
+```python
+from flypix import Flypix, models
+
+
+with Flypix(
+    security=models.Security(
+        api_key="<YOUR_API_KEY_HERE>",
+    ),
+) as f_client:
+
+    res = f_client.frozen_datasets.estimate_dataset(dataset_id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                                        | Type                                                                             | Required                                                                         | Description                                                                      |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `dataset_id`                                                                     | *str*                                                                            | :heavy_check_mark:                                                               | N/A                                                                              |
+| `class_ids`                                                                      | List[*str*]                                                                      | :heavy_minus_sign:                                                               | Classes of the dataset to count. Omit to count all of them; [] counts none       |
+| `region_ids`                                                                     | List[*str*]                                                                      | :heavy_minus_sign:                                                               | Regions of the dataset to measure. Omit to measure all of them; [] measures none |
+| `vector_ids`                                                                     | List[*str*]                                                                      | :heavy_minus_sign:                                                               | Vector layers of the dataset to count. Omit to count all of them; [] counts none |
+| `retries`                                                                        | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                 | :heavy_minus_sign:                                                               | Configuration to override the default retry behavior of the client.              |
+
+### Response
+
+**[models.EstimateDatasetResponse](../../models/estimatedatasetresponse.md)**
 
 ### Errors
 

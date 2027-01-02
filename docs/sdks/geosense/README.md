@@ -6,11 +6,13 @@
 
 * [create_session_in_project](#create_session_in_project) - Start geosense session
 * [get_sessions_for_project](#get_sessions_for_project) - List geosense sessions for project
+* [delete_session](#delete_session) - Delete geosense session
 * [get_session](#get_session) - Get geosense session
 * [create_session_artifact](#create_session_artifact) - Create session artifact
 * [get_session_artifact](#get_session_artifact) - Get session artifact
 * [send_message](#send_message) - Send geosense message
 * [resume_message](#resume_message) - Resume paused geosense turn
+* [rename_session](#rename_session) - Rename geosense session
 
 ## create_session_in_project
 
@@ -87,6 +89,47 @@ with Flypix(
 ### Response
 
 **[models.GetSessionsForProjectResponse](../../models/getsessionsforprojectresponse.md)**
+
+### Errors
+
+| Error Type                | Status Code               | Content Type              |
+| ------------------------- | ------------------------- | ------------------------- |
+| errors.FlyPixDefaultError | 4XX, 5XX                  | \*/\*                     |
+
+## delete_session
+
+Deletes a geosense session and its messages. This cannot be undone.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="delete-session" method="delete" path="/v2/geosense/{session_id}" -->
+```python
+from flypix import Flypix, models
+
+
+with Flypix(
+    security=models.Security(
+        api_key="<YOUR_API_KEY_HERE>",
+    ),
+) as f_client:
+
+    res = f_client.geosense.delete_session(session_id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `session_id`                                                        | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.DeleteSessionResponse](../../models/deletesessionresponse.md)**
 
 ### Errors
 
@@ -302,6 +345,48 @@ with Flypix(
 ### Response
 
 **[models.ResumeMessageResponse](../../models/resumemessageresponse.md)**
+
+### Errors
+
+| Error Type                | Status Code               | Content Type              |
+| ------------------------- | ------------------------- | ------------------------- |
+| errors.FlyPixDefaultError | 4XX, 5XX                  | \*/\*                     |
+
+## rename_session
+
+Changes a geosense session's title.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="rename-session" method="patch" path="/v2/geosense/{session_id}/rename" -->
+```python
+from flypix import Flypix, models
+
+
+with Flypix(
+    security=models.Security(
+        api_key="<YOUR_API_KEY_HERE>",
+    ),
+) as f_client:
+
+    res = f_client.geosense.rename_session(session_id="<id>", title="<value>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `session_id`                                                        | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
+| `title`                                                             | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.RenameSessionResponse](../../models/renamesessionresponse.md)**
 
 ### Errors
 

@@ -51,6 +51,7 @@ with Flypix(
 | `project_id`                                                                                  | *str*                                                                                         | :heavy_check_mark:                                                                            | N/A                                                                                           |
 | `type_`                                                                                       | [models.CreateExternalRasterInputBodyType](../../models/createexternalrasterinputbodytype.md) | :heavy_check_mark:                                                                            | WMTS: a layer of a WMTS server. EXTERNAL_COG: a Cloud-Optimized GeoTIFF                       |
 | `url`                                                                                         | *str*                                                                                         | :heavy_check_mark:                                                                            | The WMTS server's capabilities URL, or the COG's URL                                          |
+| `capture_date`                                                                                | [date](https://docs.python.org/3/library/datetime.html#date-objects)                          | :heavy_minus_sign:                                                                            | When the imagery was captured, as an RFC 3339 date-time                                       |
 | `description`                                                                                 | *Optional[str]*                                                                               | :heavy_minus_sign:                                                                            | N/A                                                                                           |
 | `folder_id`                                                                                   | *Optional[str]*                                                                               | :heavy_minus_sign:                                                                            | Omit for the project's root                                                                   |
 | `layer`                                                                                       | *Optional[str]*                                                                               | :heavy_minus_sign:                                                                            | The WMTS layer to show. Required with type WMTS, refused with EXTERNAL_COG                    |
@@ -457,7 +458,7 @@ with Flypix(
 
 ## update_raster
 
-Renames a raster and/or replaces its description. A field left out is left as it is.
+Changes a raster's name, description and/or when its imagery was captured. A field left out is left as it is; a null `capture_date` clears it.
 
 ### Example Usage
 
@@ -481,12 +482,13 @@ with Flypix(
 
 ### Parameters
 
-| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `raster_id`                                                         | *str*                                                               | :heavy_check_mark:                                                  | N/A                                                                 |
-| `description`                                                       | *Optional[str]*                                                     | :heavy_minus_sign:                                                  | N/A                                                                 |
-| `name`                                                              | *Optional[str]*                                                     | :heavy_minus_sign:                                                  | N/A                                                                 |
-| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+| Parameter                                                               | Type                                                                    | Required                                                                | Description                                                             |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `raster_id`                                                             | *str*                                                                   | :heavy_check_mark:                                                      | N/A                                                                     |
+| `capture_date`                                                          | [date](https://docs.python.org/3/library/datetime.html#date-objects)    | :heavy_minus_sign:                                                      | When the imagery was captured, as an RFC 3339 date-time. Null clears it |
+| `description`                                                           | *Optional[str]*                                                         | :heavy_minus_sign:                                                      | N/A                                                                     |
+| `name`                                                                  | *Optional[str]*                                                         | :heavy_minus_sign:                                                      | N/A                                                                     |
+| `retries`                                                               | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)        | :heavy_minus_sign:                                                      | Configuration to override the default retry behavior of the client.     |
 
 ### Response
 

@@ -12,5 +12,4 @@ value: RegionTrainingBehaviorInputBehavior = "TRAINING"
 
 - `"TRAINING"`
 - `"VALIDATION"`
-- `"TEST"`
 - `"IGNORE"`
